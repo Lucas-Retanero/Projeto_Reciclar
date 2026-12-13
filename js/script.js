@@ -37,7 +37,10 @@ document.addEventListener('keydown', (evento) => {
 const botaoTopo = document.querySelector('.topo');
 const links = [...menu.querySelectorAll('ul a')];
 
+const cabecalho = document.querySelector('.cabecalho');
+
 function aoRolar() {
+    cabecalho.classList.toggle('rolado', window.scrollY > 8);
     botaoTopo.classList.toggle('visivel', window.scrollY > window.innerHeight);
 
     const fimDaPagina = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
@@ -118,6 +121,12 @@ materiais.forEach((botao, indice) => {
         ficha.classList.remove('trocando');
         void ficha.offsetWidth; // reinicia a animação
         ficha.classList.add('trocando');
+
+        // No celular a ficha fica abaixo dos círculos: rola o necessário para vê-la
+        const { bottom } = ficha.getBoundingClientRect();
+        if (bottom > window.innerHeight && window.matchMedia('(max-width: 62rem)').matches) {
+            ficha.scrollIntoView({ block: 'nearest' });
+        }
     });
 });
 
@@ -166,3 +175,29 @@ reiniciar.addEventListener('click', () => {
 
 atualizarRio();
 painel.hidden = false;
+
+// Blocos abaixo da primeira tela surgem conforme a rolagem
+const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if ('IntersectionObserver' in window && !semMovimento) {
+    const blocos = document.querySelectorAll(`.quem-foto, .quem-texto, .proposito, .ambiente .container,
+        .entrega-conteudo > *, .corporativo h2, .corporativo-intro, .plano, .empresas, .impacto`);
+
+    const revelador = new IntersectionObserver((entradas) => {
+        entradas.filter((entrada) => entrada.isIntersecting).forEach(({ target }, ordem) => {
+            target.style.setProperty('--atraso', `${ordem * 0.08}s`);
+            target.classList.add('revelado');
+            revelador.unobserve(target);
+
+            // Terminada a entrada, o bloco volta ao estilo normal (e ao seu próprio hover)
+            setTimeout(() => target.classList.remove('revelar', 'revelado'), 700 + ordem * 80);
+        });
+    }, { rootMargin: '0px 0px -8% 0px' });
+
+    blocos.forEach((bloco) => {
+        if (bloco.getBoundingClientRect().top > window.innerHeight) {
+            bloco.classList.add('revelar');
+            revelador.observe(bloco);
+        }
+    });
+}

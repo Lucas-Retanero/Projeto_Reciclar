@@ -1530,3 +1530,141 @@ h2 {
 .impacto dt {
     font-size: .9375rem;
 }
+
+/* ========== Transições ========== */
+
+/* Blocos que surgem ao entrar na tela (as classes saem depois) */
+.revelar {
+    opacity: 0;
+    translate: 0 1.25rem;
+}
+
+.revelar.revelado {
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity .6s var(--saida), translate .6s var(--saida);
+    transition-delay: var(--atraso, 0s);
+}
+
+.cabecalho {
+    transition: box-shadow .3s;
+}
+
+.cabecalho.rolado {
+    box-shadow: 0 .5rem 1.25rem rgb(0 0 0 / .22);
+}
+
+/* Troca de material: o texto entra junto com o ícone */
+.ficha.trocando h3,
+.ficha.trocando dl,
+.ficha.trocando .ficha-aviso,
+.ficha.trocando .ficha-link {
+    animation: aparecer .4s var(--saida) both;
+}
+
+.ficha.trocando dl {
+    animation-delay: .05s;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        translate: 0 .5rem;
+    }
+}
+
+/* Perguntas abrem e fecham deslizando (navegadores sem suporte abrem direto) */
+.duvidas {
+    interpolate-size: allow-keywords;
+}
+
+.duvidas details::details-content {
+    height: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: height .35s var(--saida), opacity .3s, content-visibility .35s allow-discrete;
+}
+
+.duvidas details[open]::details-content {
+    height: auto;
+    opacity: 1;
+}
+
+.duvidas summary {
+    transition: color .2s;
+}
+
+.botao {
+    transition: background-color .2s, color .2s, transform .2s var(--saida), scale .15s;
+}
+
+.botao:active {
+    scale: .97;
+}
+
+.material:active .circulo {
+    scale: .94;
+}
+
+.decomposicao-intro a,
+.avaliacao a,
+.nota a,
+.mais a,
+.duvidas a {
+    transition: opacity .2s;
+}
+
+.decomposicao-intro a:hover,
+.avaliacao a:hover,
+.nota a:hover,
+.mais a:hover,
+.duvidas a:hover {
+    opacity: .75;
+}
+
+@media (hover: hover) {
+    .plano {
+        transition: translate .3s var(--saida), box-shadow .3s;
+    }
+
+    .plano:hover {
+        translate: 0 -.375rem;
+        box-shadow: 0 .875rem 1.75rem rgb(0 0 0 / .25);
+    }
+
+    .duvidas summary:hover {
+        color: var(--folha-texto);
+    }
+}
+
+/* Itens do menu do celular chegam em sequência */
+@media (max-width: 52rem) {
+    .menu.aberto li,
+    .menu.aberto .menu-extra {
+        animation: aparecer .4s var(--saida) both;
+    }
+
+    .menu.aberto li:nth-child(2) { animation-delay: .05s; }
+    .menu.aberto li:nth-child(3) { animation-delay: .1s; }
+    .menu.aberto li:nth-child(4) { animation-delay: .15s; }
+    .menu.aberto li:nth-child(5) { animation-delay: .2s; }
+    .menu.aberto .menu-extra { animation-delay: .24s; }
+}
+
+/* Este arquivo termina depois da regra geral, então repete o respeito à preferência */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after,
+    .duvidas details::details-content {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+@media print {
+    .revelar {
+        opacity: 1;
+        translate: none;
+    }
+}
