@@ -65,6 +65,24 @@ p {
     outline-offset: 3px;
 }
 
+/* Tira o destaque azul que o navegador pinta ao tocar em links e botões */
+html {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Clique e toque não deixam contorno; o do teclado (acima) continua */
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* Toques seguidos não selecionam o texto do botão */
+button,
+.botao,
+.menu a {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
 .container {
     width: min(100% - 2.5rem, var(--largura));
     margin-inline: auto;
