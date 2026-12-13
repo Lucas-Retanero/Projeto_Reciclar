@@ -359,3 +359,374 @@
         display: none;
     }
 }
+
+/* ========== Tabela compacta: um material por linha ========== */
+@media (max-width: 48rem) {
+    .tabela tr {
+        display: grid;
+        grid-template-columns: 9rem 1fr;
+        align-items: center;
+        gap: .75rem;
+        padding: .75rem 1rem;
+    }
+
+    .tabela tbody th {
+        width: auto;
+        font-size: .875rem;
+    }
+
+    .tabela tbody th img {
+        width: 2rem;
+        height: 2rem;
+        margin-right: .625rem;
+    }
+
+    .tabela td {
+        width: auto;
+        margin: 0;
+        font-size: .875rem;
+    }
+
+    .tempo i {
+        height: .4rem;
+        margin-top: .3rem;
+    }
+}
+
+/* ========== Celular: textos, espaços e blocos menores ========== */
+@media (max-width: 36rem) {
+    :root {
+        --secao: 2.75rem;
+    }
+
+    body {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    .quem-texto p,
+    .ambiente p,
+    .agua p {
+        margin-top: 1rem;
+        font-size: 1rem;
+    }
+
+    .inicio h1 {
+        font-size: 2.125rem;
+    }
+
+    .inicio p {
+        margin-top: 1rem;
+        font-size: 1.0625rem;
+    }
+
+    .acoes {
+        margin-top: 1.5rem;
+        gap: .625rem;
+    }
+
+    .botao {
+        min-height: 3rem;
+        font-size: .9375rem;
+    }
+
+    /* Quem somos */
+    .quem-conteudo {
+        gap: 1.5rem;
+    }
+
+    .quem h3 {
+        margin-top: 1.5rem;
+        font-size: 1rem;
+    }
+
+    .publico {
+        display: flex;
+        gap: .375rem;
+        margin-top: .75rem;
+    }
+
+    .publico li {
+        padding: .2rem .75rem;
+        font-size: .875rem;
+    }
+
+    .quem-texto .avaliacao {
+        margin-top: 1rem;
+        border-radius: .75rem;
+        font-size: .875rem !important;
+    }
+
+    .proposito {
+        gap: 1.25rem;
+        margin-top: 1.75rem;
+        padding: 1.5rem 1.25rem;
+        border-radius: 0 2.5rem 1.25rem;
+    }
+
+    .proposito blockquote p {
+        margin-top: 0;
+        font-size: 1.0625rem;
+    }
+
+    .proposito blockquote footer {
+        font-size: .8125rem;
+    }
+
+    .proposito dl {
+        gap: .75rem;
+        font-size: .875rem;
+    }
+
+    .proposito dl div {
+        padding-top: .75rem;
+        border-top: 1px solid #d5e5dc;
+    }
+
+    /* Faixa do planeta */
+    .ambiente {
+        padding-block: 5rem;
+    }
+
+    .ambiente .folha {
+        width: 4rem;
+    }
+
+    /* Materiais */
+    .materiais-dica {
+        font-size: .9375rem;
+    }
+
+    .materiais-lista {
+        margin-top: 1.75rem;
+        gap: 1.25rem .5rem;
+    }
+
+    .ficha {
+        grid-template-columns: auto 1fr;
+        justify-items: start;
+        gap: .75rem 1rem;
+        margin-top: 1.5rem;
+        padding: 1.25rem;
+        border-radius: 0 2.5rem 1.25rem;
+        text-align: left;
+        font-size: .9375rem;
+        line-height: 1.5;
+    }
+
+    .ficha-texto {
+        display: contents;
+    }
+
+    .ficha-icone {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .ficha h3 {
+        align-self: center;
+        font-size: 1.25rem;
+    }
+
+    .ficha dl,
+    .ficha-aviso,
+    .ficha-link {
+        grid-column: 1 / -1;
+    }
+
+    .ficha dt {
+        margin-top: .5rem;
+        font-size: .8125rem;
+    }
+
+    .ficha dl dt:first-child {
+        margin-top: 0;
+    }
+
+    .ficha-tempo {
+        font-size: 1.0625rem;
+    }
+
+    .ficha-aviso {
+        margin-top: 0;
+        font-size: .875rem;
+    }
+
+    /* Como entregar */
+    .entrega-conteudo {
+        gap: 2rem;
+    }
+
+    .preparo {
+        margin-top: 1rem;
+    }
+
+    .horario {
+        margin-top: 1rem;
+        padding: .875rem 1rem;
+        border-radius: .75rem;
+        background: var(--claro);
+        font-size: .9375rem;
+    }
+
+    .duvidas h3 {
+        margin-bottom: .25rem;
+        font-size: 1.125rem;
+    }
+
+    .duvidas details {
+        font-size: .9375rem;
+    }
+
+    .duvidas summary {
+        padding-block: .7rem;
+    }
+
+    /* Coleta */
+    .corporativo-intro {
+        margin-top: .75rem;
+    }
+
+    .planos {
+        gap: .875rem;
+        margin-top: 1.5rem;
+    }
+
+    .plano {
+        gap: .5rem;
+        padding: 1.25rem;
+    }
+
+    .plano li {
+        padding-block: .25rem;
+        font-size: .875rem;
+    }
+
+    .nota {
+        margin-top: .875rem;
+        font-size: .8125rem;
+    }
+
+    .empresas {
+        gap: 1.25rem;
+        margin-top: 1.75rem;
+        padding: 1.25rem;
+        font-size: .9375rem;
+    }
+
+    .setores {
+        gap: .375rem;
+    }
+
+    .setores li {
+        padding: .15rem .7rem;
+        font-size: .8125rem;
+    }
+
+    .impacto-titulo {
+        margin-top: 1.75rem;
+    }
+
+    .corporativo .impacto {
+        gap: 1rem .75rem;
+        padding: 1.25rem;
+    }
+
+    .impacto dd {
+        font-size: 1.125rem;
+    }
+
+    .impacto dt {
+        font-size: .8125rem;
+    }
+
+    /* Decomposição */
+    .decomposicao {
+        padding-bottom: 1.5rem;
+    }
+
+    .decomposicao-intro {
+        font-size: .9375rem;
+    }
+
+    .tabela {
+        margin-top: 1.5rem;
+    }
+
+    /* Rio */
+    .rio {
+        height: 25rem;
+    }
+
+    .lixo {
+        width: 4.25rem;
+    }
+
+    /* Rodapé */
+    .rodape-conteudo {
+        gap: 2rem;
+        padding-block: 2.75rem 2rem;
+    }
+
+    .rodape h2 {
+        margin-bottom: 1rem;
+        font-size: 1.25rem;
+    }
+
+    .contatos li + li {
+        margin-top: .25rem;
+    }
+
+    .contatos .icone {
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: .55rem;
+    }
+
+    .rodape address {
+        margin-bottom: 1.25rem;
+    }
+
+    .mais {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: .25rem 1rem;
+        font-size: .875rem;
+    }
+
+    .rodape-fim {
+        font-size: .8125rem;
+    }
+}
+
+
+@media (max-width: 36rem) {
+    .publico {
+        flex-wrap: wrap;
+    }
+
+    .quem-foto,
+    .quem-foto img {
+        aspect-ratio: 16 / 11;
+        height: auto;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .ficha-link {
+        justify-self: stretch;
+    }
+}
+
+/* Tablet: os três planos cabem lado a lado */
+@media (min-width: 44.01rem) and (max-width: 62rem) {
+    .planos {
+        grid-template-columns: repeat(3, 1fr);
+        max-width: none;
+        gap: .875rem;
+    }
+
+    .plano {
+        padding: 1.25rem 1rem;
+    }
+}

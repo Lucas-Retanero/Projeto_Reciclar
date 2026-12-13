@@ -1423,3 +1423,110 @@ p {
         height: 5rem;
     }
 }
+
+/* ========== Ajustes de densidade e agrupamento ========== */
+:root {
+    --secao: clamp(3rem, 6.5vw, 5.5rem);
+}
+
+h2 {
+    font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+}
+
+.quem-texto p,
+.ambiente p,
+.agua p {
+    font-size: 1.125rem;
+}
+
+.quem-texto .avaliacao {
+    display: inline-block;
+    margin-top: 1.25rem;
+    padding: .4rem 1rem;
+    border-radius: 2rem;
+    background: var(--branco);
+    font-size: .9375rem !important;
+}
+
+/* A fala do fundador e os princípios ficam juntos num mesmo quadro */
+.proposito {
+    margin-top: 3rem;
+    padding: 2rem 2.25rem;
+    border: 0;
+    border-radius: 0 3.5rem 1.75rem;
+    background: var(--branco);
+}
+
+.proposito blockquote p {
+    font-size: 1.1875rem;
+}
+
+.proposito dl {
+    font-size: .9375rem;
+}
+
+/* Planos mais compactos */
+.planos {
+    gap: 1.25rem;
+    max-width: 62rem;
+    margin-top: 2rem;
+}
+
+.plano {
+    gap: .75rem;
+    padding: 1.5rem;
+    border-radius: 0 2.5rem 1.25rem;
+    font-size: 1rem;
+}
+
+.plano h3 {
+    font-size: 1.25rem;
+}
+
+.plano ul {
+    font-size: .9375rem;
+}
+
+.plano li {
+    padding-block: .35rem;
+}
+
+.plano .botao {
+    min-height: 2.75rem;
+    padding-block: .4rem;
+    font-size: .875rem;
+}
+
+/* Serviços e números em quadros, para lerem como um conjunto */
+.empresas,
+.corporativo .impacto {
+    border: 1px solid rgb(255 255 255 / .18);
+    border-radius: 1.25rem;
+    padding: 1.5rem 1.75rem;
+}
+
+.empresas {
+    margin-top: 2.5rem;
+    font-size: 1rem;
+}
+
+.empresas h3,
+.impacto-titulo {
+    font-size: 1.125rem;
+}
+
+.impacto-titulo {
+    margin-top: 2.5rem;
+}
+
+.setores li {
+    font-size: .875rem;
+}
+
+.impacto dd {
+    font-size: 1.375rem;
+}
+
+.impacto dt {
+    font-size: .9375rem;
+}
