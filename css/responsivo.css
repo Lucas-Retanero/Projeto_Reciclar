@@ -134,17 +134,12 @@
         color: #a9d9c1;
     }
 
-    .menu-extra .planta {
-        bottom: 0;
-        width: 5.5rem;
+    .menu-extra .folha {
+        width: 6rem;
     }
 
-    .menu-extra .planta-menu-esq { left: 1rem; }
-
-    .planta-menu-dir {
-        right: 1rem;
-        scale: -1 1;
-    }
+    .folha-menu-esq { left: 0; bottom: 0; }
+    .folha-menu-dir { right: 0; bottom: 0; }
 
     .menu-aberto {
         overflow: hidden;
@@ -301,18 +296,15 @@
     }
 }
 
-/* Em telas estreitas as plantas ficam abaixo do texto */
+/* Em telas estreitas as folhas ficam menores, acima e abaixo do texto */
 @media (max-width: 62rem) {
     .ambiente {
-        padding-bottom: 11rem;
+        padding-block: 7.5rem;
     }
 
-    .ambiente .planta {
-        width: 8.5rem;
+    .ambiente .folha {
+        width: 5.25rem;
     }
-
-    .planta-3 { left: 8%; }
-    .planta-4 { right: 8%; }
 }
 
 @media print {

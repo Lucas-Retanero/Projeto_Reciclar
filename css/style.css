@@ -4,7 +4,6 @@
     --folha-texto: #16784b;
     --mata: #28694a;
     --mata-funda: #163d2b;
-    --chao: #1f5239;
     --ceu: #1a7cb9;
     --rio: #075eb6;
     --claro: #f6f6f6;
@@ -337,28 +336,19 @@ p {
     font-size: 1.25rem;
 }
 
-/* Canteiro no pé da faixa, com uma planta inteira de cada lado */
-.ambiente::after {
-    content: "";
+/* Folhas nos quatro cantos, no tamanho do desenho original. O corte é só na
+   borda da tela. Sem animação, para os contornos ficarem nítidos. */
+.folha {
     position: absolute;
-    inset: auto -10% -3.5rem;
-    height: 6rem;
-    border-radius: 50% 50% 0 0;
-    background: var(--chao);
-}
-
-.planta {
-    position: absolute;
-    z-index: 1;
-    bottom: 1.25rem;
-    width: clamp(9rem, 17vw, 15rem);
+    width: clamp(6rem, 11vw, 9.5rem);
     height: auto;
-    aspect-ratio: 247 / 189;
     pointer-events: none;
 }
 
-.planta-3 { left: 2.5%; }
-.planta-4 { right: 2.5%; scale: -1 1; }
+.folha-ec { top: 0; left: 0; aspect-ratio: 203 / 278; }
+.folha-dc { top: 0; right: 0; aspect-ratio: 198 / 275; }
+.folha-eb { bottom: 0; left: 0; aspect-ratio: 176 / 225; }
+.folha-db { bottom: 0; right: 0; aspect-ratio: 197 / 267; }
 
 /* ---------- Materiais (céu) ---------- */
 .materiais {
@@ -662,7 +652,7 @@ p {
 /* ---------- Água ---------- */
 .agua {
     overflow: hidden;
-    background: linear-gradient(var(--chao) 3.25rem, var(--ceu) 3.25rem);
+    background: linear-gradient(transparent 3.25rem, var(--ceu) 3.25rem);
     color: var(--branco);
     text-align: center;
 }
