@@ -120,7 +120,7 @@
         flex-direction: column;
         gap: .75rem;
         margin: 1rem -1.25rem 0;
-        padding: 1.25rem 1.25rem 4.5rem;
+        padding: 1.25rem 1.25rem 7rem;
         overflow: hidden; /* os ramos balançando não criam rolagem */
     }
 
@@ -134,16 +134,15 @@
         color: #a9d9c1;
     }
 
-    .menu-extra .ramo {
+    .menu-extra .planta {
         bottom: 0;
-        width: 4.5rem;
+        width: 5.5rem;
     }
 
-    .ramo-menu-dir {
+    .planta-menu-dir {
         left: auto;
         right: 0;
         scale: -1 1;
-        transform-origin: 50% 55%;
     }
 
     .menu-aberto {
@@ -190,7 +189,7 @@
     }
 
     .circulo {
-        width: min(100%, 9rem);
+        width: min(100%, 7.5rem);
     }
 
     .ficha {
@@ -260,7 +259,7 @@
     }
 
     .ondas-frente {
-        margin-top: -1.5rem;
+        margin-top: -2rem;
     }
 
     .rio {
@@ -301,21 +300,20 @@
     }
 }
 
-/* Em telas estreitas os ramos ficam só nos cantos, fora do texto */
+/* Em telas estreitas as plantas ficam menores e há respiro para o texto */
 @media (max-width: 62rem) {
     .ambiente {
-        padding-block: 6.5rem;
+        padding-block: 7.5rem;
     }
 
-    .ambiente .ramo {
-        width: clamp(3.75rem, 11vw, 5.5rem);
+    .ambiente .planta {
+        width: clamp(4.5rem, 14vw, 7rem);
     }
 
-    .ramo-1,
-    .ambiente .ramo-2 { top: 0; }
-
-    .ambiente .ramo-3,
-    .ambiente .ramo-4 { bottom: 0; }
+    .ambiente .planta-1,
+    .ambiente .planta-2 {
+        width: clamp(3.5rem, 11vw, 5.5rem);
+    }
 }
 
 @media print {
@@ -328,5 +326,18 @@
 @media (max-width: 36rem) {
     .rodape-fim {
         padding-inline: 4.5rem;
+    }
+}
+
+/* Telas de celular e tablet não mostram barra de rolagem */
+@media (max-width: 52rem), (pointer: coarse) {
+    html,
+    .menu {
+        scrollbar-width: none;
+    }
+
+    html::-webkit-scrollbar,
+    .menu::-webkit-scrollbar {
+        display: none;
     }
 }
