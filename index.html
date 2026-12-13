@@ -128,6 +128,9 @@
                     <li><a href="#materiais"><svg class="icone menu-icone" aria-hidden="true">
                                 <use href="#i-reciclar" />
                             </svg>Materiais</a></li>
+                    <li><a href="#coleta"><svg class="icone menu-icone" aria-hidden="true">
+                                <use href="#i-pin" />
+                            </svg>Coleta</a></li>
                     <li><a href="#tabela"><svg class="icone menu-icone" aria-hidden="true">
                                 <use href="#i-relogio" />
                             </svg>Decomposição</a></li>
@@ -206,6 +209,26 @@
                 <img class="quem-foto" src="./src/fundo/quem-somos.jpg" width="768" height="576" loading="lazy"
                     alt="Árvore verde brotando de um globo de terra partido ao meio">
             </div>
+            <div class="container proposito">
+                <blockquote>
+                    <p>“Vi de perto o desperdício de materiais que poderiam voltar à cadeia produtiva.”</p>
+                    <footer>Wilson José de Souza, fundador e especialista em gestão ambiental</footer>
+                </blockquote>
+                <dl>
+                    <div>
+                        <dt>Missão</dt>
+                        <dd>Acelerar a transição para a economia circular com tecnologia e logística inteligente.</dd>
+                    </div>
+                    <div>
+                        <dt>Visão</dt>
+                        <dd>Ser referência na América Latina em gestão ambiental e em dados ESG auditáveis.</dd>
+                    </div>
+                    <div>
+                        <dt>Valores</dt>
+                        <dd>Transparência, precisão científica, responsabilidade socioambiental e inovação.</dd>
+                    </div>
+                </dl>
+            </div>
         </section>
 
 
@@ -248,13 +271,13 @@
                 <h2>Recebemos materiais como</h2>
                 <p class="materiais-dica">Toque em um material para ver o que acontece com ele.</p>
                 <ul class="materiais-lista">
-                    <li><button class="material" type="button" aria-pressed="false"><span class="circulo"><img src="./src/icons/caixa%201.png" alt="" width="151" height="151"></span><span>Papelão</span></button></li>
-                    <li><button class="material" type="button" aria-pressed="false"><span class="circulo"><img src="./src/icons/garrafa-de-plastico%201.png" alt="" width="163" height="163"></span><span>Plásticos</span></button></li>
-                    <li><button class="material" type="button" aria-pressed="false"><span class="circulo"><img src="./src/icons/aco%201.png" alt="" width="134" height="133"></span><span>Metais</span></button></li>
-                    <li><button class="material" type="button" aria-pressed="false" data-aviso="Traga sem pilhas e baterias soltas."><span class="circulo"><img src="./src/icons/tela-quebrada%201.png" alt="" width="132" height="131"></span><span>Eletrônicos</span></button></li>
-                    <li><button class="material" type="button" aria-pressed="false"><span class="circulo"><img src="./src/icons/papel%202.png" alt="" width="144" height="144"></span><span>Papéis</span></button></li>
-                    <li><button class="material" type="button" aria-pressed="false"><span class="circulo"><img src="./src/icons/gota-de-liquido%201.png" alt="" width="131" height="130"></span><span>Óleo</span></button></li>
-                    <li><button class="material" type="button" aria-pressed="false"><span class="circulo"><img src="./src/icons/vidro-quebrado%201.png" alt="" width="143" height="142"></span><span>Vidros</span></button></li>
+                    <li><button class="material" data-processo="Triagem por gramatura, hidratação industrial e refino para novas embalagens." data-impacto="Economiza 3.000 litros de água por tonelada." type="button" aria-pressed="false"><span class="circulo"><img src="./src/icons/caixa%201.png" alt="" width="151" height="151"></span><span>Papelão</span></button></li>
+                    <li><button class="material" data-processo="PET: lavagem, moagem em flakes e extrusão em fibras têxteis ou novas garrafas." data-impacto="Reduz a poluição dos oceanos e o uso de matéria-prima fóssil." type="button" aria-pressed="false"><span class="circulo"><img src="./src/icons/garrafa-de-plastico%201.png" alt="" width="163" height="163"></span><span>Plásticos</span></button></li>
+                    <li><button class="material" data-processo="Alumínio é prensado, fundido e lingotado. Ferro passa por separação magnética e refusão." data-impacto="Reciclar alumínio economiza 95% de energia." type="button" aria-pressed="false"><span class="circulo"><img src="./src/icons/aco%201.png" alt="" width="134" height="133"></span><span>Metais</span></button></li>
+                    <li><button class="material" data-processo="Desmontagem manual, separação de placas, refino de metais nobres e descontaminação." data-impacto="Recupera ouro, cobre e terras raras." type="button" aria-pressed="false" data-aviso="Traga sem pilhas e baterias soltas."><span class="circulo"><img src="./src/icons/tela-quebrada%201.png" alt="" width="132" height="131"></span><span>Eletrônicos</span></button></li>
+                    <li><button class="material" data-processo="Separação, hidratação, despolpação e prensagem em novas folhas." data-impacto="Demanda 60% menos energia que o papel virgem." type="button" aria-pressed="false"><span class="circulo"><img src="./src/icons/papel%202.png" alt="" width="144" height="144"></span><span>Papéis</span></button></li>
+                    <li><button class="material" data-processo="Filtragem, decantação e transesterificação para virar biocombustível." data-impacto="Um litro descartado contamina até 25.000 litros de água." type="button" aria-pressed="false"><span class="circulo"><img src="./src/icons/gota-de-liquido%201.png" alt="" width="131" height="130"></span><span>Óleo</span></button></li>
+                    <li><button class="material" data-processo="Triagem por cor, moagem em caco e fundição em novos recipientes." data-impacto="Cada tonelada poupa 1,2 tonelada de areia. É 100% reciclável." type="button" aria-pressed="false"><span class="circulo"><img src="./src/icons/vidro-quebrado%201.png" alt="" width="143" height="142"></span><span>Vidros</span></button></li>
                     <li><button class="material" type="button" aria-pressed="false" data-aviso="Antes de levar, confirme pelo WhatsApp: os eletrônicos devem chegar sem pilhas e baterias soltas."><span class="circulo"><img src="./src/icons/bateria%201.png" alt="" width="138" height="138"></span><span>Baterias</span></button></li>
                 </ul>
 
@@ -267,6 +290,10 @@
                             <dd class="ficha-tempo"></dd>
                             <dt>Quando é reciclado</dt>
                             <dd class="ficha-destino"></dd>
+                            <dt class="extra">Como é processado</dt>
+                            <dd class="extra ficha-processo"></dd>
+                            <dt class="extra">Por que importa</dt>
+                            <dd class="extra ficha-impacto"></dd>
                         </dl>
                         <p class="ficha-aviso" hidden></p>
                     </div>
@@ -299,19 +326,118 @@
                         <dd>confirme pelo WhatsApp</dd>
                     </dl>
                 </div>
-                <div class="coleta">
-                    <h3>Coleta para condomínios e empresas</h3>
-                    <p>A coleta seletiva é combinada conforme o espaço e o volume de cada lugar, com treinamento da
-                        equipe e relatório mensal. Também há coleta agendada para pequenos descartes em casas e
-                        escritórios.</p>
-                    <a class="botao botao-principal" href="https://api.whatsapp.com/send?phone=5511977522043&amp;text=Ol%C3%A1!%20Quero%20saber%20sobre%20a%20coleta."
-                        target="_blank" rel="noopener">
-                        <svg class="icone" aria-hidden="true">
-                            <use href="#i-whatsapp" />
-                        </svg>
-                        Pedir uma coleta
-                    </a>
+                <div class="duvidas">
+                    <h3>Perguntas frequentes</h3>
+                    <details>
+                        <summary>Preciso agendar para entregar?</summary>
+                        <p>Consulte o WhatsApp antes de ir, principalmente para volumes maiores.</p>
+                    </details>
+                    <details>
+                        <summary>Vocês aceitam eletrônicos?</summary>
+                        <p>Sim. Traga os equipamentos sem pilhas e baterias soltas.</p>
+                    </details>
+                    <details>
+                        <summary>Como funciona a coleta em condomínios?</summary>
+                        <p>Visita técnica, instalação da estrutura, orientação de moradores e funcionários e coletas programadas, com relatório mensal.</p>
+                    </details>
+                    <details>
+                        <summary>Quanto custa a coleta para condomínio?</summary>
+                        <p>Depende do tamanho do condomínio, do volume de materiais e da frequência. A proposta é pedida pelo WhatsApp.</p>
+                    </details>
+                    <details>
+                        <summary>Coletam pequenos volumes?</summary>
+                        <p>Sim, há coleta agendada para casas, escritórios e pequenos estabelecimentos. <a href="https://www.estacaoreciclar.com.br/descartes" target="_blank" rel="noopener">Agendar no site oficial</a>.</p>
+                    </details>
                 </div>
+            </div>
+        </section>
+
+        <section id="coleta" class="corporativo">
+            <div class="container">
+                <h2>Coleta para condomínios e empresas</h2>
+                <p class="corporativo-intro">Coleta seletiva e gestão de resíduos na Zona Norte de São Paulo, com
+                    estrutura de coleta, treinamento e relatórios mensais.</p>
+
+                <div class="planos">
+                    <article class="plano">
+                        <h3>Essencial</h3>
+                        <p>Condomínios de até 50 apartamentos</p>
+                        <ul>
+                            <li>Coleta 1 vez por semana</li>
+                            <li>Relatório mensal simplificado</li>
+                            <li>Treinamento inicial da equipe</li>
+                            <li>Selo Estação Reciclar</li>
+                        </ul>
+                        <a class="botao botao-claro" href="https://api.whatsapp.com/send?phone=5511977522043&amp;text=Ol%C3%A1!%20Quero%20saber%20sobre%20o%20plano%20Essencial." target="_blank" rel="noopener">Pedir proposta Essencial</a>
+                    </article>
+                    <article class="plano">
+                        <h3>Premium</h3>
+                        <p>Condomínios de 50 a 200 apartamentos</p>
+                        <ul>
+                            <li>Coleta 2 vezes por semana</li>
+                            <li>Painel ESG em tempo real</li>
+                            <li>Treinamento de equipe e moradores</li>
+                            <li>Relatório para assembleia</li>
+                        </ul>
+                        <a class="botao botao-claro" href="https://api.whatsapp.com/send?phone=5511977522043&amp;text=Ol%C3%A1!%20Quero%20saber%20sobre%20o%20plano%20Premium." target="_blank" rel="noopener">Pedir proposta Premium</a>
+                    </article>
+                    <article class="plano">
+                        <h3>Enterprise</h3>
+                        <p>Redes de condomínios e empresas</p>
+                        <ul>
+                            <li>Frequência de coleta sob demanda</li>
+                            <li>API de dados ESG</li>
+                            <li>Gestor de conta dedicado</li>
+                            <li>Suporte prioritário</li>
+                        </ul>
+                        <a class="botao botao-claro" href="https://api.whatsapp.com/send?phone=5511977522043&amp;text=Ol%C3%A1!%20Quero%20saber%20sobre%20o%20plano%20Enterprise." target="_blank" rel="noopener">Pedir proposta Enterprise</a>
+                    </article>
+                </div>
+                <p class="nota">Todos os planos incluem relatório mensal. O selo é da própria empresa, não é uma
+                    certificação oficial. O recipiente de coleta, quando fornecido, é cobrado à parte.</p>
+
+                <div class="empresas">
+                    <div>
+                        <h3>Para empresas</h3>
+                        <p>Apoio no preenchimento do MTR (Manifesto de Transporte de Resíduos), relatórios que ajudam na
+                            documentação da ISO 14001 e destinação alinhada à Política Nacional de Resíduos Sólidos.</p>
+                    </div>
+                    <div>
+                        <h3>Setores atendidos</h3>
+                        <ul class="setores">
+                            <li>Indústria</li>
+                            <li>Varejo</li>
+                            <li>Escritórios</li>
+                            <li>Hospitais e clínicas</li>
+                            <li>Restaurantes</li>
+                            <li>Construção civil</li>
+                            <li>Shopping centers</li>
+                            <li>Escolas e universidades</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 class="impacto-titulo">Impacto divulgado</h3>
+                <dl class="impacto">
+                    <div>
+                        <dt>Toneladas recicladas</dt>
+                        <dd>12.482</dd>
+                    </div>
+                    <div>
+                        <dt>CO₂ evitado</dt>
+                        <dd>48.201 kg</dd>
+                    </div>
+                    <div>
+                        <dt>Água poupada</dt>
+                        <dd>1,2 milhão de litros</dd>
+                    </div>
+                    <div>
+                        <dt>Condomínios atendidos</dt>
+                        <dd>152</dd>
+                    </div>
+                </dl>
+                <p class="nota">Números publicados no <a href="https://www.estacaoreciclar.com.br/impacto" target="_blank" rel="noopener">site oficial</a>, consultado em dezembro de
+                    2026.</p>
             </div>
         </section>
 
@@ -627,6 +753,13 @@
                 </a>
             </div>
         </div>
+        <ul class="container mais">
+            <li><a href="https://www.estacaoreciclar.com.br/educacao" target="_blank" rel="noopener">Vídeos de educação ambiental</a></li>
+            <li><a href="https://www.estacaoreciclar.com.br/assistente" target="_blank" rel="noopener">Assistente de descarte</a></li>
+            <li><a href="https://www.estacaoreciclar.com.br/trabalhe-conosco" target="_blank" rel="noopener">Trabalhe conosco</a></li>
+            <li><a href="https://www.linkedin.com/in/projeto-reciclar-73215640a" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://www.estacaoreciclar.com.br" target="_blank" rel="noopener">Site oficial</a></li>
+        </ul>
         <p class="rodape-fim">Projeto Reciclar, coletando recicláveis desde 2014. CNPJ 37.412.873/0001-11.</p>
     </footer>
 

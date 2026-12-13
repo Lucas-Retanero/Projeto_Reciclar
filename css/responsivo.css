@@ -21,6 +21,28 @@
     }
 }
 
+@media (max-width: 62rem) {
+    .proposito,
+    .empresas {
+        grid-template-columns: 1fr;
+    }
+
+    .planos {
+        grid-template-columns: 1fr;
+        max-width: 32rem;
+    }
+
+    .impacto {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 40rem) {
+    .proposito dl {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* Menu recolhido */
 @media (max-width: 52rem) {
     .menu-botao {

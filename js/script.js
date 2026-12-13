@@ -95,6 +95,13 @@ function mostrarMaterial(indice) {
     ficha.querySelector('.ficha-tempo').textContent = linha.querySelector('.tempo span').textContent;
     ficha.querySelector('.ficha-destino').textContent = linha.lastElementChild.textContent.trim();
 
+    const { processo, impacto } = materiais[indice].dataset;
+    ficha.querySelector('.ficha-processo').textContent = processo || '';
+    ficha.querySelector('.ficha-impacto').textContent = impacto || '';
+    ficha.querySelectorAll('.extra').forEach((item) => {
+        item.hidden = !processo;
+    });
+
     const aviso = ficha.querySelector('.ficha-aviso');
     aviso.textContent = materiais[indice].dataset.aviso || '';
     aviso.hidden = !aviso.textContent;
