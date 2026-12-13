@@ -11,6 +11,11 @@
         order: -1;
     }
 
+    .entrega-conteudo {
+        grid-template-columns: 1fr;
+        max-width: 40rem;
+    }
+
     .quem-conteudo {
         max-width: 40rem;
     }

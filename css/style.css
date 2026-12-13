@@ -294,7 +294,7 @@ p {
 
 .publico {
     display: grid;
-    grid-template-columns: repeat(3, max-content);
+    grid-template-columns: repeat(4, max-content);
     gap: .5rem;
     margin-top: 1rem;
 }
@@ -314,6 +314,16 @@ p {
     width: 100%;
     height: auto;
     border-radius: 0 clamp(3rem, 8vw, 6.25rem) clamp(1.5rem, 4vw, 3.125rem);
+}
+
+.avaliacao {
+    font-size: 1rem !important;
+}
+
+.avaliacao a,
+.decomposicao-intro a {
+    text-decoration: underline;
+    text-underline-offset: .2em;
 }
 
 /* ---------- Faixa do planeta ---------- */
@@ -531,6 +541,97 @@ p {
 .ficha-icone[src*="vidro"],
 .tabela img[src*="vidro"] {
     filter: saturate(2) brightness(.82);
+}
+
+.ficha-aviso {
+    margin-top: .75rem;
+    padding: .5rem .875rem;
+    border-radius: .75rem;
+    background: #fff1c7;
+    font-size: .9375rem;
+}
+
+.ficha-aviso[hidden] {
+    display: none;
+}
+
+/* ---------- Como entregar ---------- */
+.entrega {
+    padding-block: var(--secao);
+    background: var(--branco);
+}
+
+.entrega-conteudo {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+}
+
+.entrega h2 {
+    color: var(--mata);
+    margin-bottom: 1rem;
+}
+
+.preparo {
+    margin-top: 1.5rem;
+}
+
+.preparo li {
+    position: relative;
+    padding-left: 2rem;
+}
+
+/* Marcador em forma de folha */
+.preparo li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .45em;
+    width: .85rem;
+    height: .85rem;
+    border-radius: 0 100%;
+    background: var(--folha);
+}
+
+.preparo li + li {
+    margin-top: .5rem;
+}
+
+.horario {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: .25rem 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.horario dt {
+    font-weight: 700;
+    color: var(--mata);
+}
+
+.coleta {
+    padding: clamp(1.75rem, 4vw, 3rem);
+    border-radius: 0 clamp(3rem, 6vw, 5rem) clamp(1.5rem, 3vw, 2.5rem);
+    background: var(--mata);
+    color: var(--branco);
+}
+
+.coleta h3 {
+    font-size: 1.5rem;
+}
+
+.coleta p {
+    margin-block: 1rem 1.75rem;
+}
+
+.coleta .botao {
+    background: var(--branco);
+    color: var(--mata-funda);
+}
+
+.coleta .botao:hover {
+    background: var(--sol);
 }
 
 /* ---------- Tabela de decomposição ---------- */

@@ -95,6 +95,10 @@ function mostrarMaterial(indice) {
     ficha.querySelector('.ficha-tempo').textContent = linha.querySelector('.tempo span').textContent;
     ficha.querySelector('.ficha-destino').textContent = linha.lastElementChild.textContent.trim();
 
+    const aviso = ficha.querySelector('.ficha-aviso');
+    aviso.textContent = materiais[indice].dataset.aviso || '';
+    aviso.hidden = !aviso.textContent;
+
     const mensagem = `Olá! Quero reciclar ${nome.toLowerCase()}.`;
     ficha.querySelector('.ficha-link').href =
         `https://api.whatsapp.com/send?phone=5511977522043&text=${encodeURIComponent(mensagem)}`;

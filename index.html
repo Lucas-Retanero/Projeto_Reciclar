@@ -187,15 +187,21 @@
                     <h2>Quem somos</h2>
                     <p>O Projeto Reciclar atua desde 2014 na coleta de materiais recicláveis, dando a eles o destino
                         correto e diminuindo a poluição do nosso precioso meio ambiente.</p>
+                    <p>Fundado por Wilson José de Souza, o projeto hoje faz coleta seletiva em condomínios e empresas
+                        e mantém um ponto de entrega na Zona Norte de São Paulo.</p>
                     <h3>De quem coletamos</h3>
                     <ul class="publico">
+                        <li>Condomínios</li>
                         <li>Grandes empresas</li>
                         <li>Restaurantes</li>
                         <li>Escolas</li>
                         <li>Clubes</li>
                         <li>Pizzarias</li>
                         <li>Buffets</li>
+                        <li>Escritórios</li>
                     </ul>
+                    <p class="avaliacao"><a href="https://maps.app.goo.gl/EnzVQgPKzck1uDdi8" target="_blank" rel="noopener"><b>4,9 de 5</b> em 100
+                            avaliações no Google</a> (dezembro de 2026)</p>
                 </div>
                 <img class="quem-foto" src="./src/fundo/quem-somos.jpg" width="768" height="576" loading="lazy"
                     alt="Árvore verde brotando de um globo de terra partido ao meio">
@@ -245,11 +251,11 @@
                     <li><button class="material" type="button" aria-pressed="false"><span class="circulo"><img src="./src/icons/caixa%201.png" alt="" width="151" height="151"></span><span>Papelão</span></button></li>
                     <li><button class="material" type="button" aria-pressed="false"><span class="circulo"><img src="./src/icons/garrafa-de-plastico%201.png" alt="" width="163" height="163"></span><span>Plásticos</span></button></li>
                     <li><button class="material" type="button" aria-pressed="false"><span class="circulo"><img src="./src/icons/aco%201.png" alt="" width="134" height="133"></span><span>Metais</span></button></li>
-                    <li><button class="material" type="button" aria-pressed="false"><span class="circulo"><img src="./src/icons/tela-quebrada%201.png" alt="" width="132" height="131"></span><span>Eletrônicos</span></button></li>
+                    <li><button class="material" type="button" aria-pressed="false" data-aviso="Traga sem pilhas e baterias soltas."><span class="circulo"><img src="./src/icons/tela-quebrada%201.png" alt="" width="132" height="131"></span><span>Eletrônicos</span></button></li>
                     <li><button class="material" type="button" aria-pressed="false"><span class="circulo"><img src="./src/icons/papel%202.png" alt="" width="144" height="144"></span><span>Papéis</span></button></li>
                     <li><button class="material" type="button" aria-pressed="false"><span class="circulo"><img src="./src/icons/gota-de-liquido%201.png" alt="" width="131" height="130"></span><span>Óleo</span></button></li>
                     <li><button class="material" type="button" aria-pressed="false"><span class="circulo"><img src="./src/icons/vidro-quebrado%201.png" alt="" width="143" height="142"></span><span>Vidros</span></button></li>
-                    <li><button class="material" type="button" aria-pressed="false"><span class="circulo"><img src="./src/icons/bateria%201.png" alt="" width="138" height="138"></span><span>Baterias</span></button></li>
+                    <li><button class="material" type="button" aria-pressed="false" data-aviso="Antes de levar, confirme pelo WhatsApp: os eletrônicos devem chegar sem pilhas e baterias soltas."><span class="circulo"><img src="./src/icons/bateria%201.png" alt="" width="138" height="138"></span><span>Baterias</span></button></li>
                 </ul>
 
                 <div class="ficha" aria-live="polite" hidden>
@@ -262,6 +268,7 @@
                             <dt>Quando é reciclado</dt>
                             <dd class="ficha-destino"></dd>
                         </dl>
+                        <p class="ficha-aviso" hidden></p>
                     </div>
                     <a class="botao botao-principal ficha-link" target="_blank" rel="noopener">
                         <svg class="icone" aria-hidden="true">
@@ -273,11 +280,48 @@
             </div>
         </section>
 
+        <section class="entrega">
+            <div class="container entrega-conteudo">
+                <div>
+                    <h2>Como entregar</h2>
+                    <p>Leve seus recicláveis até a R. Vaud, 205, no Andorinha Hiper. Para volumes maiores, fale com a
+                        gente antes pelo WhatsApp.</p>
+                    <ul class="preparo">
+                        <li>Separe os materiais por tipo.</li>
+                        <li>Mantenha tudo limpo e seco.</li>
+                        <li>Traga o papelão inteiro e sem molhar.</li>
+                        <li>Traga eletrônicos sem pilhas e baterias soltas.</li>
+                    </ul>
+                    <dl class="horario">
+                        <dt>Segunda a sexta</dt>
+                        <dd>08h às 20h</dd>
+                        <dt>Fim de semana</dt>
+                        <dd>confirme pelo WhatsApp</dd>
+                    </dl>
+                </div>
+                <div class="coleta">
+                    <h3>Coleta para condomínios e empresas</h3>
+                    <p>A coleta seletiva é combinada conforme o espaço e o volume de cada lugar, com treinamento da
+                        equipe e relatório mensal. Também há coleta agendada para pequenos descartes em casas e
+                        escritórios.</p>
+                    <a class="botao botao-principal" href="https://api.whatsapp.com/send?phone=5511977522043&amp;text=Ol%C3%A1!%20Quero%20saber%20sobre%20a%20coleta."
+                        target="_blank" rel="noopener">
+                        <svg class="icone" aria-hidden="true">
+                            <use href="#i-whatsapp" />
+                        </svg>
+                        Pedir uma coleta
+                    </a>
+                </div>
+            </div>
+        </section>
+
         <section id="tabela" class="decomposicao">
             <div class="container">
                 <h2>Quanto tempo o lixo fica na natureza</h2>
-                <p class="decomposicao-intro">Do que se desfaz em poucos meses ao que atravessa milênios. As barras usam
-                    escala logarítmica.</p>
+                <p class="decomposicao-intro">Do que se desfaz em poucas semanas ao que não tem prazo para sumir. As
+                    barras usam escala logarítmica. Fonte: <a
+                        href="https://www.estacaoreciclar.com.br/materiais" target="_blank" rel="noopener">Estação
+                        Reciclar</a>.</p>
 
                 <!-- --t é a posição na escala logarítmica: log10(meses) / log10(1 milhão de anos em meses) -->
                 <table class="tabela">
@@ -291,12 +335,12 @@
                     <tbody>
                         <tr>
                             <th scope="row"><img src="./src/icons/papel%202.png" alt="" width="144" height="144">Papéis</th>
-                            <td class="tempo"><span>3 a 6 meses</span><i style="--t: .11" aria-hidden="true"></i></td>
+                            <td class="tempo"><span>2 a 6 semanas</span><i style="--t: .04" aria-hidden="true"></i></td>
                             <td class="destino">Transformados em polpa e usados para produzir novos produtos de papel, como jornais e guardanapos.</td>
                         </tr>
                         <tr>
                             <th scope="row"><img src="./src/icons/caixa%201.png" alt="" width="151" height="151">Papelão</th>
-                            <td class="tempo"><span>6 meses a 1 ano</span><i style="--t: .15" aria-hidden="true"></i></td>
+                            <td class="tempo"><span>2 a 5 meses</span><i style="--t: .1" aria-hidden="true"></i></td>
                             <td class="destino">Transformado em polpa e usado para fabricar novas caixas e embalagens.</td>
                         </tr>
                         <tr>
@@ -306,28 +350,28 @@
                         </tr>
                         <tr>
                             <th scope="row"><img src="./src/icons/aco%201.png" alt="" width="134" height="133">Metais</th>
-                            <td class="tempo"><span>500 anos</span><i style="--t: .534" aria-hidden="true"></i></td>
+                            <td class="tempo"><span>100 a 500 anos</span><i style="--t: .534" aria-hidden="true"></i></td>
                             <td class="destino">Derretidos e purificados para fabricar novos itens, como latas e peças automotivas.</td>
                         </tr>
                         <tr>
-                            <th scope="row"><img src="./src/icons/tela-quebrada%201.png" alt="" width="132" height="131">Eletrônicos</th>
-                            <td class="tempo"><span>500 anos</span><i style="--t: .534" aria-hidden="true"></i></td>
-                            <td class="destino">Desmontados para recuperar componentes valiosos, usados na produção de novos aparelhos.</td>
-                        </tr>
-                        <tr>
                             <th scope="row"><img src="./src/icons/garrafa-de-plastico%201.png" alt="" width="163" height="163">Plásticos</th>
-                            <td class="tempo"><span>100 a 600 anos</span><i style="--t: .545" aria-hidden="true"></i></td>
+                            <td class="tempo"><span>450 anos (PET)</span><i style="--t: .527" aria-hidden="true"></i></td>
                             <td class="destino">Separados, limpos e derretidos para criar novos produtos, como garrafas e sacolas.</td>
                         </tr>
                         <tr>
+                            <th scope="row"><img src="./src/icons/tela-quebrada%201.png" alt="" width="132" height="131">Eletrônicos</th>
+                            <td class="tempo"><span>Até 1.000 anos</span><i style="--t: .576" aria-hidden="true"></i></td>
+                            <td class="destino">Desmontados para recuperar componentes valiosos, usados na produção de novos aparelhos.</td>
+                        </tr>
+                        <tr>
                             <th scope="row"><img src="./src/icons/vidro-quebrado%201.png" alt="" width="143" height="142">Vidros</th>
-                            <td class="tempo"><span>4 mil a 1 milhão de anos</span><i style="--t: 1" aria-hidden="true"></i></td>
+                            <td class="tempo indeterminado"><span>Indeterminado</span><i style="--t: 1" aria-hidden="true"></i></td>
                             <td class="destino">Triturados e fundidos para fabricar novos frascos e garrafas.</td>
                         </tr>
                         <tr>
                             <th scope="row"><img src="./src/icons/gota-de-liquido%201.png" alt="" width="131" height="130">Óleo</th>
                             <td class="tempo indeterminado"><span>Indeterminado</span><i style="--t: 1" aria-hidden="true"></i></td>
-                            <td class="destino">Refinado para virar biodiesel e lubrificantes.</td>
+                            <td class="destino">Filtrado para virar biodiesel e sabão ecológico.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -554,26 +598,26 @@
                         </a>
                     </li>
                     <li>
-                        <a href="https://www.instagram.com/wilsonjosesouza" target="_blank" rel="noopener">
+                        <a href="https://www.instagram.com/estacao_reciclar" target="_blank" rel="noopener">
                             <svg class="icone" aria-hidden="true">
                                 <use href="#i-instagram" />
                             </svg>
-                            <span><b>Instagram</b>@wilsonjosesouza</span>
+                            <span><b>Instagram</b>@estacao_reciclar</span>
                         </a>
                     </li>
                     <li>
-                        <a href="mailto:projetoreciclar.eco@gmail.com">
+                        <a href="mailto:suporte@estacaoreciclar.com.br">
                             <svg class="icone" aria-hidden="true">
                                 <use href="#i-email" />
                             </svg>
-                            <span><b>E-mail</b>projetoreciclar.eco@gmail.com</span>
+                            <span><b>E-mail</b>suporte@estacaoreciclar.com.br</span>
                         </a>
                     </li>
                 </ul>
             </div>
             <div>
                 <h2>Venha reciclar agora</h2>
-                <address>R. Vaud, 205, Lauzane Paulista<br>São Paulo, SP, 02443-060</address>
+                <address>R. Vaud, 205, Lauzane Paulista (no Andorinha Hiper)<br>São Paulo, SP, 02443-060<br>Segunda a sexta, 08h às 20h</address>
                 <a class="botao botao-claro" href="https://maps.app.goo.gl/EnzVQgPKzck1uDdi8" target="_blank"
                     rel="noopener">
                     <svg class="icone" aria-hidden="true">
@@ -583,7 +627,7 @@
                 </a>
             </div>
         </div>
-        <p class="rodape-fim">Projeto Reciclar, coletando recicláveis desde 2014.</p>
+        <p class="rodape-fim">Projeto Reciclar, coletando recicláveis desde 2014. CNPJ 37.412.873/0001-11.</p>
     </footer>
 
     <button class="topo" type="button" aria-label="Voltar ao topo">
