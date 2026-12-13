@@ -126,7 +126,7 @@ function atualizarRio() {
     const retirados = lixos.length - restantes;
 
     rio.style.setProperty('--sujeira', restantes / lixos.length);
-    peixes.forEach((peixe, i) => peixe.classList.toggle('voltou', i <= retirados));
+    peixes.forEach((peixe, i) => peixe.classList.toggle('voltou', i < 1 + retirados * 1.5));
     reiniciar.hidden = restantes > 0;
 
     if (retirados === 0) {

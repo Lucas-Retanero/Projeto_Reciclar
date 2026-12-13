@@ -61,12 +61,33 @@
                 <path d="M12 7.500V12l3 2" />
             </g>
         </symbol>
-        <symbol id="peixe" viewBox="0 0 64 40">
-            <path fill="currentColor" d="M44 20L62 6v28z" />
-            <ellipse cx="27" cy="20" rx="23" ry="15" fill="currentColor" />
-            <path fill="#fff" opacity=".28" d="M4 20c4 9 12 15 23 15s19-6 23-15z" />
-            <circle cx="15" cy="16" r="4" fill="#fff" />
-            <circle cx="14" cy="16" r="2" fill="#163d2b" />
+        <symbol id="ramo" viewBox="0 0 150 220">
+            <g transform="translate(-4 112) rotate(-55) scale(1.15)">
+                <path fill="#33c481" d="M0 0C22-38 70-36 100 0Z" />
+                <path fill="#21a366" d="M0 0C22 38 70 36 100 0Z" />
+            </g>
+            <g transform="translate(-6 128) rotate(44) scale(0.95)">
+                <path fill="#1c8a55" d="M0 0C22-38 70-36 100 0Z" />
+                <path fill="#185c37" d="M0 0C22 38 70 36 100 0Z" />
+            </g>
+            <g transform="translate(0 120) rotate(-6) scale(1.42)">
+                <path fill="#21a366" d="M0 0C22-38 70-36 100 0Z" />
+                <path fill="#127a48" d="M0 0C22 38 70 36 100 0Z" />
+            </g>
+        </symbol>
+        <symbol id="nuvem" viewBox="0 0 200 116">
+            <g fill="#d3e3ee">
+                <rect x="6" y="62" width="188" height="50" rx="25" />
+                <circle cx="56" cy="68" r="30" />
+                <circle cx="104" cy="48" r="44" />
+                <circle cx="149" cy="70" r="30" />
+            </g>
+            <g fill="#f3f8fb">
+                <rect x="12" y="68" width="176" height="40" rx="20" />
+                <circle cx="58" cy="73" r="27" />
+                <circle cx="104" cy="55" r="41" />
+                <circle cx="147" cy="76" r="26" />
+            </g>
         </symbol>
         <symbol id="i-pin" viewBox="0 0 24 24">
             <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -113,8 +134,12 @@
                             <use href="#i-whatsapp" />
                         </svg>Falar no WhatsApp</a>
                     <p>R. Vaud, 205, Lauzane Paulista</p>
-                    <img src="./src/icons/esquerda-baixo.png" alt="" width="176" height="225">
-                    <img src="./src/icons/direita-baixo.png" alt="" width="197" height="267">
+                    <svg class="ramo ramo-menu-esq" viewBox="0 0 150 220" aria-hidden="true">
+                        <use href="#ramo" />
+                    </svg>
+                    <svg class="ramo ramo-menu-dir" viewBox="0 0 150 220" aria-hidden="true">
+                        <use href="#ramo" />
+                    </svg>
                 </div>
             </nav>
         </div>
@@ -167,10 +192,18 @@
         </section>
 
         <section class="ambiente">
-            <img class="folha folha-esq-cima" src="./src/icons/esquerda-cima.png" alt="" width="203" height="278">
-            <img class="folha folha-esq-baixo" src="./src/icons/esquerda-baixo.png" alt="" width="176" height="225">
-            <img class="folha folha-dir-cima" src="./src/icons/direita-cima.png" alt="" width="198" height="275">
-            <img class="folha folha-dir-baixo" src="./src/icons/direita-baixo.png" alt="" width="197" height="267">
+            <svg class="ramo ramo-1" viewBox="0 0 150 220" aria-hidden="true">
+                <use href="#ramo" />
+            </svg>
+            <svg class="ramo ramo-2" viewBox="0 0 150 220" aria-hidden="true">
+                <use href="#ramo" />
+            </svg>
+            <svg class="ramo ramo-3" viewBox="0 0 150 220" aria-hidden="true">
+                <use href="#ramo" />
+            </svg>
+            <svg class="ramo ramo-4" viewBox="0 0 150 220" aria-hidden="true">
+                <use href="#ramo" />
+            </svg>
             <div class="container ambiente-conteudo">
                 <h2>O nosso planeta precisa de você!</h2>
                 <p>Todos os dias, toneladas de lixo são descartadas em lugares inadequados, causando sérios danos à nossa
@@ -181,10 +214,18 @@
         </section>
 
         <section id="materiais" class="materiais">
-            <img class="nuvem nuvem-1" src="./src/icons/nuvem1.png" alt="" width="176" height="295">
-            <img class="nuvem nuvem-2" src="./src/icons/nuvem2.png" alt="" width="322" height="299">
-            <img class="nuvem nuvem-3" src="./src/icons/nuvem3.png" alt="" width="293" height="293">
-            <img class="nuvem nuvem-4" src="./src/icons/nuvem4.png" alt="" width="126" height="318">
+            <svg class="nuvem nuvem-1" viewBox="0 0 200 116" aria-hidden="true">
+                <use href="#nuvem" />
+            </svg>
+            <svg class="nuvem nuvem-2" viewBox="0 0 200 116" aria-hidden="true">
+                <use href="#nuvem" />
+            </svg>
+            <svg class="nuvem nuvem-3" viewBox="0 0 200 116" aria-hidden="true">
+                <use href="#nuvem" />
+            </svg>
+            <svg class="nuvem nuvem-4" viewBox="0 0 200 116" aria-hidden="true">
+                <use href="#nuvem" />
+            </svg>
             <div class="container">
                 <h2>Recebemos materiais como</h2>
                 <p class="materiais-dica">Toque em um material para ver o que acontece com ele.</p>
@@ -294,6 +335,7 @@
             </div>
 
             <div class="rio">
+                <div class="raios" aria-hidden="true"></div>
                 <div class="turvo" aria-hidden="true"></div>
                 <i class="bolha bolha-1" aria-hidden="true"></i>
                 <i class="bolha bolha-2" aria-hidden="true"></i>
@@ -301,24 +343,182 @@
                 <i class="bolha bolha-4" aria-hidden="true"></i>
                 <i class="bolha bolha-5" aria-hidden="true"></i>
                 <i class="bolha bolha-6" aria-hidden="true"></i>
-                <svg class="peixe peixe-1" aria-hidden="true"><use href="#peixe" /></svg>
-                <svg class="peixe peixe-2" aria-hidden="true"><use href="#peixe" /></svg>
-                <svg class="peixe peixe-3" aria-hidden="true"><use href="#peixe" /></svg>
-                <svg class="peixe peixe-4" aria-hidden="true"><use href="#peixe" /></svg>
-                <svg class="peixe peixe-5" aria-hidden="true"><use href="#peixe" /></svg>
-                <img class="planta planta-1" src="./src/icons/esquerda-baixo.png" alt="" width="176" height="225">
-                <img class="planta planta-2" src="./src/icons/direita-baixo.png" alt="" width="197" height="267">
+                <i class="bolha bolha-7" aria-hidden="true"></i>
+                <span class="peixe" style="--cor: #ff8a3d; --x: 14%; --y: 30%; --t: 26s; --d: -5.6s; --l: 5rem" aria-hidden="true">
+                    <svg viewBox="0 0 100 60">
+                        <path class="cauda" fill="var(--cor)" d="M26 30L3 10q11 20 0 40z" />
+                        <path fill="var(--cor)" d="M36 15Q50-2 70 12zM42 46q6 14 20 4z" />
+                        <path fill="var(--cor)" d="M18 30C30 6 68 2 93 25q5 5 0 10C68 58 30 54 18 30z" />
+                        <path fill="#fff" d="M62 9q-9 21 0 42l9-1q-8-20 0-40zM36 13q-7 17 0 34l8 2q-7-19 0-38z" />
+                        <path fill="#fff" opacity=".3" d="M24 38c16 18 50 17 70-3-24 10-48 11-70 3z" />
+                        <path fill="#000" opacity=".16" d="M60 31q-7 13-20 11 6-12 20-11z" />
+                        <path fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2" d="M71 17q-9 13 0 27" />
+                        <circle cx="81" cy="25" r="6" fill="#fff" />
+                        <circle cx="82.500" cy="25" r="3.200" fill="#12261c" />
+                        <circle cx="83.800" cy="23.600" r="1.100" fill="#fff" />
+                    </svg>
+                </span>
+                <span class="peixe peixe-esq" style="--cor: #ffc933; --x: 74%; --y: 24%; --t: 31s; --d: -8.8s; --l: 4rem" aria-hidden="true">
+                    <svg viewBox="0 0 100 60">
+                        <path class="cauda" fill="var(--cor)" d="M26 30L3 10q11 20 0 40z" />
+                        <path fill="var(--cor)" d="M36 15Q50-2 70 12zM42 46q6 14 20 4z" />
+                        <path fill="var(--cor)" d="M18 30C30 6 68 2 93 25q5 5 0 10C68 58 30 54 18 30z" />
+                        <path fill="#fff" opacity=".3" d="M24 38c16 18 50 17 70-3-24 10-48 11-70 3z" />
+                        <path fill="#000" opacity=".16" d="M60 31q-7 13-20 11 6-12 20-11z" />
+                        <path fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2" d="M71 17q-9 13 0 27" />
+                        <circle cx="81" cy="25" r="6" fill="#fff" />
+                        <circle cx="82.500" cy="25" r="3.200" fill="#12261c" />
+                        <circle cx="83.800" cy="23.600" r="1.100" fill="#fff" />
+                    </svg>
+                </span>
+                <span class="peixe" style="--cor: #35c98a; --x: 58%; --y: 50%; --t: 36s; --d: -21.0s; --l: 4.5rem" aria-hidden="true">
+                    <svg viewBox="0 0 100 60">
+                        <path class="cauda" fill="var(--cor)" d="M26 30L3 10q11 20 0 40z" />
+                        <path fill="var(--cor)" d="M36 15Q50-2 70 12zM42 46q6 14 20 4z" />
+                        <path fill="var(--cor)" d="M18 30C30 6 68 2 93 25q5 5 0 10C68 58 30 54 18 30z" />
+                        <path fill="#fff" opacity=".3" d="M24 38c16 18 50 17 70-3-24 10-48 11-70 3z" />
+                        <path fill="#000" opacity=".16" d="M60 31q-7 13-20 11 6-12 20-11z" />
+                        <path fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2" d="M71 17q-9 13 0 27" />
+                        <circle cx="81" cy="25" r="6" fill="#fff" />
+                        <circle cx="82.500" cy="25" r="3.200" fill="#12261c" />
+                        <circle cx="83.800" cy="23.600" r="1.100" fill="#fff" />
+                    </svg>
+                </span>
+                <span class="peixe peixe-esq" style="--cor: #ff6f61; --x: 34%; --y: 58%; --t: 29s; --d: -17.9s; --l: 3.5rem" aria-hidden="true">
+                    <svg viewBox="0 0 100 60">
+                        <path class="cauda" fill="var(--cor)" d="M26 30L3 10q11 20 0 40z" />
+                        <path fill="var(--cor)" d="M36 15Q50-2 70 12zM42 46q6 14 20 4z" />
+                        <path fill="var(--cor)" d="M18 30C30 6 68 2 93 25q5 5 0 10C68 58 30 54 18 30z" />
+                        <path fill="#fff" opacity=".3" d="M24 38c16 18 50 17 70-3-24 10-48 11-70 3z" />
+                        <path fill="#000" opacity=".16" d="M60 31q-7 13-20 11 6-12 20-11z" />
+                        <path fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2" d="M71 17q-9 13 0 27" />
+                        <circle cx="81" cy="25" r="6" fill="#fff" />
+                        <circle cx="82.500" cy="25" r="3.200" fill="#12261c" />
+                        <circle cx="83.800" cy="23.600" r="1.100" fill="#fff" />
+                    </svg>
+                </span>
+                <span class="peixe" style="--cor: #ffc933; --x: 80%; --y: 40%; --t: 22s; --d: -16.9s; --l: 2.75rem" aria-hidden="true">
+                    <svg viewBox="0 0 100 60">
+                        <path class="cauda" fill="var(--cor)" d="M26 30L3 10q11 20 0 40z" />
+                        <path fill="var(--cor)" d="M36 15Q50-2 70 12zM42 46q6 14 20 4z" />
+                        <path fill="var(--cor)" d="M18 30C30 6 68 2 93 25q5 5 0 10C68 58 30 54 18 30z" />
+                        <path fill="#fff" opacity=".3" d="M24 38c16 18 50 17 70-3-24 10-48 11-70 3z" />
+                        <path fill="#000" opacity=".16" d="M60 31q-7 13-20 11 6-12 20-11z" />
+                        <path fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2" d="M71 17q-9 13 0 27" />
+                        <circle cx="81" cy="25" r="6" fill="#fff" />
+                        <circle cx="82.500" cy="25" r="3.200" fill="#12261c" />
+                        <circle cx="83.800" cy="23.600" r="1.100" fill="#fff" />
+                    </svg>
+                </span>
+                <span class="peixe peixe-esq" style="--cor: #ff8a3d; --x: 12%; --y: 46%; --t: 40s; --d: -32.0s; --l: 3rem" aria-hidden="true">
+                    <svg viewBox="0 0 100 60">
+                        <path class="cauda" fill="var(--cor)" d="M26 30L3 10q11 20 0 40z" />
+                        <path fill="var(--cor)" d="M36 15Q50-2 70 12zM42 46q6 14 20 4z" />
+                        <path fill="var(--cor)" d="M18 30C30 6 68 2 93 25q5 5 0 10C68 58 30 54 18 30z" />
+                        <path fill="#fff" d="M62 9q-9 21 0 42l9-1q-8-20 0-40zM36 13q-7 17 0 34l8 2q-7-19 0-38z" />
+                        <path fill="#fff" opacity=".3" d="M24 38c16 18 50 17 70-3-24 10-48 11-70 3z" />
+                        <path fill="#000" opacity=".16" d="M60 31q-7 13-20 11 6-12 20-11z" />
+                        <path fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2" d="M71 17q-9 13 0 27" />
+                        <circle cx="81" cy="25" r="6" fill="#fff" />
+                        <circle cx="82.500" cy="25" r="3.200" fill="#12261c" />
+                        <circle cx="83.800" cy="23.600" r="1.100" fill="#fff" />
+                    </svg>
+                </span>
+                <span class="peixe" style="--cor: #8fd0f5; --x: 40%; --y: 20%; --t: 19s; --d: -8.2s; --l: 2.25rem" aria-hidden="true">
+                    <svg viewBox="0 0 100 60">
+                        <path class="cauda" fill="var(--cor)" d="M26 30L3 10q11 20 0 40z" />
+                        <path fill="var(--cor)" d="M36 15Q50-2 70 12zM42 46q6 14 20 4z" />
+                        <path fill="var(--cor)" d="M18 30C30 6 68 2 93 25q5 5 0 10C68 58 30 54 18 30z" />
+                        <path fill="#fff" opacity=".3" d="M24 38c16 18 50 17 70-3-24 10-48 11-70 3z" />
+                        <path fill="#000" opacity=".16" d="M60 31q-7 13-20 11 6-12 20-11z" />
+                        <path fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2" d="M71 17q-9 13 0 27" />
+                        <circle cx="81" cy="25" r="6" fill="#fff" />
+                        <circle cx="82.500" cy="25" r="3.200" fill="#12261c" />
+                        <circle cx="83.800" cy="23.600" r="1.100" fill="#fff" />
+                    </svg>
+                </span>
+                <svg class="areia" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+                    <path fill="#b39660" d="M0 50Q180 6 420 46T900 44T1440 30V120H0Z" />
+                    <path fill="#d9bf86" d="M0 82Q240 48 520 78T1040 74T1440 70V120H0Z" />
+                </svg>
+                <svg class="alga alga-1" viewBox="0 0 100 170" aria-hidden="true">
+                    <g fill="none" stroke-linecap="round">
+                        <path stroke="#185c37" stroke-width="11" d="M36 168C14 130 46 108 28 74S30 34 22 22" />
+                        <path stroke="#21a366" stroke-width="13" d="M52 168C76 128 36 100 56 62S46 24 56 6" />
+                        <path stroke="#33c481" stroke-width="9" d="M66 168C62 140 90 124 76 98S84 72 82 62" />
+                    </g>
+                </svg>
+                <svg class="alga alga-2" viewBox="0 0 100 170" aria-hidden="true">
+                    <g fill="none" stroke-linecap="round">
+                        <path stroke="#185c37" stroke-width="11" d="M36 168C14 130 46 108 28 74S30 34 22 22" />
+                        <path stroke="#21a366" stroke-width="13" d="M52 168C76 128 36 100 56 62S46 24 56 6" />
+                        <path stroke="#33c481" stroke-width="9" d="M66 168C62 140 90 124 76 98S84 72 82 62" />
+                    </g>
+                </svg>
+                <svg class="alga alga-3" viewBox="0 0 100 170" aria-hidden="true">
+                    <g fill="none" stroke-linecap="round">
+                        <path stroke="#185c37" stroke-width="11" d="M36 168C14 130 46 108 28 74S30 34 22 22" />
+                        <path stroke="#21a366" stroke-width="13" d="M52 168C76 128 36 100 56 62S46 24 56 6" />
+                        <path stroke="#33c481" stroke-width="9" d="M66 168C62 140 90 124 76 98S84 72 82 62" />
+                    </g>
+                </svg>
+                <svg class="alga alga-4" viewBox="0 0 100 170" aria-hidden="true">
+                    <g fill="none" stroke-linecap="round">
+                        <path stroke="#185c37" stroke-width="11" d="M36 168C14 130 46 108 28 74S30 34 22 22" />
+                        <path stroke="#21a366" stroke-width="13" d="M52 168C76 128 36 100 56 62S46 24 56 6" />
+                        <path stroke="#33c481" stroke-width="9" d="M66 168C62 140 90 124 76 98S84 72 82 62" />
+                    </g>
+                </svg>
+                <svg class="pedra pedra-1" viewBox="0 0 120 60" aria-hidden="true">
+                    <path fill="#64798a" d="M4 60Q6 26 34 22 46 2 74 12q32 2 42 48z" />
+                    <path fill="#8197a8" d="M34 22Q46 2 74 12q14 1 24 12-22-6-34 6-14-12-30-8z" />
+                </svg>
+                <svg class="pedra pedra-2" viewBox="0 0 120 60" aria-hidden="true">
+                    <path fill="#64798a" d="M4 60Q6 26 34 22 46 2 74 12q32 2 42 48z" />
+                    <path fill="#8197a8" d="M34 22Q46 2 74 12q14 1 24 12-22-6-34 6-14-12-30-8z" />
+                </svg>
+                <svg class="estrela" viewBox="0 0 50 50" aria-hidden="true">
+                    <path fill="#ff8a3d" stroke="#ff8a3d" stroke-width="5" stroke-linejoin="round"
+                        d="M25 5l5 14h15L33 28l5 15-13-9-13 9 5-15L5 19h15z" />
+                </svg>
                 <button class="lixo lixo-1" type="button" aria-label="Retirar a garrafa plástica do rio">
-                    <img src="./src/icons/garrafa-de-plastico%201.png" alt="" width="140" height="140">
+                    <svg viewBox="0 0 80 80" aria-hidden="true">
+                        <g transform="rotate(-24 40 40)">
+                            <rect x="34" y="4" width="12" height="9" rx="2" fill="#075eb6" />
+                            <path fill="#cdeefa" d="M35 12h10v5c6 4 9 7 9 14v36q0 8-8 8H34q-8 0-8-8V31c0-7 3-10 9-14z" />
+                            <path fill="#2b93d1" d="M26 37h28v19H26z" />
+                            <path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" d="M32 26v8M32 60v9" />
+                        </g>
+                    </svg>
                 </button>
-                <button class="lixo lixo-2" type="button" aria-label="Retirar a caixa de papelão do rio">
-                    <img src="./src/icons/caixa%201.png" alt="" width="140" height="140">
+                <button class="lixo lixo-2" type="button" aria-label="Retirar a lata do rio">
+                    <svg viewBox="0 0 80 80" aria-hidden="true">
+                        <g transform="rotate(28 40 40)">
+                            <rect x="23" y="12" width="34" height="58" rx="6" fill="#c9d3da" />
+                            <path fill="#e2493f" d="M23 24h34v17l-5 5 5 4v8H23z" />
+                            <ellipse cx="40" cy="14" rx="15" ry="4" fill="#8d9aa4" />
+                            <path stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7" d="M30 28v24" />
+                        </g>
+                    </svg>
                 </button>
-                <button class="lixo lixo-3" type="button" aria-label="Retirar o vidro quebrado do rio">
-                    <img src="./src/icons/vidro-quebrado%201.png" alt="" width="140" height="140">
+                <button class="lixo lixo-3" type="button" aria-label="Retirar a caixa de papelão do rio">
+                    <svg viewBox="0 0 80 80" aria-hidden="true">
+                        <g transform="rotate(-8 40 40)">
+                            <path fill="#b9844f" d="M14 30l26 10v34L14 63z" />
+                            <path fill="#9a6a3c" d="M66 30L40 40v34l26-11z" />
+                            <path fill="#d9ab74" d="M14 30l26-10 26 10-26 10z" />
+                            <path fill="#e8c18d" d="M14 30L5 19l27-10 8 11zM66 30l9-11L48 9l-8 11z" />
+                        </g>
+                    </svg>
                 </button>
-                <button class="lixo lixo-4" type="button" aria-label="Retirar a bateria do rio">
-                    <img src="./src/icons/bateria%201.png" alt="" width="140" height="140">
+                <button class="lixo lixo-4" type="button" aria-label="Retirar a sacola plástica do rio">
+                    <svg viewBox="0 0 80 80" aria-hidden="true">
+                        <g>
+                            <path fill="none" stroke="#eef6fa" stroke-width="5" stroke-linecap="round" d="M27 28c-6-22 10-24 11-3M46 25c2-21 19-17 10 4" />
+                            <path fill="#eef6fa" opacity=".92" d="M22 24q9 8 19 1 8 8 19 1 12 25 7 43-12 9-26 3-14 6-27-3-4-24 8-45z" />
+                            <path fill="none" stroke="#a9c6d6" stroke-width="2" stroke-linecap="round" d="M30 38q4 12-3 25M50 36q-3 14 6 26M40 48v14" />
+                        </g>
+                    </svg>
                 </button>
                 <div class="rio-painel" hidden>
                     <p aria-live="polite"></p>
@@ -329,8 +529,12 @@
     </main>
 
     <footer id="contato" class="rodape">
-        <img class="folha folha-rodape-esq" src="./src/icons/esquerda-cima.png" alt="" width="203" height="278">
-        <img class="folha folha-rodape-dir" src="./src/icons/direita-cima.png" alt="" width="198" height="275">
+        <svg class="ramo ramo-rodape-esq" viewBox="0 0 150 220" aria-hidden="true">
+            <use href="#ramo" />
+        </svg>
+        <svg class="ramo ramo-rodape-dir" viewBox="0 0 150 220" aria-hidden="true">
+            <use href="#ramo" />
+        </svg>
         <div class="container rodape-conteudo">
             <div>
                 <h2>Fale conosco</h2>
