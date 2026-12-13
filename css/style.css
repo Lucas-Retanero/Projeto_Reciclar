@@ -1,499 +1,674 @@
+/* ---------- Tokens: as cores originais do projeto ---------- */
+:root {
+    --folha: #21a366;
+    --folha-texto: #16784b;
+    --mata: #28694a;
+    --mata-funda: #163d2b;
+    --ceu: #1a7cb9;
+    --rio: #075eb6;
+    --claro: #f6f6f6;
+    --branco: #fff;
+    --tinta: #1b2a22;
+    --linha: #d5e3ee;
+    --sol: #ffd25a;
+
+    --titulo: "Montserrat", "Segoe UI", sans-serif;
+    --texto: "Nunito Sans", "Segoe UI", sans-serif;
+
+    --largura: 72rem;
+    --secao: clamp(4rem, 9vw, 7.5rem);
+    --altura-cabecalho: 4.5rem;
+    --saida: cubic-bezier(.16, 1, .3, 1);
+}
+
 html {
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    scroll-padding-top: var(--altura-cabecalho);
+    scrollbar-color: var(--folha) var(--claro);
 }
 
 body {
-    font-family: "Nunito Sans", sans-serif;
-    background-color: #f6f6f6;
-    position: relative;
+    font-family: var(--texto);
+    font-size: 1.125rem;
+    line-height: 1.65;
+    color: var(--tinta);
+    background: var(--claro);
+    overflow-x: clip;
 }
 
-::-webkit-scrollbar {
-    background-color: #f6f6f6;
-    width: 12px;
+h1,
+h2,
+h3 {
+    font-family: var(--titulo);
+    line-height: 1.12;
+    letter-spacing: -.015em;
+    text-wrap: balance;
 }
 
-::-webkit-scrollbar-thumb {
-    width: 10px;
-    background-color: #21A366;
-    border-radius: 20px;
+h2 {
+    font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+    font-weight: 800;
+    text-transform: uppercase;
 }
 
-#logo {
-    width: 4rem;
+p {
+    text-wrap: pretty;
 }
 
+::selection {
+    background: var(--sol);
+    color: var(--tinta);
+}
+
+:focus-visible {
+    outline: 3px solid var(--sol);
+    outline-offset: 3px;
+}
+
+.container {
+    width: min(100% - 2.5rem, var(--largura));
+    margin-inline: auto;
+}
+
+.so-leitor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.pular {
+    position: fixed;
+    top: .5rem;
+    left: .5rem;
+    z-index: 30;
+    padding: .5rem 1rem;
+    border-radius: .5rem;
+    background: var(--branco);
+    transform: translateY(-200%);
+}
+
+.pular:focus {
+    transform: none;
+}
+
+.icone {
+    width: 1.4em;
+    height: 1.4em;
+    flex: none;
+}
+
+/* ---------- Cabeçalho ---------- */
 .cabecalho {
-    display: flex;
-    flex-direction: row;
-    background-color: #21A366;
-    color: #f6f6f6;
-    gap: 2rem;
-    padding: 1rem;
-    padding-left: 2rem;
-    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--mata-funda);
+    color: var(--branco);
 }
 
-.menu {
+.cabecalho-conteudo {
+    min-height: var(--altura-cabecalho);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    font-family: var(--titulo);
+    font-weight: 800;
+    font-size: 1.125rem;
+    text-transform: uppercase;
+}
+
+.marca img {
+    width: 2.5rem;
+    height: auto;
+}
+
+.menu ul {
+    display: flex;
+    gap: .25rem;
+}
+
+.menu a {
+    display: block;
+    padding: .6rem 1rem;
+    border-radius: 2rem;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background-color .2s;
+}
+
+.menu a:hover {
+    background: var(--mata);
+}
+
+.menu a[aria-current] {
+    background: var(--folha-texto);
+}
+
+.menu-botao {
     display: none;
 }
 
-ul {
-    display: flex;
-    flex-direction: row;
-    background-color: #28694a;
-    padding-left: 2rem;
-    padding-top: 0.5rem;
-    padding-bottom: 0.5rem;
-    font-size: 20px;
-    gap: 3rem;
-}
-
-ul a {
-    transition: 0.2s;
-}
-
-ul a:hover {
-    transform: scale(1.1);
-    transition: 0.1s;
-    color: #fff;
-    font-weight: 600;
-}
-
+/* ---------- Início ---------- */
 .inicio {
     display: flex;
-    flex-direction: column;
-    gap: 2rem;
     align-items: center;
-    justify-content: center;
-    width: 100%;
-    min-height: calc(100vh - 80px);
-    background-image: url(../src/fundo/fundo-desktop.png);
-    background-repeat: round;
+    min-height: min(46rem, calc(100svh - var(--altura-cabecalho)));
+    padding-block: var(--secao);
+    color: var(--branco);
+    background:
+        linear-gradient(90deg, rgb(10 36 24 / .88) 0%, rgb(10 36 24 / .65) 45%, rgb(10 36 24 / .1) 100%),
+        url("../src/fundo/hero-desktop.jpg") center / cover;
 }
 
-.inicio h2 {
-    text-transform: uppercase;
-    font-weight: 700;
-    text-align: center;
-    font-size: 4.5rem;
-    color: #fff;
+.inicio-conteudo > * {
+    animation: entrada .9s var(--saida) both;
 }
 
-.inicio a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 36px;
-    border-radius: 25px;
-    width: 25rem;
-    height: 5rem;
-    background-color: #21A366;
+.inicio-conteudo > :nth-child(2) { animation-delay: .08s; }
+.inicio-conteudo > :nth-child(3) { animation-delay: .16s; }
+.inicio-conteudo > :nth-child(4) { animation-delay: .24s; }
+
+@keyframes entrada {
+    from {
+        opacity: 0;
+        transform: translateY(1.25rem);
+    }
+}
+
+.inicio h1 {
+    max-width: 18ch;
+    font-size: clamp(2.25rem, 1rem + 5.5vw, 4.75rem);
     font-weight: 800;
-    transition: 0.3s;
+    text-transform: uppercase;
 }
 
-.inicio a:hover {
-    transform: scale(1.1);
-    transition: 0.4s;
+.inicio h1 span {
+    display: block;
+    color: #4be09b;
 }
 
+.inicio p {
+    max-width: 34rem;
+    margin-top: 1.5rem;
+    font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem);
+}
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .875rem;
+    margin-top: 2.25rem;
+}
+
+.botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    min-height: 3.5rem;
+    padding: .75rem 2rem;
+    border: 2px solid transparent;
+    border-radius: 3rem;
+    font-family: var(--titulo);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    transition: background-color .2s, color .2s, transform .2s var(--saida);
+}
+
+.botao:hover {
+    transform: translateY(-2px);
+}
+
+.botao:active {
+    transform: none;
+}
+
+.botao-principal {
+    background: var(--folha-texto);
+    color: var(--branco);
+}
+
+.botao-principal:hover {
+    background: #125f3c;
+}
+
+.botao-vazado {
+    border-color: var(--branco);
+}
+
+.botao-vazado:hover,
+.botao-claro {
+    background: var(--branco);
+    color: var(--mata-funda);
+}
+
+.botao-claro:hover {
+    background: var(--sol);
+}
+
+.inicio .inicio-endereco {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: 1rem;
+}
+
+/* ---------- Quem somos ---------- */
 .quem {
-    height: 43rem;
+    padding-block: var(--secao);
+}
+
+.quem-conteudo {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: clamp(2rem, 6vw, 5rem);
+}
+
+.quem h2 {
+    color: var(--mata);
+}
+
+.quem-texto p {
+    margin-top: 1.25rem;
+    font-size: 1.25rem;
+}
+
+.quem h3 {
+    margin-top: 2rem;
+    font-size: 1.125rem;
+    color: var(--mata);
+}
+
+.publico {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 1rem;
+}
+
+.publico li {
+    padding: .35rem 1rem;
+    border-radius: 2rem;
+    background: #dcefe4;
+    color: var(--mata-funda);
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+/* O recorte em "folha" do design original */
+.quem-foto {
     width: 100%;
-    padding-top: 6.5rem;
-    padding-bottom: 6.5rem;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 10rem;
-    padding: 3rem;
+    height: auto;
+    border-radius: 0 clamp(3rem, 8vw, 6.25rem) clamp(1.5rem, 4vw, 3.125rem);
 }
 
-.quem img {
-    width: 40rem;
-    border-radius: 0px 100px 50px 100px;
-}
-
-.texto-quem {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: 30px;
-    gap: 3.5rem;
-    text-align: justify;
-    width: 40rem;
-}
-
-.texto-quem h3 {
-    font-size: 40px;
-    text-transform: uppercase;
-}
-
-.folha-nuvem {
-    position: relative;
-}
-
+/* ---------- Faixa do planeta ---------- */
 .ambiente {
-    background-color: #28694a;
-    height: 18rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: #e8e8e8;
-    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--secao);
+    background: var(--mata);
+    color: var(--branco);
     text-align: center;
-    gap: 2rem;
 }
 
-.ambiente h3 {
-    font-weight: 650;
-    color: #fff;
-    font-size: 35px;
-    text-transform: uppercase;
+.ambiente-conteudo {
+    position: relative;
+    max-width: 46rem;
 }
 
 .ambiente p {
-    font-size: 30px;
-    font-weight: 250;
+    margin-top: 1.5rem;
+    font-size: 1.25rem;
 }
 
-#folha-esquerda-cima {
-    width: 9rem;
+.folha {
     position: absolute;
-    left: 0px;
-    top: 36.6rem;
+    width: clamp(3.5rem, 10vw, 9rem);
+    height: auto;
+    pointer-events: none;
 }
 
-#folha-esquerda-baixo {
-    width: 8rem;
-    position: absolute;
-    left: 0px;
-    top: 57.2rem;
-}
+.folha-esq-cima { top: 0; left: 0; }
+.folha-esq-baixo { bottom: 0; left: 0; }
+.folha-dir-cima { top: 0; right: 0; }
+.folha-dir-baixo { bottom: 0; right: 0; }
 
-#folha-direita-cima {
-    width: 9rem;
-    position: absolute;
-    right: 0px;
-    top: 37.3rem;
-}
-
-#folha-direita-baixo {
-    width: 9rem;
-    position: absolute;
-    right: 0;
-    top: 55.5rem;
-}
-
+/* ---------- Materiais (céu) ---------- */
 .materiais {
-    width: 100%;
-    height: 58rem;
-    background-image: url(../src/fundo/Rectangle\ 43.png);
-    background-repeat: round;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding-top: 5rem;
-    padding-bottom: 5rem;
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--secao) calc(var(--secao) + 2rem);
+    background: linear-gradient(var(--ceu), var(--rio));
+    color: var(--branco);
+    text-align: center;
 }
 
-.materiais h3 {
-    text-transform: uppercase;
-    color: #fff;
-    font-size: 40px;
+.materiais .container {
+    position: relative;
 }
 
-.materiais-itens {
-    padding-top: 4rem;
+.nuvem {
+    position: absolute;
+    height: auto;
+    opacity: .9;
+    pointer-events: none;
+    animation: flutuar 9s ease-in-out infinite alternate;
+}
+
+.nuvem-1 { left: 0; top: 4%; width: clamp(2.5rem, 7vw, 7rem); }
+.nuvem-2 { left: 4%; bottom: -1%; width: clamp(5rem, 13vw, 13rem); animation-delay: -3s; }
+.nuvem-3 { right: 6%; top: 2%; width: clamp(4rem, 10vw, 10rem); animation-delay: -5s; }
+.nuvem-4 { right: 0; bottom: 8%; width: clamp(2rem, 5vw, 5rem); animation-delay: -7s; }
+
+@keyframes flutuar {
+    to {
+        translate: 0 -.9rem;
+    }
+}
+
+.materiais-lista {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-    gap: 4rem;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3rem 1.5rem;
+    max-width: 58rem;
+    margin: 3.5rem auto 0;
 }
 
-.materiais-itens p {
-    text-transform: uppercase;
-    color: #fff;
-    font-size: 30px;
-}
-
-.icons-materiais {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 200px;
-    width: 15rem;
-    height: 15rem;
-    background-color: #fff;
-    border: solid 5px #1F8DCD;
-    z-index: 1;
-}
-
-.icons-materiais img {
-    width: 10rem;
-}
-
-#caixa {
-    width: 11rem;
-}
-
-#garrafa {
-    width: 12rem;
-}
-
-
-.itens {
+.materiais-lista li {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 1rem;
-}
-
-#nuvem1 {
-    position: absolute;
-    left: 0px;
-}
-
-#nuvem2 {
-    position: absolute;
-    left: 10rem;
-    top: 89rem;
-}
-
-#nuvem3 {
-    position: absolute;
-    right: 10rem;
-}
-
-#nuvem4 {
-    position: absolute;
-    right: 0;
-    top: 96rem;
-}
-
-.decomposicao {
-    display: flex;
-    justify-content: center;
-    padding: 3rem;
-    width: 100%;
-    height: 60rem;
-    align-items: center;
-}
-
-.rolagem {
-    overflow-x: auto;
-}
-
-table {
-    border-collapse: collapse;
-    height: 20rem;
-}
-
-caption {
-    background-color: #075eb6;
-    border: solid #f6f6f6;
-    border-bottom: 0;
-    font-size: 35px;
-    padding: 2rem;
-    color: #fff;
+    font-family: var(--titulo);
     font-weight: 700;
-}
-
-tbody {
-    background-color: #369cd7;
-}
-
-td, th {
-    border: solid #ffffff;
-    width: 20rem;
-    height: 10rem;
-    vertical-align: middle;
-    text-align: center;
-    padding: 1.5rem;
-    font-size: 20px;
-    color: #fff;
-    text-align: center;
-    font-weight: 500;
-}
-
-#td-titulo {
-    color: #fff;
-    background-color: #075eb6;
-    font-size: 22px;
-    font-weight: 650;
-}
-
-.icons-materiais-tabela {
-    background-color: #fff;
-    border-radius: 100px;
-    padding: 1.5rem;
-    height: 9rem;
-    width: 9rem;
-}
-
-.agua {
-    background-image: url(../src/fundo/agua.png);
-    background-repeat: round;
-    width: 100%;
-    height: 25rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.agua h3 {
-    font-size: 35px;
+    font-size: clamp(1rem, .7rem + 1vw, 1.375rem);
     text-transform: uppercase;
-    color: #fff;
+}
+
+.circulo {
+    display: grid;
+    place-items: center;
+    width: min(100%, 11.5rem);
+    aspect-ratio: 1;
+    border: .4rem solid #8fd0f5;
+    border-radius: 50%;
+    background: var(--branco);
+    box-shadow: 0 .9rem 1.5rem -.5rem rgb(3 40 80 / .45);
+}
+
+.circulo img {
+    width: 62%;
+    height: auto;
+}
+
+/* ---------- Tabela de decomposição ---------- */
+.decomposicao {
+    padding-block: var(--secao) 3rem;
+}
+
+.decomposicao h2 {
+    max-width: 22ch;
+    color: var(--rio);
+}
+
+.decomposicao-intro {
+    max-width: 38rem;
+    margin-top: 1rem;
+}
+
+.tabela {
+    width: 100%;
+    margin-top: 2.5rem;
+    text-align: left;
+    background: var(--branco);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    box-shadow: 0 1.5rem 3rem -1.5rem rgb(7 70 130 / .35);
+}
+
+.tabela th,
+.tabela td {
+    padding: 1.25rem 1.5rem;
+    vertical-align: middle;
+}
+
+.tabela thead th {
+    background: var(--rio);
+    color: var(--branco);
+    font-family: var(--titulo);
+    font-size: 1rem;
+}
+
+.tabela tbody tr + tr {
+    border-top: 1px solid var(--linha);
+}
+
+.tabela tbody tr {
+    transition: background-color .2s;
+}
+
+.tabela tbody tr:hover {
+    background: #eef6fc;
+}
+
+.tabela tbody th {
+    width: 15rem;
+    font-family: var(--titulo);
     font-weight: 700;
-    padding-top: 5rem;
+}
+
+.tabela tbody th img {
+    display: inline-block;
+    vertical-align: middle;
+    width: 3rem;
+    height: 3rem;
+    margin-right: 1rem;
+    object-fit: contain;
+}
+
+.tabela td {
+    font-size: 1rem;
+}
+
+.tempo {
+    width: 18rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.tempo i {
+    display: block;
+    height: .625rem;
+    margin-top: .5rem;
+    border-radius: 1rem;
+    background: #e3eef7;
+    overflow: hidden;
+}
+
+.tempo i::before {
+    content: "";
+    display: block;
+    width: calc(var(--t) * 100%);
+    height: 100%;
+    border-radius: inherit;
+    background: var(--ceu);
+    transform-origin: left;
+    transition: transform 1s var(--saida);
+}
+
+.indeterminado i::before {
+    background: repeating-linear-gradient(115deg, var(--ceu) 0 6px, transparent 6px 11px);
+}
+
+/* Só esconde as barras quando o JavaScript vai animá-las */
+.tabela.aguardando i::before {
+    transform: scaleX(0);
+}
+
+/* ---------- Água ---------- */
+.agua {
+    color: var(--branco);
+    text-align: center;
+}
+
+.ondas {
+    width: 100%;
+    height: clamp(2.5rem, 6vw, 5.625rem);
+    margin-bottom: -1px;
+}
+
+.onda-fundo { fill: #2873c1; }
+.onda-frente { fill: var(--ceu); }
+
+.agua-fundo {
+    padding-block: 2.5rem var(--secao);
+    background: var(--ceu);
+}
+
+.agua-conteudo {
+    max-width: 44rem;
 }
 
 .agua p {
-    font-size: 30px;
-    color: #fff;
-    font-weight: 400;
-    text-align: center;
-    padding-top: 5rem;
-    padding-left: 3rem;
-    padding-right: 3rem;
+    margin-top: 1.5rem;
+    font-size: 1.25rem;
 }
 
-footer {
-    display: flex;
-    flex-direction: row;
+/* ---------- Rodapé ---------- */
+.rodape {
+    position: relative;
+    background: var(--mata-funda);
+    color: var(--branco);
 }
 
-.contato {
-    height: 16rem;
-    width: 50%;
-    background-color: #21A366;
-    display: flex;
-    flex-direction: column;
-    padding-top: 3.5rem;
+.rodape-conteudo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    padding-block: 4.5rem 3.5rem;
+}
+
+.rodape h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.contatos li + li {
+    margin-top: .5rem;
+}
+
+.contatos a {
+    display: inline-flex;
     align-items: center;
+    gap: 1rem;
+    min-height: 3.25rem;
+    overflow-wrap: anywhere;
 }
 
-.contato h3 {
-    font-size: 40px;
-    text-transform: uppercase;
-    color: #fff;
-    padding-bottom: 2.5rem;
-}
-
-.contatos {
-    display: flex;
-    flex-direction: row;
-    gap: 5rem;
-    justify-content: center;
-    align-items: center;
-}
-
-.contatos img {
-    width: 3rem;
-    transition: 0.1s;
-}
-
-.contatos img:hover {
-    transform: scale(1.1);
-    transition: 0.1s;
-    font-weight: 600;
-}
-
-#email {
-    width: 3.5rem;
-}
-
-
-.recicle {
-    height: 16rem;
-    width: 50%;
-    background-color: #28694a;
-    display: flex;
-    flex-direction: column;
-    padding-top: 3rem;
-    align-items: center;
-}
-
-#titulo-recicle {
-    display: flex;
-    justify-content: center;
-}
-
-.recicle h3 {
-    font-size: 40px;
-    text-transform: uppercase;
-    color: #fff;
-    padding-bottom: 2.5rem;
-}
-
-.endereco {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-}
-
-.endereco p {
-    font-size: 20px;
-    color: #dcdcdc;
-    text-align: center;
-    padding-left: 3rem;
-    transition: 0.2s;
-}
-
-.endereco p:hover {
-    color: #fff;
-    transition: 0.2s;
-    font-weight: 500;
-}
-
-.endereco img {
-    width: 4rem;
-}
-
-#folha5 {
-    width: 10rem;
-    position: absolute;
-    left: 0;
-    bottom: 11rem;
-}
-
-#folha6 {
-    width: 10rem;
-    position: absolute;
-    right: 0;
-    bottom: 11rem;
-}
-
-#folha7 {
-    position: absolute;
-    display: none;
-}
-
-.topo {
-    background-color: #21A366;
-    position: fixed;
-    bottom: 20px;
-    right: -500px;
-    height: 60px;
-    width: 60px;
+.contatos .icone {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: .6rem;
     border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1;
-    transition: 0.4s all;
+    background: var(--folha-texto);
+    transition: background-color .2s, color .2s;
 }
 
-.topo img {
-    width: 45px;
+.contatos a:hover .icone {
+    background: var(--sol);
+    color: var(--mata-funda);
 }
 
-.mostrar-botao .topo {
-    right: 20px;
-    transition: 0.4s all;
+.contatos b {
+    display: block;
+    font-size: .9375rem;
+    color: #a9d9c1;
+}
+
+.contatos a span {
+    min-width: 0;
+    line-height: 1.35;
+}
+
+.rodape address {
+    margin-bottom: 1.5rem;
+}
+
+.rodape-fim {
+    padding: 1.25rem;
+    border-top: 1px solid rgb(255 255 255 / .14);
+    color: #a9d9c1;
+    font-size: .9375rem;
+    text-align: center;
+}
+
+/* Folhas do rodapé brotam da borda de cima, sem cobrir o texto */
+.folha-rodape-esq,
+.folha-rodape-dir {
+    bottom: 100%;
+    width: clamp(3rem, 8vw, 7rem);
+    margin-bottom: -1.5rem;
+}
+
+.folha-rodape-esq { left: 0; }
+.folha-rodape-dir { right: 0; }
+
+/* ---------- Voltar ao topo ---------- */
+.topo {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border: 2px solid var(--branco);
+    border-radius: 50%;
+    background: var(--folha-texto);
+    color: var(--branco);
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 1rem;
+    transition: opacity .3s, visibility .3s, translate .3s var(--saida);
+}
+
+.topo.visivel {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+}
+
+.topo svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before {
+        animation: none !important;
+        transition: none !important;
+    }
 }

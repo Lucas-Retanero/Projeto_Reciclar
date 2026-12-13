@@ -1,38 +1,73 @@
-// botão menu
+document.documentElement.classList.add('js');
 
-function navbar() {
-    let menuMobile = document.querySelector('ul');
+// Menu do celular
+const botaoMenu = document.querySelector('.menu-botao');
+const menu = document.querySelector('.menu');
 
-    if (menuMobile.classList.contains('clicado')) {
-        menuMobile.classList.remove('clicado');
-        document.querySelector('.menu-hamburguer').src = "./src/icons/menu-hamburguer.png"
-        document.querySelector('.menu').classList.remove('fundo-verde');
-    } else {
-        menuMobile.classList.add('clicado');
-        document.querySelector('.menu-hamburguer').src = "./src/icons/x.png"
-        document.querySelector('.menu').classList.add('fundo-verde');
-    }
+function alternarMenu(abrir) {
+    botaoMenu.setAttribute('aria-expanded', abrir);
+    menu.classList.toggle('aberto', abrir);
 }
 
+botaoMenu.addEventListener('click', () => {
+    alternarMenu(botaoMenu.getAttribute('aria-expanded') !== 'true');
+});
 
+// Fecha ao escolher um link, ao tocar fora ou com a tecla Esc
+document.addEventListener('click', (evento) => {
+    if (evento.target.closest('.menu a') || !evento.target.closest('.cabecalho')) {
+        alternarMenu(false);
+    }
+});
 
-//botão topo
+document.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Escape' && menu.classList.contains('aberto')) {
+        alternarMenu(false);
+        botaoMenu.focus();
+    }
+});
 
-const scrollAnima = document.querySelector('[data-anima="scroll"]');
+// Botão de voltar ao topo e link da seção atual no menu
+const botaoTopo = document.querySelector('.topo');
+const links = [...menu.querySelectorAll('a')];
 
-const metadeWindow = window.innerHeight * 4;
+function aoRolar() {
+    botaoTopo.classList.toggle('visivel', window.scrollY > window.innerHeight);
 
-function animaScroll() {
-    const topoItem = scrollAnima.getBoundingClientRect().top;
+    const fimDaPagina = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    const atual = fimDaPagina
+        ? links[links.length - 1]
+        : links.filter((link) => {
+            const secao = document.querySelector(link.hash);
+            return secao.getBoundingClientRect().top <= window.innerHeight / 3;
+        }).pop();
 
-    const itemVisivel = topoItem - metadeWindow < 0;
+    links.forEach((link) => {
+        if (link === atual) {
+            link.setAttribute('aria-current', 'location');
+        } else {
+            link.removeAttribute('aria-current');
+        }
+    });
+}
 
-    if(itemVisivel) {
-        scrollAnima.classList.add('mostrar-botao');
-    } else {
-        scrollAnima.classList.remove('mostrar-botao');
-    };
+window.addEventListener('scroll', aoRolar, { passive: true });
+aoRolar();
 
-};
+botaoTopo.addEventListener('click', () => window.scrollTo({ top: 0 }));
 
-window.addEventListener('scroll', animaScroll)
+// As barras de decomposição crescem quando a tabela aparece na tela
+const tabela = document.querySelector('.tabela');
+
+if ('IntersectionObserver' in window && tabela.getBoundingClientRect().top > window.innerHeight) {
+    tabela.classList.add('aguardando');
+
+    const observador = new IntersectionObserver(([entrada]) => {
+        if (entrada.isIntersecting) {
+            tabela.classList.remove('aguardando');
+            observador.disconnect();
+        }
+    }, { rootMargin: '0px 0px -20% 0px' });
+
+    observador.observe(tabela);
+}

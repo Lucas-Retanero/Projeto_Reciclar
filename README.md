@@ -18,7 +18,7 @@ O objetivo é centralizar informações e incentivar a ação, facilitando o con
 Baseado no código-fonte, o site apresenta:
 
 * **Menu de Navegação Rápida:** Links para as seções: "Quem Somos", "Materiais", "Destinação & Decomposição" e "Contato".
-* **Menu Responsivo:** Um menu "hambúrguer" funcional (`onclick="navbar()"`) para uma navegação limpa em dispositivos móveis.
+* **Menu Responsivo:** Um menu "hambúrguer" funcional e acessível (fecha com Esc ou ao tocar fora) para uma navegação limpa em dispositivos móveis.
 * **Guia Visual de Materiais:** Uma seção (`id="materiais"`) que lista 8 categorias de materiais aceitos, incluindo Papelão, Plásticos, Metais, Eletrônicos, Papéis, Óleo, Vidros e Baterias.
 * **Tabela Informativa:** Uma tabela detalhada (`id="tabela"`) que mostra o **Tempo de Decomposição** e o **Destino** de cada um dos materiais, ajudando na conscientização.
 * **Chamada para Ação (CTA):** Botões "Recicle Agora!" que levam o usuário diretamente para a localização do ponto de coleta no Google Maps.
