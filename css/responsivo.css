@@ -1,1714 +1,732 @@
-@media (min-width: 0px) and (max-width: 509px) {
+/* Tipografia e espaçamentos são fluidos (clamp) em style.css.
+   Aqui ficam só as mudanças de composição. */
 
-    ::-webkit-scrollbar {
-        display: none;
+/* Tablets */
+@media (max-width: 62rem) {
+    .quem-conteudo {
+        grid-template-columns: 1fr;
     }
 
-    ::-webkit-scrollbar-thumb {
-        display: none;
+    .quem-foto {
+        order: -1;
     }
 
-    .cabecalho {
-        height: 5rem;
-        display: flex;
-        flex-direction: row;
-        padding-right: 0;
-        padding-left: 1rem;
-        gap: 1rem;
-        justify-content: space-between;
+    .entrega-conteudo {
+        grid-template-columns: 1fr;
+        max-width: 40rem;
     }
 
-    .cabecalho div {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 5rem;
-        width: 4rem;
+    .quem-conteudo {
+        max-width: 40rem;
+    }
+}
+
+@media (max-width: 62rem) {
+    .proposito,
+    .empresas {
+        grid-template-columns: 1fr;
     }
 
-    #logo {
-        width: 2.5rem;
+    .planos {
+        grid-template-columns: 1fr;
+        max-width: 32rem;
     }
 
-    .cabecalho h1 {
-        font-size: 21px;
-    }
-
-    .cabecalho div {
-        cursor: pointer;
-    }
-
-    .menu {
-        display: inline;
-    }
-
-    .fundo-verde {
-        background-color: #28694a;
-    }
-
-    .menu img {
-        width: 2rem;
-    }
-
-    ul {
-        flex-direction: column;
-        align-items: center;
-        position: absolute;
-        width: 100vw;
-        font-size: 19px;
-        display: none;
-        padding: 2rem;
-        gap: 2rem;
-    }
-
-    .clicado {
-        display: flex;
-    }
-
-    ul a:hover {
-        transform: scale(1);
-        color: #f6f6f6;
-        font-weight: 400;
-    }
-
-    .inicio {
-        background-image: url(../src/fundo/fundo-mobile.png);
-        padding: 1rem;
-    }
-
-    .inicio h2 {
-        font-size: 34px;
-    }
-
-    .inicio a {
-        width: 19rem;
-        font-size: 30px;
-    }
-
-    .inicio a:hover {
-        transform: scale(1);
-    }
-
-    .quem {
-        display: flex;
-        flex-direction: column-reverse;
-        gap: 2rem;
-        padding-top: 0;
-        padding-bottom: 0;
-        height: 40rem;
-    }
-
-    .quem img {
-        width: 20rem;
-        border-radius: 0px 70px 30px 70px;
-    }
-
-    .texto-quem {
-        font-size: 19px;
-        width: 320px;
-        gap: 2rem;
-        padding-bottom: 0.5rem;
-    }
-
-    .texto-quem h3 {
-        font-size: 26px;
-    }
-
-    .ambiente {
-        gap: 1rem;
-        padding-top: 10rem;
-        padding-left: 0;
-        padding-right: 0;
-        padding-bottom: 12rem;
-    }
-
-    .ambiente h3 {
-        padding-top: 2rem;
-        font-size: 24px;
-        padding-left: 2.5rem;
-        padding-right: 2.6rem;
-    }
-
-    .ambiente p {
-        font-size: 19px;
-        padding-left: 1rem;
-        padding-right: 1rem;
-    }
-
-    #folha-esquerda-cima {
-        width: 6rem;
-        top: 35.8rem;
-    }
-
-    #folha-esquerda-baixo {
-        width: 5.1rem;
-        top: 59.6rem;
-    }
-
-    #folha-direita-cima {
-        width: 6rem;
-        top: 36.2rem;
-    }
-
-    #folha-direita-baixo {
-        width: 6rem;
-        top: 58.3rem;
-    }
-
-    .materiais {
-        padding-top: 0;
-        height: 63rem;
-    }
-
-    .materiais h3 {
-        font-size: 23px;
-        padding-left: 3rem;
-        padding-right: 2.5rem;
-        padding-top: 2rem;
-        text-align: center;
-    }
-
-
-    .materiais-itens {
-        padding-top: 2rem;
+    .impacto {
         grid-template-columns: 1fr 1fr;
-        gap: 3rem;
     }
+}
 
-    .materiais-itens p {
-        font-size: 20px;
+@media (max-width: 40rem) {
+    .proposito dl {
+        grid-template-columns: 1fr;
     }
+}
 
-    .icons-materiais {
-        width: 8rem;
-        height: 8rem;
-    }
-
-    .icons-materiais img {
-        width: 5rem;
-    }
-
-    #caixa {
-        width: 5rem;
-    }
-
-    #garrafa {
-        width: 6.5rem;
-    }
-
-
-    #nuvem1 {
-        left: 0px;
-        top: 70rem;
-        width: 5rem;
-    }
-
-    #nuvem2 {
-        left: 11.5rem;
-        top: 84rem;
-        width: 8rem;
-    }
-
-    #nuvem3 {
-        top: 98rem;
-        left: 0rem;
-        width: 8rem;
-    }
-
-    #nuvem4 {
-        right: 0;
-        top: 111rem;
-        width: 3.5rem;
-    }
-
-    .agua {
-        padding: 1rem;
-        align-items: center;
-    }
-
-    .agua h3 {
-        font-size: 24px;
-        padding-top: 3rem;
-        text-align: center;
-    }
-
-    .agua p {
-        font-size: 18px;
-        text-align: center;
-        padding-top: 3rem;
-        padding-left: 1.5rem;
-        padding-right: 1.5rem;
-    }
-
-    #folha5 {
-        width: 6rem;
-        left: 0;
-        bottom: 20rem;
-    }
-
-    #folha6 {
-        display: none;
-    }
-
-    #folha7 {
-        display: block;
-        width: 6.5rem;
-        right: 0;
-        bottom: 19.6rem;
-    }
-
-    .decomposicao {
-        padding: 2rem;
-        height: 60rem;
-
-        ::-webkit-scrollbar {
-            display: block;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            display: block;
-        }
-    }
-
-    table {
-        height: 20rem;
-    }
-
-    caption {
-        background-color: #075eb6;
-        border: solid #f6f6f6;
-        border-bottom: 0;
-        font-size: 23px;
-        padding: 2rem;
-        color: #fff;
-        font-weight: 700;
-        text-align: start;
-    }
-
-    td,
-    th {
-        border: solid #ffffff;
-        width: 2rem;
-        height: 2rem;
-        vertical-align: middle;
-        text-align: center;
-        padding: 2rem;
-        font-size: 19px;
-        color: #fff;
-        text-align: center;
-        font-weight: 500;
-    }
-
-    #td-titulo {
-        color: #fff;
-        background-color: #075eb6;
-        font-size: 19px;
-        font-weight: 650;
-    }
-
-    .icons-materiais-tabela {
-        background-color: #fff;
-        border-radius: 100px;
-
-        height: 7rem;
-        width: 7rem;
-    }
-
-    footer {
-        flex-direction: column;
-    }
-
-    .contato {
-        height: 12rem;
-        padding-top: 1.5em;
-        width: 100%;
-    }
-
-    .contato h3 {
-        font-size: 24px;
-        text-align: center;
-    }
-
-    .contatos img:hover {
-        transform: scale(1);
-    }
-
-    #whatsapp {
-        width: 43px;
-    }
-
-    #instagram {
-        width: 42px;
-    }
-
-    #email {
-        width: 48px;
-    }
-
-    .recicle {
-        height: 12rem;
-        width: 100%;
-        padding-top: 1.5rem;
-    }
-
-    .recicle h3 {
-        font-size: 24px;
-        padding-bottom: 2.5rem;
-    }
-
-    .endereco p {
-        font-size: 18px;
-        text-align: left;
-        padding-left: 1rem;
-    }
-
-    .endereco img {
+/* Menu recolhido */
+@media (max-width: 52rem) {
+    .menu-botao {
+        display: grid;
+        place-items: center;
         width: 3rem;
+        height: 3rem;
+        margin-right: -.5rem;
+        border-radius: .75rem;
     }
 
-    .topo {
-        width: 50px;
-        height: 50px;
+    .menu-botao[aria-expanded="true"] {
+        background: var(--mata);
     }
 
-    .topo img {
-        width: 40px;
-    }
-
-    .mostrar-botao .topo {
-        right: 10px;
-    }
-}
-
-@media (min-width: 1210px) and (max-width: 1370px) {
-
-    .inicio h2 {
-        font-size: 4rem;
-    }
-
-    .inicio a {
-        width: 22rem;
-        font-size: 33px;
-    }
-
-    .quem img {
-        width: 35rem;
-    }
-
-    .texto-quem {
-        font-size: 26px;
-        gap: 3rem;
-    }
-
-    .texto-quem h3 {
-        font-size: 35px;
-        gap: 1rem;
-
-    }
-
-}
-
-
-@media (min-width: 1110px) and (max-width: 1209px) {
-
-    .inicio h2 {
-        font-size: 4rem;
-    }
-
-    .inicio a {
-        width: 22rem;
-        font-size: 33px;
-    }
-
-    .quem img {
-        width: 29rem;
-
-    }
-
-    .texto-quem {
-        font-size: 26px;
-        gap: 3rem;
-    }
-
-    .texto-quem h3 {
-        font-size: 35px;
-        gap: 1rem;
-
-    }
-
-    .ambiente h3 {
-        font-size: 30px;
-    }
-
-    .ambiente p {
-        font-size: 26px;
-    }
-
-    #folha-esquerda-cima {
-        width: 8rem;
-        top: 37.3rem;
-    }
-
-    #folha-esquerda-baixo {
-        width: 7rem;
-        top: 57.6rem;
-    }
-
-    #folha-direita-cima {
-        width: 8rem;
-        top: 38rem;
-    }
-
-    #folha-direita-baixo {
-        width: 8rem;
-        top: 56rem;
-    }
-
-    #nuvem1 {
-        left: 0px;
-        top: 70rem;
-        width: 10rem;
-    }
-
-    #nuvem2 {
-        left: 35rem;
-        top: 75rem;
-        width: 13rem;
-    }
-
-    #nuvem3 {
-        top: 89rem;
-        left: 13rem;
-        width: 13rem;
-    }
-
-    #nuvem4 {
-        right: 0;
-        top: 95rem;
-        width: 6rem;
-    }
-
-    .materiais h3 {
-        font-size: 35px;
-    }
-
-    .materiais-itens p {
-        font-size: 24px;
-    }
-
-    .icons-materiais {
-        border-radius: 100px;
-        width: 13rem;
-        height: 13rem;
-    }
-
-    .icons-materiais img {
-        width: 8rem;
-    }
-
-    #caixa {
-        width: 9rem;
-    }
-
-    #garrafa {
-        width: 10rem;
-    }
-
-    .agua h3 {
-        font-size: 30px;
-        padding-top: 5rem;
-    }
-
-    .agua p {
-        font-size: 24px;
-    }
-
-    .contato h3 {
-        font-size: 35px;
-    }
-
-    .recicle h3 {
-        font-size: 35px;
-    }
-
-    .endereco img {
-        width: 3.5rem;
-    }
-
-    #folha5 {
-        width: 8rem;
-    }
-
-    #folha6 {
-        width: 8rem;
-    }
-
-}
-
-@media (min-width: 992px) and (max-width: 1109px) {
-    .inicio h2 {
-        font-size: 3.5rem;
-    }
-
-    .inicio a {
-        width: 22rem;
-        font-size: 33px;
-    }
-
-    .quem img {
-        width: 27rem;
-
-    }
-
-    .texto-quem {
-        font-size: 26px;
-        gap: 2.5rem;
-    }
-
-    .texto-quem h3 {
-        font-size: 33px;
-        gap: 1rem;
-    }
-
-    .texto-quem p {
-        font-size: 25px;
-    }
-
-    .ambiente h3 {
-        font-size: 30px;
-    }
-
-    .ambiente p {
-        font-size: 26px;
-    }
-
-    #folha-esquerda-cima {
-        width: 8rem;
-        top: 37.3rem;
-    }
-
-    #folha-esquerda-baixo {
-        width: 7rem;
-        top: 57.6rem;
-    }
-
-    #folha-direita-cima {
-        width: 8rem;
-        top: 38rem;
-    }
-
-    #folha-direita-baixo {
-        width: 8rem;
-        top: 56rem;
-    }
-
-    .materiais h3 {
-        font-size: 35px;
-    }
-
-    .materiais-itens {
-        padding-top: 6rem;
-    }
-
-    .materiais-itens p {
-        font-size: 24px;
-        padding-top: 1.5rem;
-
-    }
-
-    .icons-materiais {
-        border-radius: 100px;
-        width: 11rem;
-        height: 11rem;
-    }
-
-    .icons-materiais img {
-        width: 6rem;
-    }
-
-    #caixa {
-        width: 8rem;
-    }
-
-    #garrafa {
-        width: 9rem;
-    }
-
-    .agua h3 {
-        font-size: 30px;
-        padding-top: 5rem;
-    }
-
-    .agua p {
-        font-size: 24px;
-    }
-
-    .contato h3 {
-        font-size: 34px;
-    }
-
-    .recicle h3 {
-        font-size: 34px;
-    }
-
-    .endereco img {
-        width: 3.4rem;
-    }
-
-    #folha5 {
-        width: 8rem;
-    }
-
-    #folha6 {
-        width: 8rem;
-    }
-
-    #nuvem1 {
-        left: 0px;
-        top: 70rem;
-        width: 10rem;
-    }
-
-    #nuvem2 {
-        left: 35rem;
-        top: 75rem;
-        width: 13rem;
-    }
-
-    #nuvem3 {
-        top: 89rem;
-        left: 13rem;
-        width: 13rem;
-    }
-
-    #nuvem4 {
-        right: 0;
-        top: 95rem;
-        width: 6rem;
-    }
-
-}
-
-@media (min-width: 942px) and (max-width: 991px) {
-
-    .inicio h2 {
-        font-size: 3.5rem;
-    }
-
-    .inicio a {
-        width: 22rem;
-        font-size: 33px;
-    }
-
-    .quem img {
-        width: 26rem;
-
-    }
-
-    .texto-quem {
-        gap: 2.5rem;
-    }
-
-    .texto-quem h3 {
-        font-size: 30px;
-        gap: 1rem;
-    }
-
-    .texto-quem p {
-        font-size: 22px;
-    }
-
-    .ambiente h3 {
-        font-size: 30px;
-    }
-
-    .ambiente p {
-        font-size: 24px;
-    }
-
-    #folha-esquerda-cima {
-        width: 8rem;
-        top: 37.3rem;
-    }
-
-    #folha-esquerda-baixo {
-        width: 7rem;
-        top: 57.6rem;
-    }
-
-    #folha-direita-cima {
-        width: 8rem;
-        top: 38rem;
-    }
-
-    #folha-direita-baixo {
-        width: 8rem;
-        top: 56rem;
-    }
-
-    .materiais h3 {
-        font-size: 35px;
-    }
-
-    .materiais-itens {
-        padding-top: 6rem;
-    }
-
-    .materiais-itens p {
-        font-size: 24px;
-        padding-top: 1.5rem;
-
-    }
-
-    .icons-materiais {
-        border-radius: 100px;
-        width: 11rem;
-        height: 11rem;
-    }
-
-    .icons-materiais img {
-        width: 6rem;
-    }
-
-    #caixa {
-        width: 8rem;
-    }
-
-    #garrafa {
-        width: 9rem;
-    }
-
-    .agua h3 {
-        font-size: 30px;
-        padding-top: 5rem;
-    }
-
-    .agua p {
-        font-size: 24px;
-    }
-
-    .contato h3 {
-        font-size: 34px;
-    }
-
-    .recicle h3 {
-        font-size: 34px;
-    }
-
-    .endereco img {
-        width: 3.4rem;
-    }
-
-    #folha5 {
-        width: 7rem;
-    }
-
-    #folha6 {
-        width: 7rem;
-    }
-
-    #nuvem1 {
-        left: 0px;
-        top: 70rem;
-        width: 10rem;
-    }
-
-    #nuvem2 {
-        left: 35rem;
-        top: 75rem;
-        width: 13rem;
-    }
-
-    #nuvem3 {
-        top: 89rem;
-        left: 13rem;
-        width: 13rem;
-    }
-
-    #nuvem4 {
-        right: 0;
-        top: 95rem;
-        width: 6rem;
-    }
-
-}
-
-@media (min-width: 770px) and (max-width: 941px) {
-
-    .inicio h2 {
-        font-size: 3.3rem;
-    }
-
-    .inicio a {
-        width: 22rem;
-        font-size: 33px;
-    }
-
-    .quem {
-        display: flex;
-        flex-direction: column-reverse;
-        gap: 2rem;
-        padding-top: 0;
-        padding-bottom: 0;
-        height: 40rem;
-    }
-
-    .quem img {
-        width: 26rem;
-
-    }
-
-    .texto-quem {
-        gap: 2.5rem;
-    }
-
-    .texto-quem h3 {
-        font-size: 30px;
-        gap: 1rem;
-    }
-
-    .texto-quem p {
-        font-size: 22px;
-    }
-
-    .ambiente h3 {
-        font-size: 30px;
-    }
-
-    .ambiente p {
-        font-size: 22px;
-    }
-
-    #folha-esquerda-cima {
-        width: 8rem;
-        top: 34.3rem;
-    }
-
-    #folha-esquerda-baixo {
-        width: 7rem;
-        top: 54.6rem;
-    }
-
-    #folha-direita-cima {
-        width: 8rem;
-        top: 35rem;
-    }
-
-    #folha-direita-baixo {
-        width: 8rem;
-        top: 53rem;
-    }
-
-    .materiais {
-        padding-top: 3rem;
-        height: 58rem;
-    }
-
-    .materiais h3 {
-        font-size: 33px;
-    }
-
-
-    .materiais-itens {
-        padding-top: 2rem;
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 4rem;
-    }
-
-    .materiais-itens p {
-        font-size: 20px;
-    }
-
-    .icons-materiais {
-        width: 10rem;
-        height: 10rem;
-    }
-
-    .icons-materiais img {
-        width: 6rem;
-    }
-
-    #caixa {
-        width: 7rem;
-    }
-
-    #garrafa {
-        width: 8rem;
-    }
-
-
-    #nuvem1 {
-        left: 0px;
-        top: 70rem;
-        width: 7rem;
-    }
-
-    #nuvem2 {
-        left: 35rem;
-        top: 80rem;
-        width: 10rem;
-    }
-
-    #nuvem3 {
-        top: 98rem;
-        left: 5rem;
-        width: 10rem;
-    }
-
-    #nuvem4 {
-        right: 0;
-        top: 95rem;
-        width: 5rem;
-    }
-
-    .agua h3 {
-        font-size: 30px;
-    }
-
-    .agua p {
-        font-size: 22px;
-    }
-
-    .contato h3 {
-        font-size: 28px;
-    }
-
-    #whatsapp {
-        width: 45px;
-    }
-
-    #instagram {
-        width: 45px;
-    }
-
-    #email {
-        width: 50px;
-    }
-
-    .recicle h3 {
-        font-size: 28px;
-    }
-
-    .endereco p {
-        font-size: 20px;
-        text-align: left;
-        padding-left: 1rem;
-    }
-
-    .endereco img {
-        width: 50px;
-    }
-
-    #folha5 {
-        width: 6.5rem;
-        bottom: 12rem;
-    }
-
-    #folha6 {
-        width: 6.5rem;
-        bottom: 12rem;
-    }
-}
-
-@media (min-width: 600px) and (max-width: 769px) {
-
-    ::-webkit-scrollbar {
-        display: none;
-    }
-
-    ::-webkit-scrollbar-thumb {
-        display: none;
-    }
-
-    .cabecalho {
-        height: 5rem;
-        display: flex;
-        flex-direction: row;
-        padding-right: 0;
-        padding-left: 1rem;
-        gap: 1rem;
-        justify-content: space-between;
-    }
-
-    .cabecalho a {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 5rem;
-        width: 4rem;
-    }
-
-    #logo {
-        width: 3.5rem;
-    }
-
-    .cabecalho h1 {
-        font-size: 30px;
-    }
-
-    .cabecalho a {
-        cursor: pointer;
-    }
-
-    .menu {
-        display: inline;
-    }
-
-    .fundo-verde {
-        background-color: #28694a;
-    }
-
-    .menu img {
-        width: 2.2rem;
-    }
-
-    ul {
-        flex-direction: column;
-        align-items: center;
-        position: absolute;
-        width: 100vw;
-        font-size: 20px;
-        display: none;
-        padding: 2rem;
-        gap: 2rem;
-    }
-
-    .clicado {
-        display: flex;
-    }
-
-    ul a:hover {
-        transform: scale(1);
-        color: #f6f6f6;
-        font-weight: 400;
-    }
-
-    .inicio h2 {
-        font-size: 3.2rem;
-    }
-
-    .inicio a {
-        width: 22rem;
-        font-size: 33px;
-    }
-
-    .inicio a:hover {
-        transform: scale(1);
-    }
-
-    .quem {
-        display: flex;
-        flex-direction: column-reverse;
-        gap: 2rem;
-        padding-top: 0;
-        padding-bottom: 0;
-        height: 40rem;
-    }
-
-    .quem img {
-        width: 22rem;
-
-    }
-
-    .texto-quem {
-        gap: 2.5rem;
-        width: 32rem;
-    }
-
-    .texto-quem h3 {
-        font-size: 28px;
-        gap: 1rem;
-    }
-
-    .texto-quem p {
-        font-size: 20px;
-    }
-
-    .ambiente h3 {
-        font-size: 23px;
-        padding-left: 1.9rem;
-        padding-right: 1.9rem;
-    }
-
-    .ambiente p {
-        font-size: 20px;
-        padding-left: 1rem;
-        padding-right: 1rem;
-    }
-
-    #folha-esquerda-cima {
-        width: 7rem;
-        top: 35.1rem;
-    }
-
-    #folha-esquerda-baixo {
-        width: 6rem;
-        top: 55.1rem;
-    }
-
-    #folha-direita-cima {
-        width: 7rem;
-        top: 35.5rem;
-    }
-
-    #folha-direita-baixo {
-        width: 7rem;
-        top: 53.6rem;
-    }
-
-    .materiais {
-        padding-top: 2.5rem;
-        height: 58rem;
-    }
-
-    .materiais h3 {
-        font-size: 28px;
-    }
-
-
-    .materiais-itens {
-        padding-top: 3rem;
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 3rem;
-    }
-
-    .materiais-itens p {
-        font-size: 20px;
-    }
-
-    .icons-materiais {
-        width: 9rem;
-        height: 9rem;
-    }
-
-    .icons-materiais img {
-        width: 5.5rem;
-    }
-
-    #caixa {
-        width: 6rem;
-    }
-
-    #garrafa {
-        width: 7rem;
-    }
-
-
-    #nuvem1 {
-        left: 0px;
-        top: 70rem;
-        width: 5rem;
-    }
-
-    #nuvem2 {
-        left: 24rem;
-        top: 78rem;
-        width: 8rem;
-    }
-
-    #nuvem3 {
-        top: 95rem;
-        left: 0rem;
-        width: 8rem;
-    }
-
-    #nuvem4 {
-        right: 0;
-        top: 100rem;
-        width: 4rem;
-    }
-
-    .decomposicao {
-        padding: 2rem;
-        height: 60rem;
-
-        ::-webkit-scrollbar {
-            display: block;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            display: block;
-            width: 15px;
-            height: 5rem;
-        }
-    }
-
-    table {
-        height: 20rem;
-    }
-
-    caption {
-        background-color: #075eb6;
-        border: solid #f6f6f6;
-        border-bottom: 0;
-        font-size: 24px;
-        padding: 2rem;
-        color: #fff;
-        font-weight: 700;
-        text-align: start;
-    }
-
-    td,
-    th {
-        border: solid #ffffff;
-        width: 2rem;
-        height: 2rem;
-        vertical-align: middle;
-        text-align: center;
-        padding: 2rem;
-        font-size: 19px;
-        color: #fff;
-        text-align: center;
-        font-weight: 500;
-    }
-
-    #td-titulo {
-        color: #fff;
-        background-color: #075eb6;
-        font-size: 20px;
-        font-weight: 650;
-    }
-
-    .icons-materiais-tabela {
-        background-color: #fff;
-        border-radius: 100px;
-        height: 8rem;
-        width: 8rem;
-    }
-
-    .agua h3 {
-        font-size: 28px;
-    }
-
-    .agua p {
-        font-size: 22px;
-    }
-
-    footer {
-        flex-direction: column;
-    }
-
-    .contato {
-        height: 12rem;
-        padding-top: 1.5em;
-        width: 100%;
-    }
-
-    .contato h3 {
-        font-size: 28px;
-        text-align: center;
-    }
-
-    #whatsapp {
-        width: 43px;
-    }
-
-    #instagram {
-        width: 42px;
-    }
-
-    #email {
-        width: 48px;
-    }
-
-    .contatos img:hover {
-        transform: scale(1);
-    }
-
-    .recicle {
-        height: 12rem;
-        width: 100%;
-        padding-top: 1.5rem;
-    }
-
-    .recicle h3 {
-        font-size: 28px;
-        padding-bottom: 2.5rem;
-    }
-
-    .endereco p {
-        font-size: 20px;
-        text-align: left;
-        padding-left: 1rem;
-    }
-
-    .endereco img {
-        width: 3.5rem;
-    }
-
-    #folha5 {
-        width: 6.5rem;
-        bottom: 19.6rem;
-    }
-
-    #folha6 {
-        display: none;
-    }
-
-    #folha7 {
+    .menu-barras,
+    .menu-barras::before,
+    .menu-barras::after {
+        content: "";
         display: block;
-        width: 6.5rem;
-        right: 0;
-        bottom: 19.6rem;
+        width: 1.6rem;
+        height: 3px;
+        border-radius: 3px;
+        background: currentColor;
+        transition: transform .25s var(--saida), background-color .25s;
     }
 
+    .menu-barras::before { transform: translateY(-8px); }
+    .menu-barras::after { transform: translateY(5px); }
+
+    [aria-expanded="true"] .menu-barras { background: transparent; }
+    [aria-expanded="true"] .menu-barras::before { transform: rotate(45deg); }
+    [aria-expanded="true"] .menu-barras::after { transform: translateY(-3px) rotate(-45deg); }
+
+    /* Painel em tela cheia que se abre a partir do botão */
+    .menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        height: calc(100vh - var(--altura-cabecalho));
+        height: calc(100dvh - var(--altura-cabecalho));
+        overflow: hidden auto;
+        overscroll-behavior: contain;
+        padding: .5rem 1.25rem 0;
+        background: var(--mata-funda);
+        visibility: hidden;
+        clip-path: circle(0 at calc(100% - 2.25rem) -2.25rem);
+        transition: clip-path .5s var(--saida), visibility .5s;
+    }
+
+    .menu.aberto {
+        visibility: visible;
+        clip-path: circle(160% at calc(100% - 2.25rem) -2.25rem);
+    }
+
+    .menu ul {
+        flex-direction: column;
+        flex: none;
+        gap: 0;
+    }
+
+    .menu li + li {
+        border-top: 1px solid rgb(255 255 255 / .14);
+    }
+
+    .menu ul a {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: .8rem .5rem;
+        border-radius: 1rem;
+        font-family: var(--titulo);
+        font-weight: 700;
+        font-size: 1.25rem;
+    }
+
+    .menu-icone {
+        display: block;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: .65rem;
+        border-radius: 50%;
+        background: var(--mata);
+    }
+
+    .menu ul a[aria-current] .menu-icone {
+        background: var(--sol);
+        color: var(--mata-funda);
+    }
+
+    .menu ul a[aria-current] {
+        background: rgb(255 255 255 / .08);
+    }
+
+    .menu-extra {
+        position: relative;
+        display: flex;
+        flex: 1 0 auto;
+        flex-direction: column;
+        gap: .75rem;
+        margin: 1rem -1.25rem 0;
+        padding: 1.25rem 1.25rem 7rem;
+        overflow: hidden; /* os ramos balançando não criam rolagem */
+    }
+
+    .menu-extra .botao {
+        flex: none;
+    }
+
+    .menu-extra p {
+        text-align: center;
+        font-size: 1rem;
+        color: #a9d9c1;
+    }
+
+    .menu-extra .folha {
+        width: 6rem;
+    }
+
+    .folha-menu-esq { left: 0; bottom: 0; }
+    .folha-menu-dir { right: 0; bottom: 0; }
+
+    .menu-aberto {
+        overflow: hidden;
+    }
+
+    /* Sem JavaScript o menu fica sempre visível */
+    html:not(.js) .menu-botao { display: none; }
+    html:not(.js) .menu { position: static; height: auto; visibility: visible; clip-path: none; width: 100%; }
+    html:not(.js) .menu-extra { display: none; }
+    html:not(.js) .cabecalho-conteudo { flex-wrap: wrap; }
 }
 
-@media (min-width: 510px) and (max-width: 599px) {
-
-    ::-webkit-scrollbar {
-        display: none;
+/* A tabela vira uma ficha por material */
+@media (max-width: 48rem) {
+    .tabela,
+    .tabela tbody,
+    .tabela tr,
+    .tabela tbody th,
+    .tabela td {
+        display: block;
+        width: 100%;
     }
 
-    ::-webkit-scrollbar-thumb {
-        display: none;
-    }
-
-    .cabecalho {
-        height: 5rem;
-        display: flex;
-        flex-direction: row;
-        padding-right: 0;
-        padding-left: 1rem;
-        gap: 1rem;
-        justify-content: space-between;
-    }
-
-    .cabecalho a {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 5rem;
-        width: 4rem;
-    }
-
-    #logo {
-        width: 3.2rem;
-    }
-
-    .cabecalho h1 {
-        font-size: 26px;
-    }
-
-    .cabecalho a {
-        cursor: pointer;
-    }
-
-    .menu {
-        display: flex;
-        height: 80px;
-        width: 60px;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .fundo-verde {
-        background-color: #28694a;
-    }
-
-    .menu img {
-        width: 2.2rem;
-    }
-
-    ul {
-        flex-direction: column;
-        align-items: center;
+    .tabela thead {
         position: absolute;
-        width: 100vw;
-        font-size: 20px;
-        display: none;
-        padding: 2rem;
-        gap: 2rem;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
     }
 
-    .clicado {
-        display: flex;
+    .tabela tr {
+        padding: 1.25rem;
     }
 
-    .cabecalho div {
-        cursor: pointer;
+    .tabela th,
+    .tabela td {
+        padding: 0;
     }
 
-    ul a:hover {
-        transform: scale(1);
-        color: #f6f6f6;
-        font-weight: 400;
+    .tabela td {
+        margin-top: .875rem;
     }
 
+    .circulo {
+        width: min(100%, 7.5rem);
+    }
+
+    .ficha {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        padding: 1.75rem 1.25rem;
+    }
+
+    .ficha-icone {
+        grid-row: auto;
+        width: 6rem;
+        height: 6rem;
+    }
+
+    .ficha-link {
+        justify-self: stretch;
+    }
+}
+
+/* Celulares */
+@media (max-width: 36rem) {
     .inicio {
-        background-image: url(../src/fundo/fundo-mobile.png);
+        background:
+            linear-gradient(rgb(10 36 24 / .55), rgb(10 36 24 / .85)),
+            url("../src/fundo/hero-mobile.jpg") center / cover;
+        padding-block: 3rem;
     }
 
-    .inicio h2 {
-        font-size: 3rem;
-    }
-
-    .inicio a {
-        width: 22rem;
-        font-size: 33px;
-    }
-
-    .inicio a:hover {
-        transform: scale(1);
-    }
-
-    .quem {
-        display: flex;
-        flex-direction: column-reverse;
-        gap: 2rem;
-        padding-top: 0;
-        padding-bottom: 0;
-        height: 40rem;
-    }
-
-    .quem img {
-        width: 22rem;
-
-    }
-
-    .texto-quem {
-        gap: 2.5rem;
-        width: 22rem;
-    }
-
-    .texto-quem h3 {
-        font-size: 28px;
-        gap: 1rem;
-    }
-
-    .texto-quem p {
-        font-size: 20px;
-    }
-
-    .ambiente {
-        height: 20rem;
-        padding: 2rem;
-    }
-
-    .ambiente h3 {
-        font-size: 22px;
-        padding-left: 2rem;
-        padding-right: 2.5rem;
-    }
-
-    .ambiente p {
-        font-size: 19px;
-        padding-left: 1.5rem;
-        padding-right: 1.5rem;
-    }
-
-    #folha-esquerda-cima {
-        width: 7rem;
-        top: 35.1rem;
-    }
-
-    #folha-esquerda-baixo {
-        width: 6rem;
-        top: 57.2rem;
-    }
-
-    #folha-direita-cima {
-        width: 7rem;
-        top: 35.5rem;
-    }
-
-    #folha-direita-baixo {
-        width: 7rem;
-        top: 55.7rem;
-    }
-
-    .materiais {
-        padding-top: 2.5rem;
-        height: 58rem;
-    }
-
-    .materiais h3 {
-        font-size: 26px;
-    }
-
-
-    .materiais-itens {
-        padding-top: 3rem;
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 2rem;
-    }
-
-    .materiais-itens p {
-        font-size: 20px;
-        padding-top: 1.5rem;
-    }
-
-    .icons-materiais {
-        width: 8rem;
-        height: 8rem;
-
-    }
-
-    .icons-materiais img {
-        width: 5rem;
-    }
-
-    #caixa {
-        width: 5.5rem;
-    }
-
-    #garrafa {
-        width: 6.5rem;
-    }
-
-
-    #nuvem1 {
-        left: 0px;
-        top: 70rem;
-        width: 5rem;
-    }
-
-    #nuvem2 {
-        left: 18rem;
-        top: 80rem;
-        width: 8rem;
-    }
-
-    #nuvem3 {
-        top: 95rem;
-        left: 0rem;
-        width: 8rem;
-    }
-
-    #nuvem4 {
-        right: 0;
-        top: 105rem;
-        width: 4rem;
-    }
-
-    .decomposicao {
-        padding: 2rem;
-        height: 60rem;
-        ::-webkit-scrollbar {
-            display: block;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            display: block;
-        }
-    }
-
-    table {
-        height: 20rem;
-    }
-
-    caption {
-        background-color: #075eb6;
-        border: solid #f6f6f6;
-        border-bottom: 0;
-        font-size: 23px;
-        padding: 2rem;
-        color: #fff;
-        font-weight: 700;
-        text-align: start;
-    }
-
-    td,
-    th {
-        border: solid #ffffff;
-        width: 2rem;
-        height: 2rem;
-        vertical-align: middle;
-        text-align: center;
-        padding: 2rem;
-        font-size: 19px;
-        color: #fff;
-        text-align: center;
-        font-weight: 500;
-    }
-
-    #td-titulo {
-        color: #fff;
-        background-color: #075eb6;
-        font-size: 19px;
-        font-weight: 650;
-    }
-
-    .icons-materiais-tabela {
-        background-color: #fff;
-        border-radius: 100px;
-        height: 8rem;
-        width: 8rem;
-    }
-
-    .agua h3 {
-        font-size: 23px;
-    }
-
-    .agua p {
-        font-size: 20px;
-    }
-
-    footer {
+    .acoes {
         flex-direction: column;
     }
 
-    .contato {
-        height: 12rem;
-        padding-top: 1.5em;
+    .rodape-conteudo {
+        grid-template-columns: 1fr;
+    }
+
+    /* Quatro por linha, para a ficha ficar perto do material tocado */
+    .materiais-lista {
+        gap: 1.75rem .5rem;
+        margin-top: 2.5rem;
+    }
+
+    .materiais-lista li {
+        font-size: .75rem;
+        text-transform: none;
+        min-width: 0;
+    }
+
+    .material {
+        gap: .75rem;
+    }
+
+    .circulo {
         width: 100%;
+        max-width: 4.5rem;
+        border-width: .25rem;
     }
 
-    .contato h3 {
-        font-size: 28px;
-        text-align: center;
+    .ficha {
+        margin-top: 2rem;
     }
 
-    .contatos img:hover {
-        transform: scale(1);
+    .ondas {
+        --largura-onda: 14rem;
+        height: 2.5rem;
     }
 
-    #whatsapp {
-        width: 43px;
+    .ondas-frente {
+        margin-top: -2rem;
     }
 
-    #instagram {
-        width: 42px;
+    .rio {
+        height: 31rem;
     }
 
-    #email {
-        width: 48px;
+    .lixo-1 { left: 8%; top: 24%; }
+    .lixo-2 { left: 22%; top: 52%; }
+    .lixo-3 { left: 66%; top: 28%; }
+    .lixo-4 { left: 58%; top: 55%; }
+
+    .rio-painel {
+        width: calc(100% - 2rem);
     }
 
-    .recicle {
-        height: 12rem;
-        width: 100%;
-        padding-top: 1.5rem;
-    }
-
-    .recicle h3 {
-        font-size: 28px;
-        padding-bottom: 2.5rem;
-    }
-
-    .endereco p {
-        font-size: 20px;
-        text-align: left;
-        padding-left: 1rem;
-    }
-
-    .endereco img {
-        width: 3.5rem;
-    }
-
-    #folha5 {
-        width: 6.5rem;
-        bottom: 19.6rem;
-    }
-
-    #folha6 {
+    .alga-2,
+    .pedra-1 {
         display: none;
     }
 
-    #folha7 {
-        display: block;
-        width: 6.5rem;
-        right: 0;
-        bottom: 19.6rem;
+    .publico {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nuvem-2,
+    .nuvem-4 {
+        bottom: 1rem;
+    }
+
+    .nuvem-1 {
+        left: .5rem;
+        top: 1.5rem;
+    }
+
+    .nuvem-3 {
+        right: .5rem;
+        top: 1rem;
+    }
+}
+
+/* Em telas estreitas as folhas ficam menores, acima e abaixo do texto */
+@media (max-width: 62rem) {
+    .ambiente {
+        padding-block: 7.5rem;
+    }
+
+    .ambiente .folha {
+        width: 5.25rem;
+    }
+}
+
+@media print {
+    .tabela.aguardando i::before {
+        transform: none;
+    }
+}
+
+/* No celular, o texto final não encosta nos ramos do rodapé */
+@media (max-width: 36rem) {
+    .rodape-fim {
+        padding-inline: 4.5rem;
+    }
+}
+
+/* Telas de celular e tablet não mostram barra de rolagem */
+@media (max-width: 52rem), (pointer: coarse) {
+    html,
+    .menu {
+        scrollbar-width: none;
+    }
+
+    html::-webkit-scrollbar,
+    .menu::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+/* ========== Tabela compacta: um material por linha ========== */
+@media (max-width: 48rem) {
+    .tabela tr {
+        display: grid;
+        grid-template-columns: 9rem 1fr;
+        align-items: center;
+        gap: .75rem;
+        padding: .75rem 1rem;
+    }
+
+    .tabela tbody th {
+        width: auto;
+        font-size: .875rem;
+    }
+
+    .tabela tbody th img {
+        width: 2rem;
+        height: 2rem;
+        margin-right: .625rem;
+    }
+
+    .tabela td {
+        width: auto;
+        margin: 0;
+        font-size: .875rem;
+    }
+
+    .tempo i {
+        height: .4rem;
+        margin-top: .3rem;
+    }
+}
+
+/* ========== Celular: textos, espaços e blocos menores ========== */
+@media (max-width: 36rem) {
+    :root {
+        --secao: 2.75rem;
+    }
+
+    body {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    .quem-texto p,
+    .ambiente p,
+    .agua p {
+        margin-top: 1rem;
+        font-size: 1rem;
+    }
+
+    .inicio h1 {
+        font-size: 2.125rem;
+    }
+
+    .inicio p {
+        margin-top: 1rem;
+        font-size: 1.0625rem;
+    }
+
+    .acoes {
+        margin-top: 1.5rem;
+        gap: .625rem;
+    }
+
+    .botao {
+        min-height: 3rem;
+        font-size: .9375rem;
+    }
+
+    /* Quem somos */
+    .quem-conteudo {
+        gap: 1.5rem;
+    }
+
+    .quem h3 {
+        margin-top: 1.5rem;
+        font-size: 1rem;
+    }
+
+    .publico {
+        display: flex;
+        gap: .375rem;
+        margin-top: .75rem;
+    }
+
+    .publico li {
+        padding: .2rem .75rem;
+        font-size: .875rem;
+    }
+
+    .quem-texto .avaliacao {
+        margin-top: 1rem;
+        border-radius: .75rem;
+        font-size: .875rem !important;
+    }
+
+    .proposito {
+        gap: 1.25rem;
+        margin-top: 1.75rem;
+        padding: 1.5rem 1.25rem;
+        border-radius: 0 2.5rem 1.25rem;
+    }
+
+    .proposito blockquote p {
+        margin-top: 0;
+        font-size: 1.0625rem;
+    }
+
+    .proposito blockquote footer {
+        font-size: .8125rem;
+    }
+
+    .proposito dl {
+        gap: .75rem;
+        font-size: .875rem;
+    }
+
+    .proposito dl div {
+        padding-top: .75rem;
+        border-top: 1px solid #d5e5dc;
+    }
+
+    /* Faixa do planeta */
+    .ambiente {
+        padding-block: 5rem;
+    }
+
+    .ambiente .folha {
+        width: 4rem;
+    }
+
+    /* Materiais */
+    .materiais-dica {
+        font-size: .9375rem;
+    }
+
+    .materiais-lista {
+        margin-top: 1.75rem;
+        gap: 1.25rem .5rem;
+    }
+
+    .ficha {
+        grid-template-columns: auto 1fr;
+        justify-items: start;
+        gap: .75rem 1rem;
+        margin-top: 1.5rem;
+        padding: 1.25rem;
+        border-radius: 0 2.5rem 1.25rem;
+        text-align: left;
+        font-size: .9375rem;
+        line-height: 1.5;
+    }
+
+    .ficha-texto {
+        display: contents;
+    }
+
+    .ficha-icone {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .ficha h3 {
+        align-self: center;
+        font-size: 1.25rem;
+    }
+
+    .ficha dl,
+    .ficha-aviso,
+    .ficha-link {
+        grid-column: 1 / -1;
+    }
+
+    .ficha dt {
+        margin-top: .5rem;
+        font-size: .8125rem;
+    }
+
+    .ficha dl dt:first-child {
+        margin-top: 0;
+    }
+
+    .ficha-tempo {
+        font-size: 1.0625rem;
+    }
+
+    .ficha-aviso {
+        margin-top: 0;
+        font-size: .875rem;
+    }
+
+    /* Como entregar */
+    .entrega-conteudo {
+        gap: 2rem;
+    }
+
+    .preparo {
+        margin-top: 1rem;
+    }
+
+    .horario {
+        margin-top: 1rem;
+        padding: .875rem 1rem;
+        border-radius: .75rem;
+        background: var(--claro);
+        font-size: .9375rem;
+    }
+
+    .duvidas h3 {
+        margin-bottom: .25rem;
+        font-size: 1.125rem;
+    }
+
+    .duvidas details {
+        font-size: .9375rem;
+    }
+
+    .duvidas summary {
+        padding-block: .7rem;
+    }
+
+    /* Coleta */
+    .corporativo-intro {
+        margin-top: .75rem;
+    }
+
+    .planos {
+        gap: .875rem;
+        margin-top: 1.5rem;
+    }
+
+    .plano {
+        gap: .5rem;
+        padding: 1.25rem;
+    }
+
+    .plano li {
+        padding-block: .25rem;
+        font-size: .875rem;
+    }
+
+    .nota {
+        margin-top: .875rem;
+        font-size: .8125rem;
+    }
+
+    .empresas {
+        gap: 1.25rem;
+        margin-top: 1.75rem;
+        padding: 1.25rem;
+        font-size: .9375rem;
+    }
+
+    .setores {
+        gap: .375rem;
+    }
+
+    .setores li {
+        padding: .15rem .7rem;
+        font-size: .8125rem;
+    }
+
+    .impacto-titulo {
+        margin-top: 1.75rem;
+    }
+
+    .corporativo .impacto {
+        gap: 1rem .75rem;
+        padding: 1.25rem;
+    }
+
+    .impacto dd {
+        font-size: 1.125rem;
+    }
+
+    .impacto dt {
+        font-size: .8125rem;
+    }
+
+    /* Decomposição */
+    .decomposicao {
+        padding-bottom: 1.5rem;
+    }
+
+    .decomposicao-intro {
+        font-size: .9375rem;
+    }
+
+    .tabela {
+        margin-top: 1.5rem;
+    }
+
+    /* Rio */
+    .rio {
+        height: 25rem;
+    }
+
+    .lixo {
+        width: 4.25rem;
+    }
+
+    /* Rodapé */
+    .rodape-conteudo {
+        gap: 2rem;
+        padding-block: 2.75rem 2rem;
+    }
+
+    .rodape h2 {
+        margin-bottom: 1rem;
+        font-size: 1.25rem;
+    }
+
+    .contatos li + li {
+        margin-top: .25rem;
+    }
+
+    .contatos .icone {
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: .55rem;
+    }
+
+    .rodape address {
+        margin-bottom: 1.25rem;
+    }
+
+    .mais {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: .25rem 1rem;
+        font-size: .875rem;
+    }
+
+    .rodape-fim {
+        font-size: .8125rem;
+    }
+}
+
+
+@media (max-width: 36rem) {
+    .publico {
+        flex-wrap: wrap;
+    }
+
+    .quem-foto,
+    .quem-foto img {
+        aspect-ratio: 16 / 11;
+        height: auto;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .ficha-link {
+        justify-self: stretch;
+    }
+}
+
+/* Tablet: os três planos cabem lado a lado */
+@media (min-width: 44.01rem) and (max-width: 62rem) {
+    .planos {
+        grid-template-columns: repeat(3, 1fr);
+        max-width: none;
+        gap: .875rem;
+    }
+
+    .plano {
+        padding: 1.25rem 1rem;
     }
 }

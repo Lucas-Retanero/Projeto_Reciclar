@@ -4,231 +4,770 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projeto Reciclar</title>
-    <link rel="shortcut icon" href="./src/icons/logol.png" type="image/x-icon">
-    <link rel="stylesheet" href="./css/style.css">
-    <link rel="stylesheet" href="./css/reset.css">
-    <link rel="stylesheet" href="./css/responsivo.css">
+    <title>Projeto Reciclar | Coleta de recicláveis em São Paulo</title>
+    <meta name="description"
+        content="O Projeto Reciclar coleta materiais recicláveis desde 2014. Veja o que recebemos, quanto tempo cada material leva para se decompor e onde reciclar em Lauzane Paulista, São Paulo.">
+    <meta name="theme-color" content="#14603c">
+    <link rel="icon" href="./src/icons/logol.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/responsivo.css">
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="./js/script.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div class="cabecalho">
-            <img id="logo" src="./src/icons/logol.png" alt="logo projeto reciclar">
-            <h1>PROJETO RECICLAR</h1>
-            <div onclick="navbar()" class="menu"><img class="menu-hamburguer" src="./src/icons/menu-hamburguer.png"
-                    alt="Botão de menu"></div>
-        </div>
-        <nav class="">
-            <ul>
-                <li><a href="#quem">Quem somos?</a></li>
-                <li><a href="#materiais">Materiais</a></li>
-                <li><a href="#tabela">Destinação & Decomposição</a></li>
-                <li><a href="#contato">Contato</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main class="inicio">
-        <h2>Contribua com o <br> <span style="color: #21A366;">Projeto Reciclar</span></h2>
-        <a href="https://maps.app.goo.gl/EnzVQgPKzck1uDdi8" target="_blank">Recicle Agora!</a>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-    </main>
-    <div class="folha-nuvem">
-        <section id="quem" class="quem">
-            <img src="./src/fundo/quem somos.png" alt="Quem somos">
-            <div class="texto-quem">
-                <h3>Quem Somos?</h3>
-                <p>O Projeto Reciclar atua desde 2014 na coleta de materiais reciclados de grandes empresas,
-                    restaurantes, escolas, clubes, pizzarias e buffets; dando assim seu destino correto e diminuindo a
-                    poluição do nosso precioso meio ambiente.</p>
+    <!-- Ícones em SVG reaproveitados pela página -->
+    <svg xmlns="http://www.w3.org/2000/svg" hidden>
+        <symbol id="i-whatsapp" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"
+                d="M3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 8 19.2z" />
+            <path fill="currentColor"
+                d="M9 7.6c.3-.1.7-.1.9.3l.9 2c.1.3 0 .5-.2.7l-.5.6c.7 1.400 1.8 2.400 3.200 3.100l.600-.7c.2-.2.4-.3.7-.2l1.9.9c.3.2.4.4.3.800-.3 1.100-1.300 1.800-2.500 1.700-3.500-.4-6.700-3.700-6.800-6.900 0-1 .6-2 1.500-2.300z" />
+        </symbol>
+        <symbol id="i-instagram" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+            </g>
+            <circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" />
+        </symbol>
+        <symbol id="i-email" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                <path d="M4 7l8 6 8-6" />
+            </g>
+        </symbol>
+        <symbol id="i-pessoas" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <circle cx="9" cy="8" r="3.2" />
+                <path d="M3 19c.5-3.5 2.900-5.500 6-5.500s5.500 2 6 5.500" />
+                <path d="M16 5.500a3 3 0 0 1 0 5.500M18 14c1.800.8 2.800 2.500 3 5" />
+            </g>
+        </symbol>
+        <symbol id="i-reciclar" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                d="M20 11a8 8 0 0 0-14.500-3.500M5.500 3.500v4h4M4 13a8 8 0 0 0 14.500 3.500M18.500 20.500v-4h-4" />
+        </symbol>
+        <symbol id="i-relogio" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <circle cx="12" cy="12" r="8.500" />
+                <path d="M12 7.500V12l3 2" />
+            </g>
+        </symbol>
+        <symbol id="folha-ec" viewBox="0 0 203 278">
+            <path fill="#107c41" d="M0 208A99.5 99.5 0 0 1 155 143Z" />
+            <path fill="#185c37" d="M0 208A99.5 99.5 0 0 0 155 143Z" />
+            <path fill="#21a366" d="M0 206A103.0 103.0 0 0 1 66 45Z" />
+            <path fill="#33c481" d="M0 206A103.0 103.0 0 0 0 66 45Z" />
+        </symbol>
+        <symbol id="folha-dc" viewBox="0 0 198 275">
+            <path fill="#107c41" d="M198 212A100.6 100.6 0 0 1 150 49Z" />
+            <path fill="#185c37" d="M198 212A100.6 100.6 0 0 0 150 49Z" />
+            <path fill="#33c481" d="M45 125A101.3 101.3 0 0 1 194 209Z" />
+            <path fill="#21a366" d="M45 125A101.3 101.3 0 0 0 194 209Z" />
+        </symbol>
+        <symbol id="folha-eb" viewBox="0 0 176 225">
+            <path fill="#107c41" d="M-8 72A96.6 96.6 0 0 1 92 201Z" />
+            <path fill="#185c37" d="M-8 72A96.6 96.6 0 0 0 92 201Z" />
+            <path fill="#21a366" d="M-8 73A96.1 96.1 0 0 1 154 83Z" />
+            <path fill="#33c481" d="M-8 73A96.1 96.1 0 0 0 154 83Z" />
+        </symbol>
+        <symbol id="folha-db" viewBox="0 0 197 267">
+            <path fill="#185c37" d="M47 122A95.5 95.5 0 0 1 200 71Z" />
+            <path fill="#107c41" d="M47 122A95.5 95.5 0 0 0 200 71Z" />
+            <path fill="#33c481" d="M127 224A100.4 100.4 0 0 1 200 71Z" />
+            <path fill="#21a366" d="M127 224A100.4 100.4 0 0 0 200 71Z" />
+        </symbol>
+        <symbol id="nuvem" viewBox="0 0 200 116">
+            <g fill="#d3e3ee">
+                <rect x="6" y="62" width="188" height="50" rx="25" />
+                <circle cx="56" cy="68" r="30" />
+                <circle cx="104" cy="48" r="44" />
+                <circle cx="149" cy="70" r="30" />
+            </g>
+            <g fill="#f3f8fb">
+                <rect x="12" y="68" width="176" height="40" rx="20" />
+                <circle cx="58" cy="73" r="27" />
+                <circle cx="104" cy="55" r="41" />
+                <circle cx="147" cy="76" r="26" />
+            </g>
+        </symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                <path d="M12 21s-7-5.700-7-11.500a7 7 0 0 1 14 0C19 15.300 12 21 12 21z" />
+                <circle cx="12" cy="9.500" r="2.500" />
+            </g>
+        </symbol>
+    </svg>
+
+    <header class="cabecalho">
+        <div class="container cabecalho-conteudo">
+            <a class="marca" href="#conteudo">
+                <img src="./src/icons/logol.png" alt="" width="273" height="283">
+                <span>Projeto Reciclar</span>
+            </a>
+
+            <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">
+                <span class="menu-barras" aria-hidden="true"></span>
+                <span class="so-leitor">Menu</span>
+            </button>
+
+            <nav id="menu" class="menu" aria-label="Principal">
+                <ul>
+                    <li><a href="#quem"><svg class="icone menu-icone" aria-hidden="true">
+                                <use href="#i-pessoas" />
+                            </svg>Quem somos</a></li>
+                    <li><a href="#materiais"><svg class="icone menu-icone" aria-hidden="true">
+                                <use href="#i-reciclar" />
+                            </svg>Materiais</a></li>
+                    <li><a href="#coleta"><svg class="icone menu-icone" aria-hidden="true">
+                                <use href="#i-pin" />
+                            </svg>Coleta</a></li>
+                    <li><a href="#tabela"><svg class="icone menu-icone" aria-hidden="true">
+                                <use href="#i-relogio" />
+                            </svg>Decomposição</a></li>
+                    <li><a href="#contato"><svg class="icone menu-icone" aria-hidden="true">
+                                <use href="#i-email" />
+                            </svg>Contato</a></li>
+                </ul>
+                <div class="menu-extra">
+                    <a class="botao botao-principal" href="https://maps.app.goo.gl/EnzVQgPKzck1uDdi8" target="_blank"
+                        rel="noopener"><svg class="icone" aria-hidden="true">
+                            <use href="#i-pin" />
+                        </svg>Recicle agora</a>
+                    <a class="botao botao-vazado" href="https://api.whatsapp.com/send?phone=5511977522043"
+                        target="_blank" rel="noopener"><svg class="icone" aria-hidden="true">
+                            <use href="#i-whatsapp" />
+                        </svg>Falar no WhatsApp</a>
+                    <p>R. Vaud, 205, Lauzane Paulista</p>
+                    <svg class="folha folha-menu-esq" viewBox="0 0 176 225" aria-hidden="true">
+                        <use href="#folha-eb" />
+                    </svg>
+                    <svg class="folha folha-menu-dir" viewBox="0 0 197 267" aria-hidden="true">
+                        <use href="#folha-db" />
+                    </svg>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="conteudo">
+        <section class="inicio">
+            <div class="container inicio-conteudo">
+                <h1>Contribua com o <span>Projeto Reciclar</span></h1>
+                <p>Coletamos materiais recicláveis em São Paulo desde 2014 e damos a cada um o destino correto.</p>
+                <div class="acoes">
+                    <a class="botao botao-principal" href="https://maps.app.goo.gl/EnzVQgPKzck1uDdi8" target="_blank"
+                        rel="noopener">Recicle agora</a>
+                    <a class="botao botao-vazado" href="https://api.whatsapp.com/send?phone=5511977522043"
+                        target="_blank" rel="noopener">
+                        <svg class="icone" aria-hidden="true">
+                            <use href="#i-whatsapp" />
+                        </svg>
+                        Falar no WhatsApp
+                    </a>
+                </div>
+                <p class="inicio-endereco">
+                    <svg class="icone" aria-hidden="true">
+                        <use href="#i-pin" />
+                    </svg>
+                    R. Vaud, 205, Lauzane Paulista
+                </p>
             </div>
         </section>
+
+        <section id="quem" class="quem">
+            <div class="container quem-conteudo">
+                <div class="quem-texto">
+                    <h2>Quem somos</h2>
+                    <p>O Projeto Reciclar atua desde 2014 na coleta de materiais recicláveis, dando a eles o destino
+                        correto e diminuindo a poluição do nosso precioso meio ambiente.</p>
+                    <p>Fundado por Wilson José de Souza, o projeto hoje faz coleta seletiva em condomínios e empresas
+                        e mantém um ponto de entrega na Zona Norte de São Paulo.</p>
+                    <h3>De quem coletamos</h3>
+                    <ul class="publico">
+                        <li>Condomínios</li>
+                        <li>Grandes empresas</li>
+                        <li>Restaurantes</li>
+                        <li>Escolas</li>
+                        <li>Clubes</li>
+                        <li>Pizzarias</li>
+                        <li>Buffets</li>
+                        <li>Escritórios</li>
+                    </ul>
+                    <p class="avaliacao"><a href="https://maps.app.goo.gl/EnzVQgPKzck1uDdi8" target="_blank" rel="noopener"><b>4,9 de 5</b> em 100
+                            avaliações no Google</a> (dezembro de 2026)</p>
+                </div>
+                <img class="quem-foto" src="./src/fundo/quem-somos.jpg" width="768" height="576" loading="lazy"
+                    alt="Árvore verde brotando de um globo de terra partido ao meio">
+            </div>
+            <div class="container proposito">
+                <blockquote>
+                    <p>“Vi de perto o desperdício de materiais que poderiam voltar à cadeia produtiva.”</p>
+                    <footer>Wilson José de Souza, fundador e especialista em gestão ambiental</footer>
+                </blockquote>
+                <dl>
+                    <div>
+                        <dt>Missão</dt>
+                        <dd>Acelerar a transição para a economia circular com tecnologia e logística inteligente.</dd>
+                    </div>
+                    <div>
+                        <dt>Visão</dt>
+                        <dd>Ser referência na América Latina em gestão ambiental e em dados ESG auditáveis.</dd>
+                    </div>
+                    <div>
+                        <dt>Valores</dt>
+                        <dd>Transparência, precisão científica, responsabilidade socioambiental e inovação.</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+
         <section class="ambiente">
-            <img id="folha-esquerda-cima" src="./src/icons/esquerda-cima.png" alt="Folha">
-            <img id="folha-esquerda-baixo" src="./src/icons/esquerda-baixo.png" alt="Folha">
-            <img id="folha-direita-cima" src="./src/icons/direita-cima.png" alt="Folha">
-            <img id="folha-direita-baixo" src="./src/icons/direita-baixo.png" alt="Folha">
-            <h3>O nosso planeta precisa de você !</h3>
-            <p>Todos os dias são descartados toneladas de lixo em lugares inadequados, causando sérios danos à nossa
-                fauna, flora e saúde humana. Precisamos agir agora para reduzir o impacto ambiental, adotando práticas
-                de reciclagem e descarte responsável. <br>Vamos fazer a nossa parte para preservar o planeta!</p>
+            <svg class="folha folha-ec" viewBox="0 0 203 278" aria-hidden="true">
+                <use href="#folha-ec" />
+            </svg>
+            <svg class="folha folha-dc" viewBox="0 0 198 275" aria-hidden="true">
+                <use href="#folha-dc" />
+            </svg>
+            <svg class="folha folha-eb" viewBox="0 0 176 225" aria-hidden="true">
+                <use href="#folha-eb" />
+            </svg>
+            <svg class="folha folha-db" viewBox="0 0 197 267" aria-hidden="true">
+                <use href="#folha-db" />
+            </svg>
+            <div class="container ambiente-conteudo">
+                <h2>O nosso planeta precisa de você!</h2>
+                <p>Todos os dias, toneladas de lixo são descartadas em lugares inadequados, causando sérios danos à nossa
+                    fauna, à flora e à saúde humana. Precisamos agir agora para reduzir o impacto ambiental, adotando
+                    práticas de reciclagem e descarte responsável.</p>
+                <p><strong>Vamos fazer a nossa parte para preservar o planeta!</strong></p>
+            </div>
         </section>
 
         <section id="materiais" class="materiais">
-            <img id="nuvem1" src="./src/icons/nuvem1.png" alt="Nuvem">
-            <img id="nuvem2" src="./src/icons/nuvem2.png" alt="Nuvem">
-            <img id="nuvem3" src="./src/icons/nuvem3.png" alt="Nuvem">
-            <img id="nuvem4" src="./src/icons/nuvem4.png" alt="Nuvem">
-            <h3>Recebemos materiais como:</h3>
-            <div class="materiais-itens">
-                <div class="itens">
-                    <div class="icons-materiais"><img id="caixa" src="./src/icons/caixa 1.png" alt="Caixas de papelão">
+            <svg class="nuvem nuvem-1" viewBox="0 0 200 116" aria-hidden="true">
+                <use href="#nuvem" />
+            </svg>
+            <svg class="nuvem nuvem-2" viewBox="0 0 200 116" aria-hidden="true">
+                <use href="#nuvem" />
+            </svg>
+            <svg class="nuvem nuvem-3" viewBox="0 0 200 116" aria-hidden="true">
+                <use href="#nuvem" />
+            </svg>
+            <svg class="nuvem nuvem-4" viewBox="0 0 200 116" aria-hidden="true">
+                <use href="#nuvem" />
+            </svg>
+            <div class="container">
+                <h2>Recebemos materiais como</h2>
+                <p class="materiais-dica">Toque em um material para ver o que acontece com ele.</p>
+                <ul class="materiais-lista">
+                    <li><button class="material" data-processo="Triagem por gramatura, hidratação industrial e refino para novas embalagens." data-impacto="Economiza 3.000 litros de água por tonelada." type="button" aria-pressed="false"><span class="circulo"><img src="./src/icons/caixa%201.png" alt="" width="151" height="151"></span><span>Papelão</span></button></li>
+                    <li><button class="material" data-processo="PET: lavagem, moagem em flakes e extrusão em fibras têxteis ou novas garrafas." data-impacto="Reduz a poluição dos oceanos e o uso de matéria-prima fóssil." type="button" aria-pressed="false"><span class="circulo"><img src="./src/icons/garrafa-de-plastico%201.png" alt="" width="163" height="163"></span><span>Plásticos</span></button></li>
+                    <li><button class="material" data-processo="Alumínio é prensado, fundido e lingotado. Ferro passa por separação magnética e refusão." data-impacto="Reciclar alumínio economiza 95% de energia." type="button" aria-pressed="false"><span class="circulo"><img src="./src/icons/aco%201.png" alt="" width="134" height="133"></span><span>Metais</span></button></li>
+                    <li><button class="material" data-processo="Desmontagem manual, separação de placas, refino de metais nobres e descontaminação." data-impacto="Recupera ouro, cobre e terras raras." type="button" aria-pressed="false" data-aviso="Traga sem pilhas e baterias soltas."><span class="circulo"><img src="./src/icons/tela-quebrada%201.png" alt="" width="132" height="131"></span><span>Eletrônicos</span></button></li>
+                    <li><button class="material" data-processo="Separação, hidratação, despolpação e prensagem em novas folhas." data-impacto="Demanda 60% menos energia que o papel virgem." type="button" aria-pressed="false"><span class="circulo"><img src="./src/icons/papel%202.png" alt="" width="144" height="144"></span><span>Papéis</span></button></li>
+                    <li><button class="material" data-processo="Filtragem, decantação e transesterificação para virar biocombustível." data-impacto="Um litro descartado contamina até 25.000 litros de água." type="button" aria-pressed="false"><span class="circulo"><img src="./src/icons/gota-de-liquido%201.png" alt="" width="131" height="130"></span><span>Óleo</span></button></li>
+                    <li><button class="material" data-processo="Triagem por cor, moagem em caco e fundição em novos recipientes." data-impacto="Cada tonelada poupa 1,2 tonelada de areia. É 100% reciclável." type="button" aria-pressed="false"><span class="circulo"><img src="./src/icons/vidro-quebrado%201.png" alt="" width="143" height="142"></span><span>Vidros</span></button></li>
+                    <li><button class="material" type="button" aria-pressed="false" data-aviso="Antes de levar, confirme pelo WhatsApp: os eletrônicos devem chegar sem pilhas e baterias soltas."><span class="circulo"><img src="./src/icons/bateria%201.png" alt="" width="138" height="138"></span><span>Baterias</span></button></li>
+                </ul>
+
+                <div class="ficha" aria-live="polite" hidden>
+                    <img class="ficha-icone" src="./src/icons/caixa%201.png" alt="" width="151" height="151">
+                    <div class="ficha-texto">
+                        <h3 class="ficha-nome"></h3>
+                        <dl>
+                            <dt>Tempo para se decompor</dt>
+                            <dd class="ficha-tempo"></dd>
+                            <dt>Quando é reciclado</dt>
+                            <dd class="ficha-destino"></dd>
+                            <dt class="extra">Como é processado</dt>
+                            <dd class="extra ficha-processo"></dd>
+                            <dt class="extra">Por que importa</dt>
+                            <dd class="extra ficha-impacto"></dd>
+                        </dl>
+                        <p class="ficha-aviso" hidden></p>
                     </div>
-                    <p>Papelão</p>
+                    <a class="botao botao-principal ficha-link" target="_blank" rel="noopener">
+                        <svg class="icone" aria-hidden="true">
+                            <use href="#i-whatsapp" />
+                        </svg>
+                        <span></span>
+                    </a>
                 </div>
-                <div class="itens">
-                    <div class="icons-materiais"><img id="garrafa" src="./src/icons/garrafa-de-plastico 1.png"
-                            alt="Plásticos"></div>
-                    <p>Plásticos</p>
+            </div>
+        </section>
+
+        <section class="entrega">
+            <div class="container entrega-conteudo">
+                <div>
+                    <h2>Como entregar</h2>
+                    <p>Leve seus recicláveis até a R. Vaud, 205, no Andorinha Hiper. Para volumes maiores, fale com a
+                        gente antes pelo WhatsApp.</p>
+                    <ul class="preparo">
+                        <li>Separe os materiais por tipo.</li>
+                        <li>Mantenha tudo limpo e seco.</li>
+                        <li>Traga o papelão inteiro e sem molhar.</li>
+                        <li>Traga eletrônicos sem pilhas e baterias soltas.</li>
+                    </ul>
+                    <dl class="horario">
+                        <dt>Segunda a sexta</dt>
+                        <dd>08h às 20h</dd>
+                        <dt>Fim de semana</dt>
+                        <dd>confirme pelo WhatsApp</dd>
+                    </dl>
                 </div>
-                <div class="itens">
-                    <div class="icons-materiais"><img src="./src/icons/aco 1.png" alt="Metais"></div>
-                    <p>Metais</p>
+                <div class="duvidas">
+                    <h3>Perguntas frequentes</h3>
+                    <details>
+                        <summary>Preciso agendar para entregar?</summary>
+                        <p>Consulte o WhatsApp antes de ir, principalmente para volumes maiores.</p>
+                    </details>
+                    <details>
+                        <summary>Vocês aceitam eletrônicos?</summary>
+                        <p>Sim. Traga os equipamentos sem pilhas e baterias soltas.</p>
+                    </details>
+                    <details>
+                        <summary>Como funciona a coleta em condomínios?</summary>
+                        <p>Visita técnica, instalação da estrutura, orientação de moradores e funcionários e coletas programadas, com relatório mensal.</p>
+                    </details>
+                    <details>
+                        <summary>Quanto custa a coleta para condomínio?</summary>
+                        <p>Depende do tamanho do condomínio, do volume de materiais e da frequência. A proposta é pedida pelo WhatsApp.</p>
+                    </details>
+                    <details>
+                        <summary>Coletam pequenos volumes?</summary>
+                        <p>Sim, há coleta agendada para casas, escritórios e pequenos estabelecimentos. <a href="https://www.estacaoreciclar.com.br/descartes" target="_blank" rel="noopener">Agendar no site oficial</a>.</p>
+                    </details>
                 </div>
-                <div class="itens">
-                    <div class="icons-materiais"><img src="./src/icons/tela-quebrada 1.png" alt="Eletrônicos"></div>
-                    <p>Eletrônicos</p>
+            </div>
+        </section>
+
+        <section id="coleta" class="corporativo">
+            <div class="container">
+                <h2>Coleta para condomínios e empresas</h2>
+                <p class="corporativo-intro">Coleta seletiva e gestão de resíduos na Zona Norte de São Paulo, com
+                    estrutura de coleta, treinamento e relatórios mensais.</p>
+
+                <div class="planos">
+                    <article class="plano">
+                        <h3>Essencial</h3>
+                        <p>Condomínios de até 50 apartamentos</p>
+                        <ul>
+                            <li>Coleta 1 vez por semana</li>
+                            <li>Relatório mensal simplificado</li>
+                            <li>Treinamento inicial da equipe</li>
+                            <li>Selo Estação Reciclar</li>
+                        </ul>
+                        <a class="botao botao-claro" href="https://api.whatsapp.com/send?phone=5511977522043&amp;text=Ol%C3%A1!%20Quero%20saber%20sobre%20o%20plano%20Essencial." target="_blank" rel="noopener">Pedir proposta Essencial</a>
+                    </article>
+                    <article class="plano">
+                        <h3>Premium</h3>
+                        <p>Condomínios de 50 a 200 apartamentos</p>
+                        <ul>
+                            <li>Coleta 2 vezes por semana</li>
+                            <li>Painel ESG em tempo real</li>
+                            <li>Treinamento de equipe e moradores</li>
+                            <li>Relatório para assembleia</li>
+                        </ul>
+                        <a class="botao botao-claro" href="https://api.whatsapp.com/send?phone=5511977522043&amp;text=Ol%C3%A1!%20Quero%20saber%20sobre%20o%20plano%20Premium." target="_blank" rel="noopener">Pedir proposta Premium</a>
+                    </article>
+                    <article class="plano">
+                        <h3>Enterprise</h3>
+                        <p>Redes de condomínios e empresas</p>
+                        <ul>
+                            <li>Frequência de coleta sob demanda</li>
+                            <li>API de dados ESG</li>
+                            <li>Gestor de conta dedicado</li>
+                            <li>Suporte prioritário</li>
+                        </ul>
+                        <a class="botao botao-claro" href="https://api.whatsapp.com/send?phone=5511977522043&amp;text=Ol%C3%A1!%20Quero%20saber%20sobre%20o%20plano%20Enterprise." target="_blank" rel="noopener">Pedir proposta Enterprise</a>
+                    </article>
                 </div>
-                <div class="itens">
-                    <div class="icons-materiais"><img src="./src/icons/papel 2.png" alt="Papéis"></div>
-                    <p>Papéis</p>
+                <p class="nota">Todos os planos incluem relatório mensal. O selo é da própria empresa, não é uma
+                    certificação oficial. O recipiente de coleta, quando fornecido, é cobrado à parte.</p>
+
+                <div class="empresas">
+                    <div>
+                        <h3>Para empresas</h3>
+                        <p>Apoio no preenchimento do MTR (Manifesto de Transporte de Resíduos), relatórios que ajudam na
+                            documentação da ISO 14001 e destinação alinhada à Política Nacional de Resíduos Sólidos.</p>
+                    </div>
+                    <div>
+                        <h3>Setores atendidos</h3>
+                        <ul class="setores">
+                            <li>Indústria</li>
+                            <li>Varejo</li>
+                            <li>Escritórios</li>
+                            <li>Hospitais e clínicas</li>
+                            <li>Restaurantes</li>
+                            <li>Construção civil</li>
+                            <li>Shopping centers</li>
+                            <li>Escolas e universidades</li>
+                        </ul>
+                    </div>
                 </div>
-                <div class="itens">
-                    <div class="icons-materiais"><img src="./src/icons/gota-de-liquido 1.png" alt="Óleo"></div>
-                    <p>Óleo</p>
-                </div>
-                <div class="itens">
-                    <div class="icons-materiais"><img src="./src/icons/vidro-quebrado 1.png" alt="Vidros"></div>
-                    <p>Vidros</p>
-                </div>
-                <div class="itens">
-                    <div class="icons-materiais"><img src="./src/icons/bateria 1.png" alt="Baterias"></div>
-                    <p>Baterias</p>
-                </div>
+
+                <h3 class="impacto-titulo">Impacto divulgado</h3>
+                <dl class="impacto">
+                    <div>
+                        <dt>Toneladas recicladas</dt>
+                        <dd>12.482</dd>
+                    </div>
+                    <div>
+                        <dt>CO₂ evitado</dt>
+                        <dd>48.201 kg</dd>
+                    </div>
+                    <div>
+                        <dt>Água poupada</dt>
+                        <dd>1,2 milhão de litros</dd>
+                    </div>
+                    <div>
+                        <dt>Condomínios atendidos</dt>
+                        <dd>152</dd>
+                    </div>
+                </dl>
+                <p class="nota">Números publicados no <a href="https://www.estacaoreciclar.com.br/impacto" target="_blank" rel="noopener">site oficial</a>, consultado em dezembro de
+                    2026.</p>
             </div>
         </section>
 
         <section id="tabela" class="decomposicao">
-            <div class="rolagem">
-                <table>
+            <div class="container">
+                <h2>Quanto tempo o lixo fica na natureza</h2>
+                <p class="decomposicao-intro">Do que se desfaz em poucas semanas ao que não tem prazo para sumir. As
+                    barras usam escala logarítmica. Fonte: <a
+                        href="https://www.estacaoreciclar.com.br/materiais" target="_blank" rel="noopener">Estação
+                        Reciclar</a>.</p>
 
-                    <caption>DESTINAÇÃO E TEMPO DE DECOMPOSIÇÃO DOS MATERIAIS</caption>
-
+                <!-- --t é a posição na escala logarítmica: log10(meses) / log10(1 milhão de anos em meses) -->
+                <table class="tabela">
+                    <thead>
+                        <tr>
+                            <th scope="col">Material</th>
+                            <th scope="col">Tempo de decomposição</th>
+                            <th scope="col" class="destino">Destino</th>
+                        </tr>
+                    </thead>
                     <tbody>
-
                         <tr>
-                            <th id="td-titulo">MATERIAIS</th>
-                            <td id="td-fundo">
-                                <div class="icons-materiais-tabela"><img id="caixa" src="./src/icons/caixa 1.png"
-                                        alt="Caixas de papelão"></div>
-                            </td>
-
-                            <td id="td-fundo">
-                                <div class="icons-materiais-tabela"><img id="garrafa"
-                                        src="./src/icons/garrafa-de-plastico 1.png" alt="Plásticos"></div>
-                            </td>
-
-                            <td id="td-fundo">
-                                <div class="icons-materiais-tabela"><img src="./src/icons/aco 1.png" alt="Metais"></div>
-                            </td>
-
-                            <td id="td-fundo">
-                                <div class="icons-materiais-tabela"><img src="./src/icons/tela-quebrada 1.png"
-                                        alt="Eletrônicos"></div>
-                            </td>
-
-                            <td id="td-fundo">
-                                <div class="icons-materiais-tabela"><img src="./src/icons/papel 2.png" alt="Papéis">
-                                </div>
-                            </td>
-
-                            <td id="td-fundo">
-                                <div class="icons-materiais-tabela"><img src="./src/icons/gota-de-liquido 1.png"
-                                        alt="Óleo"></div>
-                            </td>
-
-                            <td id="td-fundo">
-                                <div class="icons-materiais-tabela"><img src="./src/icons/vidro-quebrado 1.png"
-                                        alt="Vidros"></div>
-                            </td>
-
-                            <td id="td-fundo">
-                                <div class="icons-materiais-tabela"><img src="./src/icons/bateria 1.png" alt="Baterias">
-                                </div>
-                            </td>
+                            <th scope="row"><img src="./src/icons/papel%202.png" alt="" width="144" height="144">Papéis</th>
+                            <td class="tempo"><span>2 a 6 semanas</span><i style="--t: .04" aria-hidden="true"></i></td>
+                            <td class="destino">Transformados em polpa e usados para produzir novos produtos de papel, como jornais e guardanapos.</td>
                         </tr>
                         <tr>
-                            <th id="td-titulo">TEMPO DE DECOMPOSIÇÃO</th>
-                            <td>6 meses a 1 ano</td>
-                            <td>100 a 600 anos</td>
-                            <td>500 anos</td>
-                            <td>500 anos</td>
-                            <td>3 a 6 meses</td>
-                            <td>indeterminado</td>
-                            <td>4 mil a 1 milhão de anos</td>
-                            <td>100 a 500 anos</td>
+                            <th scope="row"><img src="./src/icons/caixa%201.png" alt="" width="151" height="151">Papelão</th>
+                            <td class="tempo"><span>2 a 5 meses</span><i style="--t: .1" aria-hidden="true"></i></td>
+                            <td class="destino">Transformado em polpa e usado para fabricar novas caixas e embalagens.</td>
                         </tr>
                         <tr>
-                            <th id="td-titulo">DESTINO</th>
-                            <td>Transformado em polpa e usado para fabricar novas caixas e embalagens.</td>
-                            <td>Separado, limpo e derretido para criar novos produtos, como garrafas e sacolas.</td>
-                            <td>Derretidos e purificados para fabricar novos itens, como latas e peças automotivas.</td>
-                            <td>Desmontados para recuperar componentes valiosos, usados na produção de novos aparelhos.
-                            </td>
-                            <td>Transformado em polpa e usado para produzir novos produtos de papel, como jornais e
-                                guardanapos.</td>
-                            <td>Refinados para virar biodiesel e lubrificantes.</td>
-                            <td>Triturados e fundidos para fabricar novos frascos e garrafas.</td>
-                            <td>Desmontadas para recuperar metais e ácidos, reutilizados em novas baterias e
-                                eletrônicos.</td>
+                            <th scope="row"><img src="./src/icons/bateria%201.png" alt="" width="138" height="138">Baterias</th>
+                            <td class="tempo"><span>100 a 500 anos</span><i style="--t: .534" aria-hidden="true"></i></td>
+                            <td class="destino">Desmontadas para recuperar metais e ácidos, reutilizados em novas baterias e eletrônicos.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><img src="./src/icons/aco%201.png" alt="" width="134" height="133">Metais</th>
+                            <td class="tempo"><span>100 a 500 anos</span><i style="--t: .534" aria-hidden="true"></i></td>
+                            <td class="destino">Derretidos e purificados para fabricar novos itens, como latas e peças automotivas.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><img src="./src/icons/garrafa-de-plastico%201.png" alt="" width="163" height="163">Plásticos</th>
+                            <td class="tempo"><span>450 anos (PET)</span><i style="--t: .527" aria-hidden="true"></i></td>
+                            <td class="destino">Separados, limpos e derretidos para criar novos produtos, como garrafas e sacolas.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><img src="./src/icons/tela-quebrada%201.png" alt="" width="132" height="131">Eletrônicos</th>
+                            <td class="tempo"><span>Até 1.000 anos</span><i style="--t: .576" aria-hidden="true"></i></td>
+                            <td class="destino">Desmontados para recuperar componentes valiosos, usados na produção de novos aparelhos.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><img src="./src/icons/vidro-quebrado%201.png" alt="" width="143" height="142">Vidros</th>
+                            <td class="tempo indeterminado"><span>Indeterminado</span><i style="--t: 1" aria-hidden="true"></i></td>
+                            <td class="destino">Triturados e fundidos para fabricar novos frascos e garrafas.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><img src="./src/icons/gota-de-liquido%201.png" alt="" width="131" height="130">Óleo</th>
+                            <td class="tempo indeterminado"><span>Indeterminado</span><i style="--t: 1" aria-hidden="true"></i></td>
+                            <td class="destino">Filtrado para virar biodiesel e sabão ecológico.</td>
                         </tr>
                     </tbody>
-
                 </table>
             </div>
         </section>
 
         <section class="agua">
-            <h3>A água é o nosso bem mais valioso...</h3>
-            <p>Ao chegar nos rios, o lixo provoca um grande desequilíbrio ambiental, representando uma grande ameaça à
-                vida aquática, <br> além de contaminar a água utilizada para consumo humano, a tornando cheia de
-                doenças. <br> Recicle conosco e nos ajude a parar isso!</p>
+            <div class="ondas ondas-fundo" aria-hidden="true"></div>
+            <div class="ondas ondas-frente" aria-hidden="true"></div>
+            <div class="agua-fundo">
+                <div class="container agua-conteudo">
+                    <h2>A água é o nosso bem mais valioso</h2>
+                    <p>Ao chegar aos rios, o lixo provoca um grande desequilíbrio ambiental e ameaça a vida aquática,
+                        além de contaminar a água usada para consumo humano e espalhar doenças.</p>
+                    <p><strong>Recicle conosco e nos ajude a parar isso!</strong></p>
+                </div>
+            </div>
+
+            <div class="rio">
+                <div class="raios" aria-hidden="true"></div>
+                <div class="turvo" aria-hidden="true"></div>
+                <i class="bolha bolha-1" aria-hidden="true"></i>
+                <i class="bolha bolha-2" aria-hidden="true"></i>
+                <i class="bolha bolha-3" aria-hidden="true"></i>
+                <i class="bolha bolha-4" aria-hidden="true"></i>
+                <i class="bolha bolha-5" aria-hidden="true"></i>
+                <i class="bolha bolha-6" aria-hidden="true"></i>
+                <i class="bolha bolha-7" aria-hidden="true"></i>
+                <span class="peixe" style="--cor: #ff8a3d; --x: 14%; --y: 30%; --t: 26s; --d: -5.6s; --l: 5rem" aria-hidden="true">
+                    <svg viewBox="0 0 100 60">
+                        <path class="cauda" fill="var(--cor)" d="M26 30L3 10q11 20 0 40z" />
+                        <path fill="var(--cor)" d="M36 15Q50-2 70 12zM42 46q6 14 20 4z" />
+                        <path fill="var(--cor)" d="M18 30C30 6 68 2 93 25q5 5 0 10C68 58 30 54 18 30z" />
+                        <path fill="#fff" d="M62 9q-9 21 0 42l9-1q-8-20 0-40zM36 13q-7 17 0 34l8 2q-7-19 0-38z" />
+                        <path fill="#fff" opacity=".3" d="M24 38c16 18 50 17 70-3-24 10-48 11-70 3z" />
+                        <path fill="#000" opacity=".16" d="M60 31q-7 13-20 11 6-12 20-11z" />
+                        <path fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2" d="M71 17q-9 13 0 27" />
+                        <circle cx="81" cy="25" r="6" fill="#fff" />
+                        <circle cx="82.500" cy="25" r="3.200" fill="#12261c" />
+                        <circle cx="83.800" cy="23.600" r="1.100" fill="#fff" />
+                    </svg>
+                </span>
+                <span class="peixe peixe-esq" style="--cor: #ffc933; --x: 74%; --y: 24%; --t: 31s; --d: -8.8s; --l: 4rem" aria-hidden="true">
+                    <svg viewBox="0 0 100 60">
+                        <path class="cauda" fill="var(--cor)" d="M26 30L3 10q11 20 0 40z" />
+                        <path fill="var(--cor)" d="M36 15Q50-2 70 12zM42 46q6 14 20 4z" />
+                        <path fill="var(--cor)" d="M18 30C30 6 68 2 93 25q5 5 0 10C68 58 30 54 18 30z" />
+                        <path fill="#fff" opacity=".3" d="M24 38c16 18 50 17 70-3-24 10-48 11-70 3z" />
+                        <path fill="#000" opacity=".16" d="M60 31q-7 13-20 11 6-12 20-11z" />
+                        <path fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2" d="M71 17q-9 13 0 27" />
+                        <circle cx="81" cy="25" r="6" fill="#fff" />
+                        <circle cx="82.500" cy="25" r="3.200" fill="#12261c" />
+                        <circle cx="83.800" cy="23.600" r="1.100" fill="#fff" />
+                    </svg>
+                </span>
+                <span class="peixe" style="--cor: #35c98a; --x: 58%; --y: 50%; --t: 36s; --d: -21.0s; --l: 4.5rem" aria-hidden="true">
+                    <svg viewBox="0 0 100 60">
+                        <path class="cauda" fill="var(--cor)" d="M26 30L3 10q11 20 0 40z" />
+                        <path fill="var(--cor)" d="M36 15Q50-2 70 12zM42 46q6 14 20 4z" />
+                        <path fill="var(--cor)" d="M18 30C30 6 68 2 93 25q5 5 0 10C68 58 30 54 18 30z" />
+                        <path fill="#fff" opacity=".3" d="M24 38c16 18 50 17 70-3-24 10-48 11-70 3z" />
+                        <path fill="#000" opacity=".16" d="M60 31q-7 13-20 11 6-12 20-11z" />
+                        <path fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2" d="M71 17q-9 13 0 27" />
+                        <circle cx="81" cy="25" r="6" fill="#fff" />
+                        <circle cx="82.500" cy="25" r="3.200" fill="#12261c" />
+                        <circle cx="83.800" cy="23.600" r="1.100" fill="#fff" />
+                    </svg>
+                </span>
+                <span class="peixe peixe-esq" style="--cor: #ff6f61; --x: 34%; --y: 58%; --t: 29s; --d: -17.9s; --l: 3.5rem" aria-hidden="true">
+                    <svg viewBox="0 0 100 60">
+                        <path class="cauda" fill="var(--cor)" d="M26 30L3 10q11 20 0 40z" />
+                        <path fill="var(--cor)" d="M36 15Q50-2 70 12zM42 46q6 14 20 4z" />
+                        <path fill="var(--cor)" d="M18 30C30 6 68 2 93 25q5 5 0 10C68 58 30 54 18 30z" />
+                        <path fill="#fff" opacity=".3" d="M24 38c16 18 50 17 70-3-24 10-48 11-70 3z" />
+                        <path fill="#000" opacity=".16" d="M60 31q-7 13-20 11 6-12 20-11z" />
+                        <path fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2" d="M71 17q-9 13 0 27" />
+                        <circle cx="81" cy="25" r="6" fill="#fff" />
+                        <circle cx="82.500" cy="25" r="3.200" fill="#12261c" />
+                        <circle cx="83.800" cy="23.600" r="1.100" fill="#fff" />
+                    </svg>
+                </span>
+                <span class="peixe" style="--cor: #ffc933; --x: 80%; --y: 40%; --t: 22s; --d: -16.9s; --l: 2.75rem" aria-hidden="true">
+                    <svg viewBox="0 0 100 60">
+                        <path class="cauda" fill="var(--cor)" d="M26 30L3 10q11 20 0 40z" />
+                        <path fill="var(--cor)" d="M36 15Q50-2 70 12zM42 46q6 14 20 4z" />
+                        <path fill="var(--cor)" d="M18 30C30 6 68 2 93 25q5 5 0 10C68 58 30 54 18 30z" />
+                        <path fill="#fff" opacity=".3" d="M24 38c16 18 50 17 70-3-24 10-48 11-70 3z" />
+                        <path fill="#000" opacity=".16" d="M60 31q-7 13-20 11 6-12 20-11z" />
+                        <path fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2" d="M71 17q-9 13 0 27" />
+                        <circle cx="81" cy="25" r="6" fill="#fff" />
+                        <circle cx="82.500" cy="25" r="3.200" fill="#12261c" />
+                        <circle cx="83.800" cy="23.600" r="1.100" fill="#fff" />
+                    </svg>
+                </span>
+                <span class="peixe peixe-esq" style="--cor: #ff8a3d; --x: 12%; --y: 46%; --t: 40s; --d: -32.0s; --l: 3rem" aria-hidden="true">
+                    <svg viewBox="0 0 100 60">
+                        <path class="cauda" fill="var(--cor)" d="M26 30L3 10q11 20 0 40z" />
+                        <path fill="var(--cor)" d="M36 15Q50-2 70 12zM42 46q6 14 20 4z" />
+                        <path fill="var(--cor)" d="M18 30C30 6 68 2 93 25q5 5 0 10C68 58 30 54 18 30z" />
+                        <path fill="#fff" d="M62 9q-9 21 0 42l9-1q-8-20 0-40zM36 13q-7 17 0 34l8 2q-7-19 0-38z" />
+                        <path fill="#fff" opacity=".3" d="M24 38c16 18 50 17 70-3-24 10-48 11-70 3z" />
+                        <path fill="#000" opacity=".16" d="M60 31q-7 13-20 11 6-12 20-11z" />
+                        <path fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2" d="M71 17q-9 13 0 27" />
+                        <circle cx="81" cy="25" r="6" fill="#fff" />
+                        <circle cx="82.500" cy="25" r="3.200" fill="#12261c" />
+                        <circle cx="83.800" cy="23.600" r="1.100" fill="#fff" />
+                    </svg>
+                </span>
+                <span class="peixe" style="--cor: #8fd0f5; --x: 40%; --y: 20%; --t: 19s; --d: -8.2s; --l: 2.25rem" aria-hidden="true">
+                    <svg viewBox="0 0 100 60">
+                        <path class="cauda" fill="var(--cor)" d="M26 30L3 10q11 20 0 40z" />
+                        <path fill="var(--cor)" d="M36 15Q50-2 70 12zM42 46q6 14 20 4z" />
+                        <path fill="var(--cor)" d="M18 30C30 6 68 2 93 25q5 5 0 10C68 58 30 54 18 30z" />
+                        <path fill="#fff" opacity=".3" d="M24 38c16 18 50 17 70-3-24 10-48 11-70 3z" />
+                        <path fill="#000" opacity=".16" d="M60 31q-7 13-20 11 6-12 20-11z" />
+                        <path fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2" d="M71 17q-9 13 0 27" />
+                        <circle cx="81" cy="25" r="6" fill="#fff" />
+                        <circle cx="82.500" cy="25" r="3.200" fill="#12261c" />
+                        <circle cx="83.800" cy="23.600" r="1.100" fill="#fff" />
+                    </svg>
+                </span>
+                <svg class="areia" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+                    <path fill="#b39660" d="M0 50Q180 6 420 46T900 44T1440 30V120H0Z" />
+                    <path fill="#d9bf86" d="M0 82Q240 48 520 78T1040 74T1440 70V120H0Z" />
+                </svg>
+                <svg class="alga alga-1" viewBox="0 0 100 170" aria-hidden="true">
+                    <g fill="none" stroke-linecap="round">
+                        <path stroke="#185c37" stroke-width="11" d="M36 168C14 130 46 108 28 74S30 34 22 22" />
+                        <path stroke="#21a366" stroke-width="13" d="M52 168C76 128 36 100 56 62S46 24 56 6" />
+                        <path stroke="#33c481" stroke-width="9" d="M66 168C62 140 90 124 76 98S84 72 82 62" />
+                    </g>
+                </svg>
+                <svg class="alga alga-2" viewBox="0 0 100 170" aria-hidden="true">
+                    <g fill="none" stroke-linecap="round">
+                        <path stroke="#185c37" stroke-width="11" d="M36 168C14 130 46 108 28 74S30 34 22 22" />
+                        <path stroke="#21a366" stroke-width="13" d="M52 168C76 128 36 100 56 62S46 24 56 6" />
+                        <path stroke="#33c481" stroke-width="9" d="M66 168C62 140 90 124 76 98S84 72 82 62" />
+                    </g>
+                </svg>
+                <svg class="alga alga-3" viewBox="0 0 100 170" aria-hidden="true">
+                    <g fill="none" stroke-linecap="round">
+                        <path stroke="#185c37" stroke-width="11" d="M36 168C14 130 46 108 28 74S30 34 22 22" />
+                        <path stroke="#21a366" stroke-width="13" d="M52 168C76 128 36 100 56 62S46 24 56 6" />
+                        <path stroke="#33c481" stroke-width="9" d="M66 168C62 140 90 124 76 98S84 72 82 62" />
+                    </g>
+                </svg>
+                <svg class="alga alga-4" viewBox="0 0 100 170" aria-hidden="true">
+                    <g fill="none" stroke-linecap="round">
+                        <path stroke="#185c37" stroke-width="11" d="M36 168C14 130 46 108 28 74S30 34 22 22" />
+                        <path stroke="#21a366" stroke-width="13" d="M52 168C76 128 36 100 56 62S46 24 56 6" />
+                        <path stroke="#33c481" stroke-width="9" d="M66 168C62 140 90 124 76 98S84 72 82 62" />
+                    </g>
+                </svg>
+                <svg class="pedra pedra-1" viewBox="0 0 120 60" aria-hidden="true">
+                    <path fill="#64798a" d="M4 60Q6 26 34 22 46 2 74 12q32 2 42 48z" />
+                    <path fill="#8197a8" d="M34 22Q46 2 74 12q14 1 24 12-22-6-34 6-14-12-30-8z" />
+                </svg>
+                <svg class="pedra pedra-2" viewBox="0 0 120 60" aria-hidden="true">
+                    <path fill="#64798a" d="M4 60Q6 26 34 22 46 2 74 12q32 2 42 48z" />
+                    <path fill="#8197a8" d="M34 22Q46 2 74 12q14 1 24 12-22-6-34 6-14-12-30-8z" />
+                </svg>
+                <svg class="estrela" viewBox="0 0 50 50" aria-hidden="true">
+                    <path fill="#ff8a3d" stroke="#ff8a3d" stroke-width="5" stroke-linejoin="round"
+                        d="M25 5l5 14h15L33 28l5 15-13-9-13 9 5-15L5 19h15z" />
+                </svg>
+                <button class="lixo lixo-1" type="button" aria-label="Retirar a garrafa plástica do rio">
+                    <svg viewBox="0 0 80 80" aria-hidden="true">
+                        <g transform="rotate(-24 40 40)">
+                            <rect x="34" y="4" width="12" height="9" rx="2" fill="#075eb6" />
+                            <path fill="#cdeefa" d="M35 12h10v5c6 4 9 7 9 14v36q0 8-8 8H34q-8 0-8-8V31c0-7 3-10 9-14z" />
+                            <path fill="#2b93d1" d="M26 37h28v19H26z" />
+                            <path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" d="M32 26v8M32 60v9" />
+                        </g>
+                    </svg>
+                </button>
+                <button class="lixo lixo-2" type="button" aria-label="Retirar a lata do rio">
+                    <svg viewBox="0 0 80 80" aria-hidden="true">
+                        <g transform="rotate(28 40 40)">
+                            <rect x="23" y="12" width="34" height="58" rx="6" fill="#c9d3da" />
+                            <path fill="#e2493f" d="M23 24h34v17l-5 5 5 4v8H23z" />
+                            <ellipse cx="40" cy="14" rx="15" ry="4" fill="#8d9aa4" />
+                            <path stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7" d="M30 28v24" />
+                        </g>
+                    </svg>
+                </button>
+                <button class="lixo lixo-3" type="button" aria-label="Retirar a caixa de papelão do rio">
+                    <svg viewBox="0 0 80 80" aria-hidden="true">
+                        <g transform="rotate(-8 40 40)">
+                            <path fill="#b9844f" d="M14 30l26 10v34L14 63z" />
+                            <path fill="#9a6a3c" d="M66 30L40 40v34l26-11z" />
+                            <path fill="#d9ab74" d="M14 30l26-10 26 10-26 10z" />
+                            <path fill="#e8c18d" d="M14 30L5 19l27-10 8 11zM66 30l9-11L48 9l-8 11z" />
+                        </g>
+                    </svg>
+                </button>
+                <button class="lixo lixo-4" type="button" aria-label="Retirar a sacola plástica do rio">
+                    <svg viewBox="0 0 80 80" aria-hidden="true">
+                        <g>
+                            <path fill="none" stroke="#eef6fa" stroke-width="5" stroke-linecap="round" d="M27 28c-6-22 10-24 11-3M46 25c2-21 19-17 10 4" />
+                            <path fill="#eef6fa" opacity=".92" d="M22 24q9 8 19 1 8 8 19 1 12 25 7 43-12 9-26 3-14 6-27-3-4-24 8-45z" />
+                            <path fill="none" stroke="#a9c6d6" stroke-width="2" stroke-linecap="round" d="M30 38q4 12-3 25M50 36q-3 14 6 26M40 48v14" />
+                        </g>
+                    </svg>
+                </button>
+                <div class="rio-painel" hidden>
+                    <p aria-live="polite"></p>
+                    <button class="rio-reiniciar" type="button" hidden>Jogar de novo</button>
+                </div>
+            </div>
         </section>
+    </main>
 
-        <div data-anima="scroll">
-            <a href="#">
-                <div class="topo">
-                    <img src="./src/icons/seta.png" alt="Icone de voltar ao topo">
-                </div>
-            </a>
+    <footer id="contato" class="rodape">
+        <div class="container rodape-conteudo">
+            <div>
+                <h2>Fale conosco</h2>
+                <ul class="contatos">
+                    <li>
+                        <a href="https://api.whatsapp.com/send?phone=5511977522043" target="_blank" rel="noopener">
+                            <svg class="icone" aria-hidden="true">
+                                <use href="#i-whatsapp" />
+                            </svg>
+                            <span><b>WhatsApp</b>(11) 97752-2043</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.instagram.com/estacao_reciclar" target="_blank" rel="noopener">
+                            <svg class="icone" aria-hidden="true">
+                                <use href="#i-instagram" />
+                            </svg>
+                            <span><b>Instagram</b>@estacao_reciclar</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:suporte@estacaoreciclar.com.br">
+                            <svg class="icone" aria-hidden="true">
+                                <use href="#i-email" />
+                            </svg>
+                            <span><b>E-mail</b>suporte@estacaoreciclar.com.br</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <h2>Venha reciclar agora</h2>
+                <address>R. Vaud, 205, Lauzane Paulista (no Andorinha Hiper)<br>São Paulo, SP, 02443-060<br>Segunda a sexta, 08h às 20h</address>
+                <a class="botao botao-claro" href="https://maps.app.goo.gl/EnzVQgPKzck1uDdi8" target="_blank"
+                    rel="noopener">
+                    <svg class="icone" aria-hidden="true">
+                        <use href="#i-pin" />
+                    </svg>
+                    Ver no mapa
+                </a>
+            </div>
         </div>
+        <ul class="container mais">
+            <li><a href="https://www.estacaoreciclar.com.br/educacao" target="_blank" rel="noopener">Vídeos de educação ambiental</a></li>
+            <li><a href="https://www.estacaoreciclar.com.br/assistente" target="_blank" rel="noopener">Assistente de descarte</a></li>
+            <li><a href="https://www.estacaoreciclar.com.br/trabalhe-conosco" target="_blank" rel="noopener">Trabalhe conosco</a></li>
+            <li><a href="https://www.linkedin.com/in/projeto-reciclar-73215640a" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://www.estacaoreciclar.com.br" target="_blank" rel="noopener">Site oficial</a></li>
+        </ul>
+        <p class="rodape-fim">Projeto Reciclar, coletando recicláveis desde 2014. CNPJ 37.412.873/0001-11.</p>
+    </footer>
 
-        <footer id="contato">
-            <img id="folha5" src="./src/icons/esquerda-cima.png" alt="Folha">
-            <img id="folha6" src="./src/icons/direita-cima.png" alt="Folha">
-            <img id="folha7" src="./src/icons/folha-mobile.png" alt="Folha">
-            <div class="contato">
-                <h3>Fale conosco</h3>
-                <div class="contatos">
-                    <a target="_blank" href="https://api.whatsapp.com/send?phone=5511977522043"><img id="whatsapp"
-                            src="./src/icons/whatsapp 1.png" alt="Logo Whatsapp"></a>
-                    <a target="_blank" href="https://www.instagram.com/wilsonjosesouza?igsh=bThnam5rdGtjemc5"><img
-                            id="instagram" src="./src/icons/instagram 1.png" alt="Logo Instagram"></a>
-                    <a target="_blank" href="mailto:projetoreciclar.eco@gmail.com"><img id="email"
-                            src="./src/icons/email.png" alt="Logo Email"></a>
-                </div>
-            </div>
-            <div class="recicle">
-                <div id="titulo-recicle">
-                    <h3>Venha reciclar agora</h3>
-                </div>
-                <div class="endereco">
-                    <img src="./src/icons/localizacao.png" alt="Logo Localização">
-                    <a href="https://maps.app.goo.gl/EnzVQgPKzck1uDdi8" target="_blank">
-                        <p>R. Vaud, 205 - Lauzane Paulista <br>
-                            São Paulo, SP, 02443-060</p>
-                    </a>
-                </div>
-            </div>
-        </footer>
-    </div>
-
-    <script src="./js/script.js"></script>
+    <button class="topo" type="button" aria-label="Voltar ao topo">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+    </button>
 </body>
 
 </html>
