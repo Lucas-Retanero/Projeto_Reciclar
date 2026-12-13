@@ -4,6 +4,7 @@
     --folha-texto: #16784b;
     --mata: #28694a;
     --mata-funda: #163d2b;
+    --chao: #1f5239;
     --ceu: #1a7cb9;
     --rio: #075eb6;
     --claro: #f6f6f6;
@@ -336,23 +337,28 @@ p {
     font-size: 1.25rem;
 }
 
-/* Plantas presas aos cantos: embaixo crescem do chão, em cima pendem do teto.
-   Ficam paradas para o desenho não perder nitidez. */
+/* Canteiro no pé da faixa, com uma planta inteira de cada lado */
+.ambiente::after {
+    content: "";
+    position: absolute;
+    inset: auto -10% -3.5rem;
+    height: 6rem;
+    border-radius: 50% 50% 0 0;
+    background: var(--chao);
+}
+
 .planta {
     position: absolute;
-    left: 0;
-    width: clamp(5rem, 16vw, 14rem);
+    z-index: 1;
+    bottom: 1.25rem;
+    width: clamp(9rem, 17vw, 15rem);
     height: auto;
-    aspect-ratio: 200 / 260;
+    aspect-ratio: 247 / 189;
     pointer-events: none;
 }
 
-.planta-1,
-.planta-2 { top: 0; width: clamp(4rem, 10vw, 9rem); scale: 1 -1; }
-.planta-2 { left: auto; right: 0; scale: -1 -1; }
-.planta-3,
-.planta-4 { bottom: 0; }
-.planta-4 { left: auto; right: 0; scale: -1 1; }
+.planta-3 { left: 2.5%; }
+.planta-4 { right: 2.5%; scale: -1 1; }
 
 /* ---------- Materiais (céu) ---------- */
 .materiais {
@@ -377,9 +383,9 @@ p {
 }
 
 .nuvem-1 { left: 4%; top: 6rem; width: clamp(4.5rem, 11vw, 11rem); }
-.nuvem-2 { left: 9%; bottom: 3rem; width: clamp(4rem, 8vw, 8rem); animation-delay: -4s; }
+.nuvem-2 { left: 9%; bottom: 1rem; width: clamp(4rem, 8vw, 8rem); animation-delay: -4s; }
 .nuvem-3 { right: 6%; top: 2.5rem; width: clamp(4rem, 8vw, 8rem); animation-delay: -7s; }
-.nuvem-4 { right: 4%; bottom: 8rem; width: clamp(4.5rem, 12vw, 12rem); animation-delay: -2s; }
+.nuvem-4 { right: 4%; bottom: .75rem; width: clamp(4rem, 8vw, 8rem); animation-delay: -2s; }
 
 @keyframes flutuar {
     from { translate: -.75rem 0; }
@@ -641,10 +647,22 @@ p {
     transform: scaleX(0);
 }
 
+.js .tabela .destino {
+    display: none;
+}
+
+.js .decomposicao .container {
+    max-width: 56rem;
+}
+
+.js .tempo {
+    width: auto;
+}
+
 /* ---------- Água ---------- */
 .agua {
     overflow: hidden;
-    background: linear-gradient(transparent 3.25rem, var(--ceu) 3.25rem);
+    background: linear-gradient(var(--chao) 3.25rem, var(--ceu) 3.25rem);
     color: var(--branco);
     text-align: center;
 }
@@ -1015,18 +1033,6 @@ p {
 .rodape-fim {
     position: relative;
     z-index: 1;
-}
-
-.planta-rodape-esq,
-.planta-rodape-dir {
-    bottom: 0;
-    width: clamp(3.5rem, 6vw, 6.5rem);
-}
-
-.planta-rodape-dir {
-    left: auto;
-    right: 0;
-    scale: -1 1;
 }
 
 /* ---------- Voltar ao topo ---------- */

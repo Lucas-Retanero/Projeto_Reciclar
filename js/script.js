@@ -1,5 +1,3 @@
-document.documentElement.classList.add('js');
-
 // Menu do celular
 const botaoMenu = document.querySelector('.menu-botao');
 const menu = document.querySelector('.menu');
@@ -47,7 +45,8 @@ function aoRolar() {
         ? links[links.length - 1]
         : links.filter((link) => {
             const secao = document.querySelector(link.hash);
-            return secao.getBoundingClientRect().top <= window.innerHeight / 3;
+            const { top, bottom } = secao.getBoundingClientRect();
+            return top <= window.innerHeight / 3 && bottom > window.innerHeight / 3;
         }).pop();
 
     links.forEach((link) => {
@@ -86,8 +85,9 @@ const linhas = tabela.querySelectorAll('tbody tr');
 const ficha = document.querySelector('.ficha');
 
 function mostrarMaterial(indice) {
-    const linha = linhas[indice];
-    const nome = linha.querySelector('th').textContent.trim();
+    // A linha é procurada pelo nome, porque a tabela está ordenada por tempo
+    const nome = materiais[indice].textContent.trim();
+    const linha = [...linhas].find((item) => item.querySelector('th').textContent.trim() === nome);
 
     materiais.forEach((botao, i) => botao.setAttribute('aria-pressed', i === indice));
     ficha.querySelector('.ficha-icone').src = materiais[indice].querySelector('img').src;

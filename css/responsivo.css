@@ -139,9 +139,10 @@
         width: 5.5rem;
     }
 
+    .menu-extra .planta-menu-esq { left: 1rem; }
+
     .planta-menu-dir {
-        left: auto;
-        right: 0;
+        right: 1rem;
         scale: -1 1;
     }
 
@@ -290,30 +291,28 @@
     }
 
     .nuvem-1 {
-        left: -1rem;
+        left: .5rem;
         top: 1.5rem;
     }
 
     .nuvem-3 {
-        right: -.5rem;
+        right: .5rem;
         top: 1rem;
     }
 }
 
-/* Em telas estreitas as plantas ficam menores e há respiro para o texto */
+/* Em telas estreitas as plantas ficam abaixo do texto */
 @media (max-width: 62rem) {
     .ambiente {
-        padding-block: 7.5rem;
+        padding-bottom: 11rem;
     }
 
     .ambiente .planta {
-        width: clamp(4.5rem, 14vw, 7rem);
+        width: 8.5rem;
     }
 
-    .ambiente .planta-1,
-    .ambiente .planta-2 {
-        width: clamp(3.5rem, 11vw, 5.5rem);
-    }
+    .planta-3 { left: 8%; }
+    .planta-4 { right: 8%; }
 }
 
 @media print {
