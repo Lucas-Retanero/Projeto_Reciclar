@@ -50,33 +50,108 @@
     [aria-expanded="true"] .menu-barras::before { transform: rotate(45deg); }
     [aria-expanded="true"] .menu-barras::after { transform: translateY(-3px) rotate(-45deg); }
 
+    /* Painel em tela cheia que se abre a partir do botão */
     .menu {
         position: absolute;
         top: 100%;
         left: 0;
         right: 0;
-        display: none;
-        padding: .5rem 1.25rem 1.25rem;
+        display: flex;
+        flex-direction: column;
+        height: calc(100vh - var(--altura-cabecalho));
+        height: calc(100dvh - var(--altura-cabecalho));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: .5rem 1.25rem 0;
         background: var(--mata-funda);
-        box-shadow: 0 1.5rem 2rem -1rem rgb(0 0 0 / .4);
+        visibility: hidden;
+        clip-path: circle(0 at calc(100% - 2.25rem) -2.25rem);
+        transition: clip-path .5s var(--saida), visibility .5s;
     }
 
     .menu.aberto {
-        display: block;
+        visibility: visible;
+        clip-path: circle(160% at calc(100% - 2.25rem) -2.25rem);
     }
 
     .menu ul {
         flex-direction: column;
+        flex: none;
+        gap: 0;
     }
 
-    .menu a {
-        padding: .85rem 1rem;
-        font-size: 1.125rem;
+    .menu li + li {
+        border-top: 1px solid rgb(255 255 255 / .14);
+    }
+
+    .menu ul a {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: .8rem .5rem;
+        border-radius: 1rem;
+        font-family: var(--titulo);
+        font-weight: 700;
+        font-size: 1.25rem;
+    }
+
+    .menu-icone {
+        display: block;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: .65rem;
+        border-radius: 50%;
+        background: var(--mata);
+    }
+
+    .menu ul a[aria-current] .menu-icone {
+        background: var(--sol);
+        color: var(--mata-funda);
+    }
+
+    .menu ul a[aria-current] {
+        background: rgb(255 255 255 / .08);
+    }
+
+    .menu-extra {
+        position: relative;
+        display: flex;
+        flex: 1 0 auto;
+        flex-direction: column;
+        gap: .75rem;
+        margin: 1rem -1.25rem 0;
+        padding: 1.25rem 1.25rem 4.5rem;
+    }
+
+    .menu-extra .botao {
+        flex: none;
+    }
+
+    .menu-extra p {
+        text-align: center;
+        font-size: 1rem;
+        color: #a9d9c1;
+    }
+
+    .menu-extra img {
+        position: absolute;
+        bottom: 0;
+        width: 4.5rem;
+        height: auto;
+        pointer-events: none;
+    }
+
+    .menu-extra img:first-of-type { left: 0; }
+    .menu-extra img:last-of-type { right: 0; }
+
+    .menu-aberto {
+        overflow: hidden;
     }
 
     /* Sem JavaScript o menu fica sempre visível */
     html:not(.js) .menu-botao { display: none; }
-    html:not(.js) .menu { position: static; display: block; }
+    html:not(.js) .menu { position: static; height: auto; visibility: visible; clip-path: none; width: 100%; }
+    html:not(.js) .menu-extra { display: none; }
     html:not(.js) .cabecalho-conteudo { flex-wrap: wrap; }
 }
 
@@ -112,13 +187,25 @@
         margin-top: .875rem;
     }
 
-    .materiais-lista {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 2.25rem 1rem;
-    }
-
     .circulo {
         width: min(100%, 9rem);
+    }
+
+    .ficha {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        padding: 1.75rem 1.25rem;
+    }
+
+    .ficha-icone {
+        grid-row: auto;
+        width: 6rem;
+        height: 6rem;
+    }
+
+    .ficha-link {
+        justify-self: stretch;
     }
 }
 
@@ -138,6 +225,50 @@
     .rodape-conteudo {
         grid-template-columns: 1fr;
     }
+
+    /* Quatro por linha, para a ficha ficar perto do material tocado */
+    .materiais-lista {
+        gap: 1.75rem .5rem;
+        margin-top: 2.5rem;
+    }
+
+    .materiais-lista li {
+        font-size: .75rem;
+        text-transform: none;
+        min-width: 0;
+    }
+
+    .material {
+        gap: .75rem;
+    }
+
+    .circulo {
+        width: 100%;
+        max-width: 4.5rem;
+        border-width: .25rem;
+    }
+
+    .ficha {
+        margin-top: 2rem;
+    }
+
+    .ondas {
+        --largura-onda: 14rem;
+        height: 2.5rem;
+    }
+
+    .ondas-frente {
+        margin-top: -1.5rem;
+    }
+
+    .rio {
+        height: 27rem;
+    }
+
+    .lixo-1 { left: 8%; top: 8%; }
+    .lixo-2 { left: 28%; top: 34%; }
+    .lixo-3 { left: 68%; top: 12%; }
+    .lixo-4 { left: 64%; top: 45%; }
 }
 
 /* Folhas menores e mais respiro para não encostarem no texto */
@@ -154,5 +285,18 @@
 @media print {
     .tabela.aguardando i::before {
         transform: none;
+    }
+}
+
+/* No celular, o aviso do rio deixa espaço para o botão de voltar ao topo */
+@media (max-width: 36rem) {
+    .rio-painel {
+        left: 1rem;
+        width: calc(100% - 6rem);
+        translate: none;
+    }
+
+    .planta {
+        bottom: 4.5rem;
     }
 }

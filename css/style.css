@@ -137,7 +137,7 @@ p {
     gap: .25rem;
 }
 
-.menu a {
+.menu ul a {
     display: block;
     padding: .6rem 1rem;
     border-radius: 2rem;
@@ -146,15 +146,17 @@ p {
     transition: background-color .2s;
 }
 
-.menu a:hover {
+.menu ul a:hover {
     background: var(--mata);
 }
 
-.menu a[aria-current] {
+.menu ul a[aria-current] {
     background: var(--folha-texto);
 }
 
-.menu-botao {
+.menu-botao,
+.menu-extra,
+.menu-icone {
     display: none;
 }
 
@@ -413,6 +415,116 @@ p {
     height: auto;
 }
 
+.materiais-dica {
+    margin-top: .75rem;
+}
+
+.material {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    font: inherit;
+    text-transform: inherit;
+}
+
+.material .circulo {
+    position: relative;
+    transition: scale .3s var(--saida), border-color .2s;
+}
+
+.material:hover .circulo {
+    scale: 1.05;
+    border-color: var(--branco);
+}
+
+.material[aria-pressed="true"] .circulo {
+    scale: 1.08;
+    border-color: var(--sol);
+}
+
+.material[aria-pressed="true"] > span:last-child {
+    color: var(--sol);
+}
+
+/* Setas do ciclo de reciclagem girando em volta do material escolhido */
+.material[aria-pressed="true"] .circulo::after {
+    content: "";
+    position: absolute;
+    inset: -16%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg id='s'%3E%3Cpath d='M50 3A47 47 0 0 1 88 22' fill='none' stroke='%23ffd25a' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M93 29L82 24L91 17Z' fill='%23ffd25a'/%3E%3C/g%3E%3Cuse href='%23s' transform='rotate(120 50 50)'/%3E%3Cuse href='%23s' transform='rotate(240 50 50)'/%3E%3C/svg%3E") center / contain no-repeat;
+    animation: girar 12s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes girar {
+    to {
+        rotate: 360deg;
+    }
+}
+
+.ficha {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem 2rem;
+    align-items: center;
+    max-width: 52rem;
+    margin: 3.5rem auto 0;
+    padding: 2rem 2.25rem;
+    border-radius: 0 3.5rem 1.75rem;
+    background: var(--branco);
+    color: var(--tinta);
+    text-align: left;
+    box-shadow: 0 1.5rem 2.5rem -1rem rgb(0 0 0 / .35);
+}
+
+.ficha[hidden] {
+    display: none;
+}
+
+.ficha-icone {
+    grid-row: span 2;
+    width: 9rem;
+    height: 9rem;
+    object-fit: contain;
+}
+
+.ficha h3 {
+    font-size: 1.75rem;
+    color: var(--rio);
+    text-transform: uppercase;
+}
+
+.ficha dt {
+    margin-top: .75rem;
+    color: var(--folha-texto);
+    font-weight: 700;
+    font-size: .9375rem;
+}
+
+.ficha-tempo {
+    font-family: var(--titulo);
+    font-weight: 800;
+    font-size: 1.25rem;
+}
+
+.ficha-link {
+    justify-self: start;
+}
+
+.ficha.trocando .ficha-icone {
+    animation: surgir .45s var(--saida);
+}
+
+@keyframes surgir {
+    from {
+        scale: .6;
+        rotate: -20deg;
+        opacity: 0;
+    }
+}
+
 /* ---------- Tabela de decomposição ---------- */
 .decomposicao {
     padding-block: var(--secao) 3rem;
@@ -519,21 +631,40 @@ p {
 
 /* ---------- Água ---------- */
 .agua {
+    overflow: hidden;
     color: var(--branco);
     text-align: center;
 }
 
+/* Ondas do desenho original, em duas camadas que correm devagar */
 .ondas {
-    width: 100%;
-    height: clamp(2.5rem, 6vw, 5.625rem);
-    margin-bottom: -1px;
+    --largura-onda: 22.5rem;
+    height: 3.5rem;
+    background-repeat: repeat-x;
+    background-size: var(--largura-onda) 100%;
+    animation: correr 14s linear infinite;
 }
 
-.onda-fundo { fill: #2873c1; }
-.onda-frente { fill: var(--ceu); }
+.ondas-fundo {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 90' preserveAspectRatio='none'%3E%3Cpath d='M0 0Q60 56 180 56T360 0V90H0Z' fill='%232873c1'/%3E%3C/svg%3E");
+}
+
+.ondas-frente {
+    margin-top: -2.25rem;
+    margin-bottom: -1px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 90' preserveAspectRatio='none'%3E%3Cpath d='M0 0Q60 56 180 56T360 0V90H0Z' fill='%231a7cb9'/%3E%3C/svg%3E");
+    animation-duration: 9s;
+    animation-direction: reverse;
+}
+
+@keyframes correr {
+    to {
+        background-position-x: var(--largura-onda);
+    }
+}
 
 .agua-fundo {
-    padding-block: 2.5rem var(--secao);
+    padding-block: 2.5rem 1rem;
     background: var(--ceu);
 }
 
@@ -544,6 +675,172 @@ p {
 .agua p {
     margin-top: 1.5rem;
     font-size: 1.25rem;
+}
+
+.rio {
+    position: relative;
+    height: clamp(24rem, 40vw, 28rem);
+    background: linear-gradient(var(--ceu), #0b4d80);
+    isolation: isolate;
+}
+
+/* Leito de areia */
+.rio::after {
+    content: "";
+    position: absolute;
+    inset: auto -5% -2.5rem;
+    height: 5.5rem;
+    border-radius: 50% 50% 0 0;
+    background: #c9ad76;
+}
+
+.turvo {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent, rgb(92 82 30 / .85) 35%);
+    opacity: var(--sujeira, 1);
+    transition: opacity .8s;
+}
+
+.peixe {
+    position: absolute;
+    width: clamp(3rem, 6vw, 4.5rem);
+    aspect-ratio: 64 / 40;
+    height: auto;
+    opacity: 0;
+    transition: opacity 1s;
+    animation: nadar 16s ease-in-out infinite alternate;
+}
+
+.peixe.voltou {
+    opacity: 1;
+}
+
+.peixe-1 { left: 8%; top: 20%; color: #ffb02e; }
+.peixe-2 { left: 62%; top: 12%; color: #ff7a59; animation-duration: 21s; animation-delay: -6s; }
+.peixe-3 { left: 30%; top: 46%; color: #ffd25a; animation-duration: 18s; animation-delay: -11s; }
+.peixe-4 { left: 72%; top: 52%; color: #4be09b; animation-duration: 23s; animation-delay: -3s; }
+.peixe-5 { left: 45%; top: 16%; width: 2.75rem; color: #ffb02e; animation-duration: 14s; animation-delay: -8s; }
+
+/* O peixe vira quando muda de direção */
+@keyframes nadar {
+    0% { translate: -3rem 0; scale: -1 1; }
+    48% { scale: -1 1; }
+    52% { scale: 1 1; }
+    50% { translate: 7rem -1rem; }
+    100% { translate: -3rem 0; scale: 1 1; }
+}
+
+.bolha {
+    position: absolute;
+    bottom: 3rem;
+    width: .8rem;
+    aspect-ratio: 1;
+    border: 2px solid rgb(255 255 255 / .55);
+    border-radius: 50%;
+    opacity: 0;
+    animation: subir 7s ease-in infinite;
+}
+
+.bolha-1 { left: 9%; }
+.bolha-2 { left: 23%; width: .5rem; animation-delay: -2s; }
+.bolha-3 { left: 41%; animation-delay: -4s; }
+.bolha-4 { left: 58%; width: .5rem; animation-delay: -1s; }
+.bolha-5 { left: 77%; width: 1rem; animation-delay: -5s; }
+.bolha-6 { left: 91%; animation-delay: -3s; }
+
+@keyframes subir {
+    20% { opacity: 1; }
+    to { translate: 1rem -18rem; opacity: 0; }
+}
+
+.planta {
+    position: absolute;
+    bottom: 1.5rem;
+    z-index: 1;
+    width: clamp(3.5rem, 8vw, 7rem);
+    height: auto;
+    pointer-events: none;
+}
+
+.planta-1 { left: 14%; }
+.planta-2 { right: 16%; }
+
+.lixo {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: clamp(4rem, 9vw, 5.5rem);
+    aspect-ratio: 1;
+    border: 2px dashed var(--branco);
+    border-radius: 50%;
+    background: rgb(255 255 255 / .9);
+    animation: boiar 4s ease-in-out infinite alternate;
+    transition: translate .8s var(--saida), opacity .6s, visibility .6s;
+}
+
+.lixo img {
+    width: 66%;
+    height: auto;
+}
+
+.lixo:hover {
+    background: var(--sol);
+}
+
+.lixo.retirado {
+    translate: 0 -8rem;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.lixo-1 { left: 12%; top: 14%; }
+.lixo-2 { left: 34%; top: 40%; animation-delay: -1s; }
+.lixo-3 { left: 58%; top: 20%; animation-delay: -2s; }
+.lixo-4 { left: 78%; top: 42%; animation-delay: -3s; }
+
+@keyframes boiar {
+    from { rotate: -8deg; }
+    to { rotate: 8deg; transform: translateY(.75rem); }
+}
+
+.rio-painel {
+    position: absolute;
+    left: 50%;
+    bottom: .75rem;
+    z-index: 3;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem 1rem;
+    width: min(100% - 2rem, 34rem);
+    padding: .75rem 1.25rem;
+    border-radius: 2rem;
+    background: var(--mata-funda);
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.4;
+    translate: -50% 0;
+}
+
+.rio-painel[hidden],
+.rio-reiniciar[hidden] {
+    display: none;
+}
+
+.agua .rio-painel p {
+    margin: 0;
+    font-size: inherit;
+}
+
+.rio-reiniciar {
+    padding: .4rem 1rem;
+    border-radius: 2rem;
+    background: var(--branco);
+    color: var(--mata-funda);
+    font-weight: 700;
 }
 
 /* ---------- Rodapé ---------- */
@@ -667,7 +964,8 @@ p {
     }
 
     *,
-    *::before {
+    *::before,
+    *::after {
         animation: none !important;
         transition: none !important;
     }

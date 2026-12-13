@@ -7,7 +7,15 @@ const menu = document.querySelector('.menu');
 function alternarMenu(abrir) {
     botaoMenu.setAttribute('aria-expanded', abrir);
     menu.classList.toggle('aberto', abrir);
+    // Com o painel aberto, o resto da página não rola nem recebe foco
+    document.documentElement.classList.toggle('menu-aberto', abrir);
+    document.querySelectorAll('main, footer, .topo').forEach((area) => {
+        area.inert = abrir;
+    });
 }
+
+// Se a tela aumentar com o menu aberto, ele é fechado
+window.matchMedia('(max-width: 52rem)').addEventListener('change', () => alternarMenu(false));
 
 botaoMenu.addEventListener('click', () => {
     alternarMenu(botaoMenu.getAttribute('aria-expanded') !== 'true');
@@ -29,7 +37,7 @@ document.addEventListener('keydown', (evento) => {
 
 // Botão de voltar ao topo e link da seção atual no menu
 const botaoTopo = document.querySelector('.topo');
-const links = [...menu.querySelectorAll('a')];
+const links = [...menu.querySelectorAll('ul a')];
 
 function aoRolar() {
     botaoTopo.classList.toggle('visivel', window.scrollY > window.innerHeight);
@@ -71,3 +79,79 @@ if ('IntersectionObserver' in window && tabela.getBoundingClientRect().top > win
 
     observador.observe(tabela);
 }
+
+// Materiais: a ficha usa os mesmos dados da tabela, na mesma ordem
+const materiais = [...document.querySelectorAll('.material')];
+const linhas = tabela.querySelectorAll('tbody tr');
+const ficha = document.querySelector('.ficha');
+
+function mostrarMaterial(indice) {
+    const linha = linhas[indice];
+    const nome = linha.querySelector('th').textContent.trim();
+
+    materiais.forEach((botao, i) => botao.setAttribute('aria-pressed', i === indice));
+    ficha.querySelector('.ficha-icone').src = materiais[indice].querySelector('img').src;
+    ficha.querySelector('.ficha-nome').textContent = nome;
+    ficha.querySelector('.ficha-tempo').textContent = linha.querySelector('.tempo span').textContent;
+    ficha.querySelector('.ficha-destino').textContent = linha.lastElementChild.textContent.trim();
+
+    const mensagem = `Olá! Quero reciclar ${nome.toLowerCase()}.`;
+    ficha.querySelector('.ficha-link').href =
+        `https://api.whatsapp.com/send?phone=5511977522043&text=${encodeURIComponent(mensagem)}`;
+    ficha.querySelector('.ficha-link span').textContent = `Quero reciclar ${nome.toLowerCase()}`;
+}
+
+materiais.forEach((botao, indice) => {
+    botao.addEventListener('click', () => {
+        mostrarMaterial(indice);
+        ficha.classList.remove('trocando');
+        void ficha.offsetWidth; // reinicia a animação
+        ficha.classList.add('trocando');
+    });
+});
+
+mostrarMaterial(0);
+ficha.hidden = false;
+
+// Rio: cada lixo retirado clareia a água e traz peixes de volta
+const rio = document.querySelector('.rio');
+const lixos = [...rio.querySelectorAll('.lixo')];
+const peixes = [...rio.querySelectorAll('.peixe')];
+const painel = rio.querySelector('.rio-painel');
+const aviso = painel.querySelector('p');
+const reiniciar = painel.querySelector('.rio-reiniciar');
+
+function atualizarRio() {
+    const restantes = lixos.filter((lixo) => !lixo.classList.contains('retirado')).length;
+    const retirados = lixos.length - restantes;
+
+    rio.style.setProperty('--sujeira', restantes / lixos.length);
+    peixes.forEach((peixe, i) => peixe.classList.toggle('voltou', i <= retirados));
+    reiniciar.hidden = restantes > 0;
+
+    if (retirados === 0) {
+        aviso.textContent = 'Toque no lixo para limpar o rio.';
+    } else if (restantes > 0) {
+        aviso.textContent = `Muito bem! Falta retirar ${restantes} de ${lixos.length}.`;
+    } else {
+        aviso.textContent = 'Rio limpo, e os peixes voltaram!';
+    }
+}
+
+lixos.forEach((lixo) => {
+    lixo.addEventListener('click', () => {
+        lixo.classList.add('retirado');
+        atualizarRio();
+        const proximo = lixos.find((item) => !item.classList.contains('retirado')) || reiniciar;
+        proximo.focus({ preventScroll: true });
+    });
+});
+
+reiniciar.addEventListener('click', () => {
+    lixos.forEach((lixo) => lixo.classList.remove('retirado'));
+    atualizarRio();
+    lixos[0].focus({ preventScroll: true });
+});
+
+atualizarRio();
+painel.hidden = false;
