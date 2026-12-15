@@ -4,16 +4,16 @@ Um site one-page (página única) focado em conscientização ambiental, detalha
 
 ---
 
-**Status do Projeto:** 🚀 Concluído 🚀
+**Status do Projeto:** Concluído 
 ---
 
-## 💻 Sobre o Projeto
+## Sobre o Projeto
 
 O "Projeto Reciclar" é um site informativo que busca educar o público sobre o descarte correto de resíduos. A página apresenta a missão do projeto, detalha os materiais que podem ser reciclados e fornece informações cruciais sobre o tempo de decomposição e o destino de cada item.
 
 O objetivo é centralizar informações e incentivar a ação, facilitando o contato com o projeto e a localização do ponto de coleta.
 
-## ✨ Funcionalidades Principais
+## Funcionalidades Principais
 
 Baseado no código-fonte, o site apresenta:
 
@@ -25,7 +25,7 @@ Baseado no código-fonte, o site apresenta:
 * **Links de Contato Direto:** Rodapé completo (`id="contato"`) com links funcionais para **WhatsApp**, **Instagram** e **Email**.
 * **Botão "Voltar ao Topo":** Melhora a usabilidade em uma página longa, permitindo ao usuário retornar ao início rapidamente.
 
-## 🛠️ Tecnologias Utilizadas
+## Tecnologias Utilizadas
 
 Este projeto foi construído do zero utilizando as principais tecnologias do desenvolvimento web:
 
@@ -33,7 +33,7 @@ Este projeto foi construído do zero utilizando as principais tecnologias do des
 * **[CSS3](https://developer.mozilla.org/pt-BR/docs/Web/CSS):** Usado para a estilização completa, incluindo a importação de fontes (Google Fonts), layout e o design responsivo (via `responsivo.css`).
 * **[JavaScript](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript):** Utilizado para adicionar interatividade ao site, primariamente para a funcionalidade do menu hambúrguer (`script.js`).
 
-## 🚀 Como Executar o Projeto
+## Como Executar o Projeto
 
 Você não precisa de nada complexo! Como é um projeto web estático, basta seguir os passos:
 
@@ -50,7 +50,7 @@ Você não precisa de nada complexo! Como é um projeto web estático, basta seg
 3.  **Abra o arquivo principal:**
     Basta abrir o arquivo `index.html` diretamente no seu navegador de preferência (Chrome, Firefox, etc.).
 
-## 👥 Autores
+## Autores
 
 Este projeto foi desenvolvido em dupla por:
 
